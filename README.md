@@ -2,17 +2,17 @@
 
 Aplikasi desktop untuk membantu guru **menilai jawaban esai berdasarkan rubrik**, dengan AI yang berjalan **offline** di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
-> **Status:** awal pengembangan (Fase 0: fondasi). Fitur penilaian belum tersedia. Lihat [rencana pengembangan](docs/PLAN.md).
+> **Status:** awal pengembangan (Fase 1: AI lokal). Model AI sudah bisa dipasang dan dijalankan offline, ada tes kecepatan; fitur penilaian belum tersedia. Lihat [rencana pengembangan](docs/PLAN.md).
 
 _A desktop app that helps teachers grade essay answers against a rubric, using an AI model that runs fully offline. Early development; see [docs/PLAN.md](docs/PLAN.md) (Indonesian)._
 
 ## Platform
 
-| OS                                | Format installer            |
-| --------------------------------- | --------------------------- |
-| Windows 10/11                     | `.exe` (NSIS), `.msi`       |
-| macOS 11+ (Apple Silicon & Intel) | `.dmg`                      |
-| Linux                             | `.AppImage`, `.deb`, `.rpm` |
+| OS                          | Format installer            |
+| --------------------------- | --------------------------- |
+| Windows 10/11               | `.exe` (NSIS), `.msi`       |
+| macOS 13.3+ (Apple Silicon) | `.dmg`                      |
+| Linux                       | `.AppImage`, `.deb`, `.rpm` |
 
 ### Membuka app yang belum di-sign
 
@@ -26,6 +26,19 @@ Installer belum memakai code signing, jadi sistem operasi akan memberi peringata
   ```
 
   Tanpa langkah ini macOS akan bilang app "rusak" (_damaged_). Ini hanya menghapus tanda "diunduh dari internet"; lakukan hanya untuk installer dari halaman rilis resmi repo ini.
+
+## Model AI
+
+Saat pertama dipakai, guru memasang salah satu model (sekali saja, lalu bisa offline):
+
+| Pilihan     | Model               | Ukuran | Untuk             |
+| ----------- | ------------------- | ------ | ----------------- |
+| **Ringan**  | Qwen3.5 4B (Q4_K_M) | 3,2 GB | Laptop RAM 8 GB   |
+| **Standar** | Gemma 4 12B (Q4_0)  | 6,9 GB | Laptop RAM 16 GB+ |
+
+Dua cara memasang: **download** langsung dari Hugging Face (bisa dilanjutkan kalau terputus), atau **dari flashdisk**: salin isi folder model dari laptop lain (tombol "Buka folder model"), lalu pilih file/folder itu di laptop tujuan. Setiap file dicek SHA-256-nya, jadi file rusak atau palsu ditolak.
+
+Engine-nya [llama.cpp](https://github.com/ggml-org/llama.cpp) (`llama-server`), memakai GPU bila ada: Vulkan di Windows/Linux (termasuk GPU terintegrasi Intel/AMD), Metal di Mac. Server hanya mendengarkan di `127.0.0.1` dengan kunci acak dan berjalan dengan `--offline`.
 
 ## Pengembangan
 
@@ -50,6 +63,16 @@ bun run format       # rapikan kode (Biome)
 bun run app:build    # buat installer untuk OS saat ini
 ```
 
+`app:dev` dan `app:build` otomatis mengunduh `llama-server` resmi (versi dikunci di `scripts/llama.json`) ke `src-tauri/llama/`. Untuk memakai build llama.cpp sendiri: `bun run fetch-llama --from /path/ke/llama.cpp/build/bin`.
+
+Test end-to-end dengan model asli (lambat, tidak jalan di CI):
+
+```sh
+cd src-tauri
+QOREKSIAN_TEST_MODELS=/folder/berisi/file-gguf-Ringan QOREKSIAN_LLAMA_DIR=../src-tauri/llama \
+  cargo test -- --ignored e2e
+```
+
 Untuk Rust: `cd src-tauri && cargo fmt && cargo clippy --all-targets -- -D warnings`.
 
 ### Struktur
@@ -58,8 +81,15 @@ Untuk Rust: `cd src-tauri && cargo fmt && cargo clippy --all-targets -- -D warni
 src/                React + TypeScript (Vite)
   components/ui/    komponen shadcn/ui
   i18n/             terjemahan UI (id, en)
-  lib/              utilitas, tema, jembatan ke Tauri
+  features/         halaman: home, models (model & mesin AI), benchmark
+  lib/              API ke Rust, state, format, tema
 src-tauri/          backend Rust (Tauri 2)
+  src/catalog.rs    daftar model (URL, ukuran, SHA-256)
+  src/models.rs     download (resume), import flashdisk, verifikasi
+  src/engine.rs     menjalankan llama-server
+  src/llm.rs        meneruskan chat (streaming, JSON schema)
+  llama/            llama-server (diunduh saat build)
+scripts/            fetch-llama.ts
 docs/PLAN.md        rencana & arsitektur
 ```
 

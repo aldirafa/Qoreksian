@@ -15,12 +15,15 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "bun run lint && bun run typecheck && bun run test"
+    "check": "bun run lint && bun run typecheck && bun run test",
+    "fetch-llama": "bun scripts/fetch-llama.ts"
   },
   "dependencies": {
     "@radix-ui/react-select": "^2.5.1",
     "@radix-ui/react-slot": "^1.5.4",
     "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@tauri-apps/plugin-opener": "^2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "i18next": "^27.2.15",

@@ -1,11 +1,11 @@
 # Qoreksian: Rencana Pengembangan
 
-> Status: **Fase 0 selesai** (fondasi Tauri + Vite + React + bun, CI). Berikutnya: Fase 1.
+> Status: **Fase 1 selesai** (AI lokal: model, engine, tes kecepatan). Berikutnya: benchmark di laptop asli, lalu Fase 2.
 >
 > Keputusan yang sudah diambil:
 > - Dua cara memasang model: **download dari Hugging Face** atau **import dari flashdisk**; dan dua pilihan model: **Ringan** dan **Standar** (§4). Model tidak ditaruh di GitHub Releases.
 > - Foto tulisan tangan: transkripsi → verifikasi guru → penilaian (§5).
-> - Platform: **Windows, macOS, dan Linux**.
+> - Platform: **Windows, macOS (Apple Silicon saja), dan Linux**. llama.cpp tidak menerbitkan build macOS Intel.
 > - Installer **tanpa code signing** untuk saat ini; pengguna Mac menjalankan `xattr` (lihat README).
 > - Nama app: **Qoreksian** (§13).
 
@@ -54,12 +54,33 @@ Model **tidak dibundel di installer** (terlalu besar). Saat pertama dibuka, app 
 
 Guru hanya melihat **dua pilihan**: **Ringan** dan **Standar**. App merekomendasikan salah satunya berdasarkan RAM yang terdeteksi, dan guru bisa ganti manual:
 
-| Tier                   | Kandidat (difinalkan & dibenchmark di fase 1) | Ukuran ± |
-| ---------------------- | --------------------------------------------- | -------- |
-| Ringan (8 GB Windows)  | Gemma 3 4B IT / Qwen3-VL 4B, Q4_K_M + mmproj  | 3–3.5 GB |
-| Standar (≥16 GB / Mac) | Qwen3-VL 8B / Gemma 3 12B, Q4_K_M             | 5–8 GB   |
+| Pilihan     | Model       | File (Hugging Face `ggml-org`)                                 | Ukuran | RAM    |
+| ----------- | ----------- | -------------------------------------------------------------- | ------ | ------ |
+| **Ringan**  | Qwen3.5 4B  | `Qwen3.5-4B-Q4_K_M.gguf` + `mmproj-Qwen3.5-4B-Q8_0.gguf`       | 3,4 GB | 8 GB   |
+| **Standar** | Gemma 4 12B | `gemma-4-12B-it-Q4_0.gguf` + `mmproj-gemma-4-12B-it-Q8_0.gguf` | 7,4 GB | 16 GB+ |
 
-Kriteria pemilihan: multibahasa kuat (Indonesia, Inggris, bahasa asing lain), punya kemampuan vision (untuk foto tulisan tangan), lisensi mengizinkan distribusi, dan **konsistensi skor** di set uji kita sendiri (lihat §8). Daftar ini akan dicek ulang ke rilis model terbaru saat implementasi.
+Keduanya Apache-2.0, tidak perlu login, multibahasa, dan punya vision. Revisi repo dan SHA-256 dikunci di `src-tauri/src/catalog.rs`. Rekomendasi otomatis: Standar bila RAM ≥ 14 GiB (laptop "16 GB"), selain itu Ringan.
+
+Kandidat lain yang dilihat: Gemma 4 E4B (5,2 GB dengan mmproj, terlalu besar untuk 8 GB), Gemma 4 E2B (muat, tapi lebih lemah dari Qwen3.5 4B), Gemma 3 / Qwen3-VL (sudah tergantikan).
+
+### Engine (llama.cpp)
+
+- `llama-server` dari rilis resmi llama.cpp (versi dikunci di `scripts/llama.json`), dibundel sebagai resource Tauri: Windows **Vulkan** (iGPU Intel/AMD, fallback CPU), macOS **Metal** (arm64), Linux **Vulkan**. Checksum arsip dicek terhadap digest rilis GitHub saat build.
+- Berjalan di `127.0.0.1`, port acak, **API key acak** (via env, tidak terlihat di daftar proses), `--offline`, `--reasoning off`, `--parallel 1`, konteks 8192.
+- GPU dideteksi dengan `llama-server --list-devices`.
+- Server ikut mati saat app ditutup. Kalau app crash/di-kill: di Linux server langsung mati (PDEATHSIG); di Windows/macOS server yatim dimatikan saat app dibuka lagi (PID file).
+- Frontend tidak pernah bicara langsung ke server: semua lewat command Rust (`llm_chat`, streaming via Tauri Channel).
+
+### Hasil uji awal (server cloud, 4 vCPU Xeon, tanpa GPU)
+
+| Model                 | Muat  | Nilai 1 kriteria (esai ±180 kata) | Baca prompt | Tulis     | Baca gambar | Konsisten        |
+| --------------------- | ----- | --------------------------------- | ----------- | --------- | ----------- | ---------------- |
+| Ringan (Qwen3.5 4B)   | 4,8 s | ±40 s                             | ±100 tok/s  | 7,7 tok/s | 8,4 s       | ya (level 4, 2×) |
+| Standar (Gemma 4 12B) | ±11 s | ±75 s                             | ±29 tok/s   | 4,5 tok/s | 12,9 s      | ya (level 4, 2×) |
+
+Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai. Memori di CPU: Ringan ±3,9 GB privat (+3 GB cache file yang bisa dilepas OS); Standar ±13 GB RSS, karena llama.cpp menyalin bobot ke format khusus CPU. `--no-repack` menurunkannya ke 7,8 GB tapi 40% lebih lambat. Keputusan ditunda sampai ada angka dari laptop asli dengan GPU.
+
+**Berikutnya:** jalankan "Tes kecepatan" di laptop Windows (iGPU) dan MacBook Air, lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
 
 ## 5. Sumber jawaban siswa
 
@@ -124,8 +145,8 @@ qoreksian/
 │  ├─ components/ui/    # shadcn (dipindah dari repo lama)
 │  ├─ lib/              # llm client, parsers, db, i18n
 │  └─ locales/          # id, en
-├─ src-tauri/           # Rust: lifecycle sidecar, download model, deteksi hardware
-│  └─ binaries/         # llama-server per platform (diunduh saat build/CI)
+├─ src-tauri/           # Rust: lifecycle llama-server, download/import model, deteksi hardware
+│  └─ llama/            # llama-server per platform (diunduh saat build/CI)
 ├─ eval/                # dataset contoh + skrip benchmark
 └─ docs/
 ```
@@ -134,15 +155,15 @@ qoreksian/
 
 ## 11. Tahapan
 
-| Fase                   | Isi                                                                                                                          | Hasil yang bisa dicoba                                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **0. Fondasi**         | Bersihkan template; setup Tauri 2 + Vite + React + Tailwind + bun; lint/format/test; CI GitHub Actions build Windows & macOS | App kosong yang bisa dibuka di Win/Mac                      |
-| **1. Inference lokal** | Sidecar llama-server, deteksi hardware, download/import model, benchmark kandidat model                                      | Bisa "ngobrol" dengan model offline + angka kecepatan nyata |
-| **2. Inti penilaian**  | Editor rubrik, input teks, mesin penilaian per kriteria, layar review                                                        | **MVP:** nilai esai yang diketik berdasarkan rubrik         |
-| **3. Input lengkap**   | DOCX/PDF, import CSV/XLSX Google Forms, batch queue                                                                          | Nilai satu kelas sekaligus                                  |
-| **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi                                                                                        | Nilai dari foto                                             |
-| **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                             |
-| **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                                  |
+| Fase                   | Isi                                                                                                                          | Hasil yang bisa dicoba                                |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **0. Fondasi**         | Bersihkan template; setup Tauri 2 + Vite + React + Tailwind + bun; lint/format/test; CI GitHub Actions build Windows & macOS | App kosong yang bisa dibuka di Win/Mac                |
+| **1. Inference lokal** | Sidecar llama-server, deteksi hardware, download/import model, benchmark kandidat model                                      | Model terpasang & jalan offline + layar tes kecepatan |
+| **2. Inti penilaian**  | Editor rubrik, input teks, mesin penilaian per kriteria, layar review                                                        | **MVP:** nilai esai yang diketik berdasarkan rubrik   |
+| **3. Input lengkap**   | DOCX/PDF, import CSV/XLSX Google Forms, batch queue                                                                          | Nilai satu kelas sekaligus                            |
+| **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi                                                                                        | Nilai dari foto                                       |
+| **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                       |
+| **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                            |
 
 ## 12. Risiko & hal yang perlu diputuskan
 

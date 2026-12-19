@@ -3,20 +3,137 @@
     "name": "Qoreksian",
     "tagline": "Rubric-based essay grading assistant that runs offline on your laptop."
   },
+  "nav": {
+    "home": "Home",
+    "models": "AI model",
+    "benchmark": "Speed test"
+  },
   "settings": {
     "language": "Display language",
     "theme": {
       "toggle": "Toggle light/dark theme"
     }
   },
+  "common": {
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "copy": "Copy",
+    "copied": "Copied",
+    "desktopOnly": "This feature is only available in the desktop app."
+  },
   "home": {
     "status_title": "App status",
-    "status_desc": "Early build (Phase 0). Grading features are under construction.",
+    "status_desc": "Early build (Phase 1). Grading features are under construction.",
     "version": "Version",
     "platform": "System",
     "runtime": "Mode",
     "runtime_desktop": "Desktop app",
     "runtime_browser": "Browser preview (desktop features unavailable)",
-    "privacy": "All student data is stored and processed only on this device."
+    "privacy": "All student data is stored and processed only on this device.",
+    "setupTitle": "Install an AI model first",
+    "setupDesc": "Qoreksian needs an AI model on this laptop. Download it once (~3 GB) or copy it from a USB stick.",
+    "setupAction": "Install model",
+    "engine": "AI engine"
+  },
+  "hardware": {
+    "title": "This laptop",
+    "ram": "RAM",
+    "cpu": "Processor",
+    "recommend": "Recommended: {{tier}} model"
+  },
+  "tier": {
+    "ringan": "Light",
+    "standar": "Standard",
+    "ringanDesc": "For laptops with 8 GB RAM. Faster, good grading quality.",
+    "standarDesc": "For laptops with 16 GB RAM or more. More careful grading, slower."
+  },
+  "models": {
+    "title": "AI model",
+    "desc": "Choose the model that fits your laptop. It only needs to be installed once and works without internet.",
+    "recommended": "Recommended",
+    "installed": "Installed",
+    "notInstalled": "Not installed",
+    "partial": "Download incomplete ({{percent}}%)",
+    "size": "Size",
+    "license": "License",
+    "lowMemory": "This laptop may not have enough RAM for this model; it may be slow or fail to load.",
+    "download": "Download",
+    "resume": "Resume download",
+    "delete": "Delete",
+    "deleteConfirm": "Delete the {{name}} model from this laptop?",
+    "use": "Use",
+    "inUse": "In use",
+    "importTitle": "Install from a USB stick",
+    "importDesc": "No internet? Copy the model files (.gguf) from another laptop that already has them. Qoreksian checks that they are genuine.",
+    "importFiles": "Choose .gguf files",
+    "importFolder": "Choose folder",
+    "openFolder": "Open model folder",
+    "openFolderDesc": "To share the model with other teachers: copy this folder's contents to a USB stick.",
+    "importDone": "{{count}} file(s) installed.",
+    "transfer": {
+      "downloading": "Downloading {{file}}",
+      "copying": "Copying {{file}}",
+      "verifying": "Verifying {{file}}…",
+      "speed": "{{speed}}/s"
+    }
+  },
+  "engine": {
+    "state": {
+      "stopped": "Off",
+      "starting": "Loading model…",
+      "ready": "Ready",
+      "failed": "Failed"
+    },
+    "start": "Start",
+    "stop": "Stop",
+    "accelerator": "Running on",
+    "cpu": "CPU (processor)",
+    "gpu": "GPU {{backend}}: {{device}}",
+    "memory": "Memory used",
+    "loadTime": "Load time",
+    "missing": "The AI engine (llama-server) was not found in this installation.",
+    "noModel": "No model installed yet.",
+    "showLog": "Show technical log",
+    "loadingHint": "Loading the model can take 10–60 seconds depending on the laptop."
+  },
+  "benchmark": {
+    "title": "Speed test",
+    "desc": "Measures how fast this laptop grades an essay and reads a photo. The results help us choose the right model for different laptops.",
+    "needEngine": "Start the AI engine on the AI model page first.",
+    "run": "Start test",
+    "running": "Running…",
+    "steps": {
+      "grading1": "Grading a sample essay (1/2)",
+      "grading2": "Grading it again to check consistency (2/2)",
+      "vision": "Reading text from an image"
+    },
+    "results": "Results",
+    "grading": "Essay grading",
+    "vision": "Image reading",
+    "time": "Time",
+    "promptSpeed": "Reading",
+    "genSpeed": "Writing",
+    "tokPerSec": "{{value}} tokens/s",
+    "level": "Level",
+    "consistent": "Consistent",
+    "consistentYes": "Yes, same grade in both runs",
+    "consistentNo": "No, grades differ",
+    "visionText": "Text read",
+    "sampleOutput": "Sample grading output",
+    "reason": "Reason",
+    "evidence": "Evidence",
+    "suggestion": "Suggestion",
+    "copyReport": "Copy report",
+    "reportHint": "Send this report to the developers to help choose models."
+  },
+  "errors": {
+    "network": "Internet connection problem. Try again later; the download resumes where it stopped.",
+    "disk_space": "Not enough storage space. Free up some space and try again.",
+    "checksum": "The file is damaged or does not match, so it was deleted. Please try again.",
+    "invalid_file": "The selected files are not Qoreksian models.",
+    "cancelled": "Cancelled.",
+    "busy": "A download or copy is still running.",
+    "engine": "The AI engine ran into a problem.",
+    "generic": "Something went wrong."
   }
 }

@@ -1,0 +1,138 @@
+/** Typed wrappers around the Rust commands in src-tauri/src/lib.rs. */
+import { Channel, invoke } from "@tauri-apps/api/core";
+
+export type Tier = "ringan" | "standar";
+export type FileRole = "model" | "mmproj";
+
+export type HardwareInfo = {
+  os: string;
+  osVersion: string;
+  arch: string;
+  cpu: string;
+  cpuCores: number;
+  totalMemory: number;
+  availableMemory: number;
+  recommendedTier: Tier;
+};
+
+export type ModelSpec = {
+  id: string;
+  tier: Tier;
+  displayName: string;
+  license: string;
+  sourceUrl: string;
+  minMemory: number;
+  contextSize: number;
+};
+
+export type FileStatus = {
+  fileName: string;
+  role: FileRole;
+  size: number;
+  installed: boolean;
+  partialBytes: number;
+};
+
+export type ModelEntry = {
+  spec: ModelSpec;
+  totalSize: number;
+  installed: boolean;
+  files: FileStatus[];
+};
+
+export type TransferEvent =
+  | { event: "progress"; fileName: string; doneBytes: number; totalBytes: number }
+  | { event: "verifying"; fileName: string }
+  | { event: "fileDone"; modelId: string; fileName: string };
+
+export type ImportedFile = { modelId: string; fileName: string };
+
+export type EngineState = "stopped" | "starting" | "ready" | "failed";
+
+export type Accelerator = {
+  backend: string | null;
+  device: string | null;
+  memoryMib: number | null;
+};
+
+export type EngineStatus = {
+  state: EngineState;
+  modelId: string | null;
+  loadMs: number | null;
+  memoryBytes: number | null;
+  accelerator: Accelerator;
+  error: string | null;
+};
+
+export type ChatContentPart =
+  { type: "text"; text: string } | { type: "image_url"; image_url: { url: string } };
+
+export type ChatMessage = {
+  role: "system" | "user" | "assistant";
+  content: string | ChatContentPart[];
+};
+
+export type ChatRequest = {
+  messages: ChatMessage[];
+  jsonSchema?: object;
+  maxTokens?: number;
+  temperature?: number;
+  seed?: number;
+  /** Reuse the cached prompt prefix (default true). */
+  cachePrompt?: boolean;
+};
+
+export type Timings = {
+  promptTokens: number | null;
+  promptMs: number | null;
+  promptPerSecond: number | null;
+  predictedTokens: number | null;
+  predictedMs: number | null;
+  predictedPerSecond: number | null;
+};
+
+export type ChatResult = {
+  content: string;
+  finishReason: string | null;
+  timings: Timings;
+  wallMs: number;
+};
+
+/** Shape of errors thrown by commands (see src-tauri/src/error.rs). */
+export type AppError = { kind: string; message: string };
+
+export function isAppError(e: unknown): e is AppError {
+  return typeof e === "object" && e !== null && "kind" in e && "message" in e;
+}
+
+function channel<T>(onEvent?: (e: T) => void): Channel<T> {
+  const ch = new Channel<T>();
+  if (onEvent) ch.onmessage = onEvent;
+  return ch;
+}
+
+export const api = {
+  hardwareInfo: () => invoke<HardwareInfo>("hardware_info"),
+
+  modelsList: () => invoke<ModelEntry[]>("models_list"),
+  modelsDir: () => invoke<string>("models_dir"),
+  modelDownload: (id: string, onEvent: (e: TransferEvent) => void) =>
+    invoke<ModelEntry>("model_download", { id, onEvent: channel(onEvent) }),
+  modelImport: (paths: string[], onEvent: (e: TransferEvent) => void) =>
+    invoke<ImportedFile[]>("model_import", { paths, onEvent: channel(onEvent) }),
+  modelDelete: (id: string) => invoke<void>("model_delete", { id }),
+  transferCancel: () => invoke<void>("transfer_cancel"),
+
+  engineAvailable: () => invoke<boolean>("engine_available"),
+  engineStart: (id: string) => invoke<EngineStatus>("engine_start", { id }),
+  engineStop: () => invoke<EngineStatus>("engine_stop"),
+  engineStatus: () => invoke<EngineStatus>("engine_status"),
+  engineLog: () => invoke<string[]>("engine_log"),
+
+  chat: (request: ChatRequest, onDelta?: (text: string) => void) =>
+    invoke<ChatResult>("llm_chat", {
+      request,
+      onEvent: channel<{ event: "delta"; text: string }>((e) => onDelta?.(e.text)),
+    }),
+  chatCancel: () => invoke<void>("llm_cancel"),
+};

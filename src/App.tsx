@@ -1,23 +1,30 @@
-import { GraduationCap, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Gauge, GraduationCap, Home, Sparkles } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageSelect } from "@/components/language-select";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { BenchmarkPage } from "@/features/benchmark/benchmark-page";
+import { HomePage } from "@/features/home/home-page";
+import { ModelsPage } from "@/features/models/models-page";
+import { inDesktop } from "@/lib/tauri";
+import { cn } from "@/lib/utils";
+
+export type Page = "home" | "models" | "benchmark";
+
+const NAV: { page: Page; icon: typeof Home }[] = [
+  { page: "home", icon: Home },
+  { page: "models", icon: Sparkles },
+  { page: "benchmark", icon: Gauge },
+];
 
 export default function App() {
   const { t } = useTranslation();
-  const [info, setInfo] = useState<AppInfo | null>(null);
-
-  useEffect(() => {
-    getAppInfo()
-      .then(setInfo)
-      .catch((e: unknown) => console.error("app_info failed", e));
-  }, []);
+  const [page, setPage] = useState<Page>("home");
+  const desktop = inDesktop();
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex h-dvh flex-col">
       <header className="flex items-center justify-between gap-4 border-b px-6 py-3">
         <div className="flex items-center gap-2">
           <GraduationCap className="size-6" aria-hidden />
@@ -29,37 +36,41 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-6">
-        <p className="text-muted-foreground">{t("app.tagline")}</p>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("home.status_title")}</CardTitle>
-            <CardDescription>{t("home.status_desc")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
-              <dt className="text-muted-foreground">{t("home.runtime")}</dt>
-              <dd>{inDesktop() ? t("home.runtime_desktop") : t("home.runtime_browser")}</dd>
-              {info && (
-                <>
-                  <dt className="text-muted-foreground">{t("home.version")}</dt>
-                  <dd>{info.version}</dd>
-                  <dt className="text-muted-foreground">{t("home.platform")}</dt>
-                  <dd>
-                    {info.os} / {info.arch}
-                  </dd>
-                </>
+      <div className="flex min-h-0 flex-1">
+        <nav aria-label="Main" className="flex w-52 shrink-0 flex-col gap-1 border-r p-3">
+          {NAV.map(({ page: p, icon: Icon }) => (
+            <button
+              key={p}
+              type="button"
+              aria-current={page === p ? "page" : undefined}
+              onClick={() => setPage(p)}
+              className={cn(
+                "flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-accent",
+                page === p && "bg-accent font-medium",
               )}
-            </dl>
-          </CardContent>
-        </Card>
+            >
+              <Icon className="size-4" aria-hidden />
+              {t(`nav.${p}`)}
+            </button>
+          ))}
+        </nav>
 
-        <p className="flex items-center gap-2 text-muted-foreground text-sm">
-          <ShieldCheck className="size-4" aria-hidden />
-          {t("home.privacy")}
-        </p>
-      </main>
+        <main className="flex-1 overflow-y-auto">
+          <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
+            {page !== "home" && !desktop ? (
+              <Alert>
+                <AlertDescription>{t("common.desktopOnly")}</AlertDescription>
+              </Alert>
+            ) : page === "home" ? (
+              <HomePage onGoToModels={() => setPage("models")} />
+            ) : page === "models" ? (
+              <ModelsPage />
+            ) : (
+              <BenchmarkPage onGoToModels={() => setPage("models")} />
+            )}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
