@@ -35,6 +35,8 @@ const STYLES: Record<FeedbackStyle, StyleConfig> = {
       "Tulis alasan yang jelas (3-5 kalimat) yang menghubungkan bukti dengan deskripsi level, " +
       "dan saran konkret yang bisa langsung dibaca siswa.",
     maxEvidence: 4,
+    // Quotes stay short even here; whole paragraphs only slow the AI down.
+    maxEvidenceChars: 300,
     maxTokens: 900,
   },
 };
