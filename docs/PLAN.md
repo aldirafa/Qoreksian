@@ -162,13 +162,16 @@ Diputuskan di Fase 2:
 
 ## 8. Penilaian satu kelas (Fase 3, rancangan)
 
-> **Status: rancangan, belum dikerjakan.** Ditulis untuk direview dulu. Pertanyaan yang perlu dijawab ada di bagian akhir.
+> **Status: rancangan, belum dikerjakan.** Keputusan dari review pertama sudah dimasukkan (§8.7).
 
 Yang sudah diputuskan:
 
 - **Jawaban masuk dari Excel/CSV** (misalnya ekspor Google Form) atau **ditempel satu per satu**. Banyak file Word per siswa dan foto belum masuk Fase 3.
 - **Skala:** satu kelas, ±30–40 siswa per soal.
 - **Hasil:** rekap Excel dan nilai yang siap dimasukkan ke **e-Rapor**.
+- **Nilai akhir:** ada tombol isi dengan rumus; hasilnya tetap bisa diubah per siswa (§8.4).
+- **Penyimpanan tugas:** guru memilih di pengaturan, hapus manual atau otomatis (§8.1).
+- **Daftar kelas:** bisa disimpan kalau guru mau (§8.2).
 
 ### 8.1 Tugas
 
@@ -179,6 +182,11 @@ Fase 3 menambah konsep **Tugas**: satu soal + satu rubrik + pengaturan penilaian
 - Tugas **disimpan di laptop** (`tasks/<id>.json` di folder data app) supaya penilaian bisa dilanjutkan setelah app ditutup atau laptop mati. Hasil disimpan per siswa begitu selesai.
 - Rubrik **disalin** ke dalam tugas, supaya mengedit rubrik tersimpan tidak mengubah tugas yang sudah dinilai.
 - Tugas bisa dihapus. Isinya data siswa, jadi tidak pernah keluar dari laptop.
+- **Pengaturan "Hapus tugas lama":**
+  - **Manual** (default): tugas tetap ada sampai guru menghapusnya.
+  - **Otomatis**: tugas yang tidak dibuka selama 30, 90, atau 180 hari (dipilih guru) dihapus saat app dibuka.
+  - Tugas yang antriannya belum selesai tidak pernah dihapus otomatis.
+  - Sebelum menghapus otomatis, app menampilkan daftar tugas yang akan dihapus dengan tombol **Simpan dulu** (ekspor rekap) dan **Batalkan**.
 
 ### 8.2 Memasukkan jawaban
 
@@ -198,6 +206,13 @@ Detail teknis:
 
 - File dibaca di Rust: `calamine` untuk spreadsheet (sudah dipakai), crate `csv` untuk CSV. Command baru `sheet_rows(path)` mengembalikan sel per baris, bukan teks yang dirapikan.
 - CSV: deteksi pemisah `,` atau `;` (Excel berbahasa Indonesia sering memakai `;`), buang BOM UTF-8, dan dukung sel berisi baris baru (jawaban panjang Google Form).
+
+**Daftar kelas (opsional)**
+
+- Setelah impor, app menawarkan **Simpan sebagai daftar kelas** (nama kelas, misalnya "VIII B"). Yang disimpan hanya nama, NIS/NISN, dan no. absen, bukan jawaban.
+- Saat membuat tugas berikutnya, guru bisa mulai dari daftar kelas: siswa sudah ada, tinggal mengisi jawaban (tempel, atau impor file yang dicocokkan lewat NIS/nama).
+- Disimpan di `classes/<id>.json`. Daftar kelas dikelola sendiri (ubah, hapus) dan tidak ikut terhapus otomatis bersama tugas.
+- Kalau tidak dipakai, tugas cukup memakai nama dari file jawaban.
 
 **B. Tempel satu per satu**
 
@@ -233,7 +248,12 @@ Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **dit
   - _sudah dicek guru_
 - Filter "perlu dicek" supaya guru mulai dari yang paling berisiko.
 - Klik satu siswa untuk membuka tampilan hasil yang sudah ada (highlight bukti, edit level/skor/alasan/saran). Ada tombol sebelumnya/berikutnya dan tombol **Tandai sudah dicek**.
-- **Nilai akhir** tetap diisi guru. Untuk satu kelas, guru bisa menekan **Isi nilai akhir dengan rumus** dan memilih aturannya sendiri, misalnya `jumlah skor ÷ skor maksimal × 100`, dibulatkan. Hasilnya tetap bisa diubah per siswa, dan app tidak pernah mengisinya tanpa diminta (lihat pertanyaan 1).
+- **Nilai akhir** tetap keputusan guru. Tombol **Isi nilai akhir dengan rumus**:
+  - Guru memilih rumusnya. Bawaannya `jumlah skor ÷ skor maksimal × 100`, dengan pembulatan ke bilangan bulat terdekat (bisa diganti ke bawah atau ke atas). Bisa juga skala lain, misalnya maksimal 10.
+  - Pratinjau dulu sebelum diterapkan. Hanya siswa yang sudah dinilai yang diisi.
+  - Nilai yang sudah diubah guru secara manual **tidak ditimpa**, kecuali guru memilih "timpa semua".
+  - Hasilnya tetap bisa diubah per siswa. Rumus yang dipakai dicatat di sheet Info saat ekspor.
+  - App tidak pernah mengisi nilai akhir tanpa tombol ini ditekan.
 
 ### 8.5 Ekspor
 
@@ -242,12 +262,31 @@ Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **dit
   - **Detail**: satu baris per siswa per kriteria: level, skor, alasan, saran, bukti.
   - **Info**: soal, rubrik, model, dan pengaturan penilaian.
 - **Saran untuk siswa:** salin semua saran per siswa sebagai teks, siap dibagikan.
-- **e-Rapor:** format impor e-Rapor berbeda menurut jenjang dan versi aplikasinya, jadi app tidak menebak formatnya. Rencananya:
-  1. Guru mengunduh **template impor nilai** dari e-Rapor sekolahnya (file Excel).
-  2. Di Qoreksian guru memilih template itu, lalu menunjuk kolom pencocok (NISN/NIS atau nama) dan kolom tempat nilai diisi. App menebak kolom ini dari judulnya.
-  3. App mengisi nilai akhir ke salinan template dan menyimpannya sebagai file baru. Siswa yang tidak cocok ditampilkan, bukan dilewati diam-diam.
+- **e-Rapor:** lihat §8.5.1.
 
-  Cara ini butuh **satu contoh template asli** untuk diuji (lihat pertanyaan 2). Selama belum ada, cadangannya adalah kolom NIS + nama + nilai akhir di sheet Rekap yang bisa disalin-tempel ke template.
+#### 8.5.1 Mengisi template e-Rapor
+
+Yang diketahui dari panduan dan artikel di internet (belum ada template resmi yang bisa diunduh bebas, karena template dibuat oleh aplikasi e-Rapor masing-masing sekolah):
+
+- Di e-Rapor, guru membuka menu input nilai → **import**, memilih kelas, mata pelajaran, dan semester, lalu mengunduh **format Excel**. Format itu hanya berlaku untuk kelas, mapel, dan semester yang dipilih.
+- Format harus dipakai apa adanya dan disimpan sebagai `.xlsx` atau `.xls`.
+- Nilai berupa **angka 1–100** tanpa rumus (sel berisi angka biasa).
+- Kolom identitas yang lazim: No, Nama, NISN, NIS, L/P. Kolom nilai bisa satu (nilai rapor) atau beberapa (sumatif per tujuan pembelajaran/lingkup materi, ASTS, ASAS), tergantung versi dan jenjang.
+
+Jadi app **tidak menebak formatnya**, melainkan mengisi template milik guru:
+
+1. Guru mengunduh format impor dari e-Rapor sekolahnya.
+2. Di Qoreksian guru memilih file itu. App mencari baris judul, lalu menebak:
+   - kolom pencocok: NISN, lalu NIS, lalu nama;
+   - kolom tujuan: guru memilih sendiri kolom nilai mana yang diisi, misalnya satu kolom sumatif untuk tugas esai ini.
+3. Pratinjau: siswa yang cocok, siswa di template yang tidak ada di tugas, dan siswa di tugas yang tidak ada di template. Yang tidak cocok ditampilkan, bukan dilewati diam-diam. Pencocokan nama mengabaikan huruf besar/kecil dan spasi ganda.
+4. App menulis **nilai akhir sebagai bilangan bulat** (tanpa rumus) ke salinan template, menyimpannya sebagai file baru, dan **tidak mengubah sel lain** (judul, kolom tersembunyi, validasi). Siswa tanpa nilai akhir dibiarkan kosong.
+
+Teknis: menyalin template sambil hanya mengganti nilai sel lebih aman dilakukan langsung di XML `.xlsx` (crate `zip` + `quick-xml`, keduanya sudah dipakai), karena `rust_xlsxwriter` hanya bisa membuat file baru. Template `.xls` (format lama) tidak bisa ditulis ulang dengan aman. Untuk `.xls`, app meminta guru membuka dan menyimpannya sebagai `.xlsx` dulu, atau memakai cadangan di bawah.
+
+**Cadangan:** sheet **Rekap** punya kolom NISN, NIS, nama, dan nilai akhir dengan urutan yang bisa disalin-tempel ke template.
+
+**Untuk diuji:** begitu ada guru yang bisa mengunduh format impor asli (setelah liburan), uji dengan file itu. Sampai saat itu dikembangkan dengan template tiruan berdasarkan uraian di atas.
 
 ### 8.6 Urutan pengerjaan
 
@@ -256,15 +295,19 @@ Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **dit
 3. Impor Excel/CSV + pemetaan kolom.
 4. Rekap + review per siswa + status.
 5. Ekspor rekap Excel dan saran.
-6. Isi template e-Rapor (setelah ada contoh template).
-7. Ukur waktu satu kelas di Mac dan Windows.
+6. Isi nilai akhir dengan rumus.
+7. Pengaturan hapus tugas (manual/otomatis) dan daftar kelas.
+8. Isi template e-Rapor (template tiruan dulu, lalu uji dengan format asli).
+9. Ukur waktu satu kelas di Mac dan Windows.
 
-### 8.7 Pertanyaan untuk diputuskan
+### 8.7 Keputusan review
 
-1. **Rumus nilai akhir:** apakah boleh ada tombol "isi dengan rumus" yang dipilih guru (8.4)? Atau nilai akhir tetap diketik manual satu per satu?
-2. **Template e-Rapor:** bisa minta satu contoh file template impor nilai e-Rapor (boleh dikosongkan datanya)? Jenjang apa (SD/SMP/SMA/SMK)? Nilainya per mata pelajaran saja, atau per tujuan pembelajaran / sumatif?
-3. **Penyimpanan tugas:** tugas disimpan sampai guru menghapusnya. Perlu pengingat atau hapus otomatis setelah sekian waktu, mengingat isinya data siswa?
-4. **Kelas:** perlu daftar siswa per kelas yang disimpan (supaya nama dan NIS tidak diimpor ulang tiap tugas), atau cukup dari file jawaban?
+| Pertanyaan        | Keputusan                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| Rumus nilai akhir | Ada tombol "isi dengan rumus"; hasilnya bisa diubah per siswa.                                                |
+| Template e-Rapor  | Belum ada contoh asli (guru sedang libur). Dirancang dari uraian di internet; diuji dengan format asli nanti. |
+| Penyimpanan tugas | Ada pengaturan: hapus manual (default) atau otomatis.                                                         |
+| Daftar kelas      | Bisa disimpan, sebagai pilihan guru.                                                                          |
 
 ## 9. Kualitas & evaluasi
 
