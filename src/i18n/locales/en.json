@@ -1,0 +1,22 @@
+{
+  "app": {
+    "name": "Exam Essay Helper",
+    "tagline": "Rubric-based essay grading assistant that runs offline on your laptop."
+  },
+  "settings": {
+    "language": "Display language",
+    "theme": {
+      "toggle": "Toggle light/dark theme"
+    }
+  },
+  "home": {
+    "status_title": "App status",
+    "status_desc": "Early build (Phase 0). Grading features are under construction.",
+    "version": "Version",
+    "platform": "System",
+    "runtime": "Mode",
+    "runtime_desktop": "Desktop app",
+    "runtime_browser": "Browser preview (desktop features unavailable)",
+    "privacy": "All student data is stored and processed only on this device."
+  }
+}

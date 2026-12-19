@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Exam Essay Helper">
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="#1f2937"/>
+  <rect x="262" y="210" width="440" height="580" rx="40" fill="#f9fafb"/>
+  <rect x="322" y="300" width="250" height="32" rx="16" fill="#9ca3af"/>
+  <rect x="322" y="380" width="320" height="32" rx="16" fill="#9ca3af"/>
+  <rect x="322" y="460" width="280" height="32" rx="16" fill="#9ca3af"/>
+  <rect x="322" y="540" width="200" height="32" rx="16" fill="#9ca3af"/>
+  <circle cx="712" cy="712" r="170" fill="#22c55e"/>
+  <path d="M630 712 l58 58 l112 -122" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

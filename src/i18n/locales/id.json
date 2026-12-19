@@ -1,0 +1,22 @@
+{
+  "app": {
+    "name": "Exam Essay Helper",
+    "tagline": "Asisten penilaian esai berbasis rubrik, berjalan offline di laptop Anda."
+  },
+  "settings": {
+    "language": "Bahasa tampilan",
+    "theme": {
+      "toggle": "Ganti tema terang/gelap"
+    }
+  },
+  "home": {
+    "status_title": "Status aplikasi",
+    "status_desc": "Versi awal (Fase 0). Fitur penilaian sedang dibangun.",
+    "version": "Versi",
+    "platform": "Sistem",
+    "runtime": "Mode",
+    "runtime_desktop": "Aplikasi desktop",
+    "runtime_browser": "Pratinjau browser (tanpa fitur desktop)",
+    "privacy": "Semua data siswa disimpan dan diproses hanya di perangkat ini."
+  }
+}

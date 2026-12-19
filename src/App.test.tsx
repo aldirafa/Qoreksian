@@ -1,0 +1,41 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+import App from "./App";
+import { setLanguage } from "./i18n";
+import { ThemeProvider } from "./lib/theme";
+
+function renderApp() {
+  return render(
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>,
+  );
+}
+
+describe("App shell", () => {
+  beforeEach(async () => {
+    await setLanguage("id");
+    document.documentElement.classList.remove("dark");
+  });
+
+  it("renders in Indonesian by default and reports browser mode", () => {
+    renderApp();
+    expect(screen.getByRole("heading", { name: "Exam Essay Helper" })).toBeInTheDocument();
+    expect(screen.getByText(/Pratinjau browser/)).toBeInTheDocument();
+  });
+
+  it("switches to English", async () => {
+    await setLanguage("en");
+    renderApp();
+    expect(screen.getByText(/Browser preview/)).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("toggles dark mode and remembers it", async () => {
+    renderApp();
+    await userEvent.click(screen.getByRole("button", { name: /tema/i }));
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("eeh.theme")).toBe("dark");
+  });
+});
