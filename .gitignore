@@ -6,9 +6,9 @@ dist/
 src-tauri/target/
 src-tauri/gen/schemas/
 
-# llama.cpp sidecar binaries are downloaded at build time (see docs/PLAN.md)
-src-tauri/binaries/*
-!src-tauri/binaries/.gitkeep
+# llama.cpp server is downloaded at build time (scripts/fetch-llama.ts)
+src-tauri/llama/*
+!src-tauri/llama/README.md
 
 # models are never committed
 *.gguf

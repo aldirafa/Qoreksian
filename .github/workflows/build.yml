@@ -1,6 +1,7 @@
 name: Build installers
 
 # Manual run: installers are attached to the workflow run as artifacts.
+# macOS builds are Apple Silicon only: llama.cpp publishes no Intel macOS build.
 # Tag push (v*): a draft GitHub Release is created with the installers.
 on:
   workflow_dispatch:
@@ -24,10 +25,6 @@ jobs:
             platform: macos-latest
             args: --target aarch64-apple-darwin
             rust_targets: aarch64-apple-darwin
-          - name: macOS (Intel)
-            platform: macos-latest
-            args: --target x86_64-apple-darwin
-            rust_targets: x86_64-apple-darwin
           - name: Windows
             platform: windows-latest
             args: ""
@@ -57,6 +54,14 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
 
+      # Cache the downloaded llama.cpp release between runs.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/llama
+          key: llama-${{ runner.os }}-${{ hashFiles('scripts/llama.json') }}
+
+      # tauri-action runs `beforeBuildCommand`, which fetches llama-server
+      # (scripts/fetch-llama.ts) and verifies it against the release checksum.
       - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -66,12 +71,12 @@ jobs:
           uploadWorkflowArtifacts: true
           # Only create a (draft) release for tag pushes.
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
-          releaseName: "Exam Essay Helper ${{ github.ref_name }}"
+          releaseName: "Qoreksian ${{ github.ref_name }}"
           releaseBody: |
             Installers are not code-signed yet.
             - Windows: on the SmartScreen warning, click "More info" then "Run anyway".
             - macOS: move the app to Applications, then run
-              `xattr -cr "/Applications/Exam Essay Helper.app"` in Terminal.
+              `xattr -cr "/Applications/Qoreksian.app"` in Terminal.
             See README for details.
           releaseDraft: true
           prerelease: true

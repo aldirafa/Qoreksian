@@ -3,12 +3,15 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
 import { setLanguage } from "./i18n";
+import { AppStateProvider } from "./lib/app-state";
 import { ThemeProvider } from "./lib/theme";
 
 function renderApp() {
   return render(
     <ThemeProvider>
-      <App />
+      <AppStateProvider>
+        <App />
+      </AppStateProvider>
     </ThemeProvider>,
   );
 }
@@ -21,7 +24,7 @@ describe("App shell", () => {
 
   it("renders in Indonesian by default and reports browser mode", () => {
     renderApp();
-    expect(screen.getByRole("heading", { name: "Exam Essay Helper" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Qoreksian" })).toBeInTheDocument();
     expect(screen.getByText(/Pratinjau browser/)).toBeInTheDocument();
   });
 
@@ -36,6 +39,6 @@ describe("App shell", () => {
     renderApp();
     await userEvent.click(screen.getByRole("button", { name: /tema/i }));
     expect(document.documentElement).toHaveClass("dark");
-    expect(localStorage.getItem("eeh.theme")).toBe("dark");
+    expect(localStorage.getItem("qoreksian.theme")).toBe("dark");
   });
 });

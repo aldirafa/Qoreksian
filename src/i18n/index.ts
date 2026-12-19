@@ -10,7 +10,7 @@ export const LANGUAGES = [
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
 
-const STORAGE_KEY = "eeh.language";
+const STORAGE_KEY = "qoreksian.language";
 
 function isSupported(code: string | null | undefined): code is LanguageCode {
   return LANGUAGES.some((l) => l.code === code);

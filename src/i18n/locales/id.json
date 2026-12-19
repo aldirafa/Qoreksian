@@ -1,7 +1,12 @@
 {
   "app": {
-    "name": "Exam Essay Helper",
+    "name": "Qoreksian",
     "tagline": "Asisten penilaian esai berbasis rubrik, berjalan offline di laptop Anda."
+  },
+  "nav": {
+    "home": "Beranda",
+    "models": "Model AI",
+    "benchmark": "Tes kecepatan"
   },
   "settings": {
     "language": "Bahasa tampilan",
@@ -9,14 +14,161 @@
       "toggle": "Ganti tema terang/gelap"
     }
   },
+  "common": {
+    "cancel": "Batal",
+    "retry": "Coba lagi",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "desktopOnly": "Fitur ini hanya tersedia di aplikasi desktop."
+  },
   "home": {
     "status_title": "Status aplikasi",
-    "status_desc": "Versi awal (Fase 0). Fitur penilaian sedang dibangun.",
+    "status_desc": "Versi awal (Fase 1). Fitur penilaian sedang dibangun.",
     "version": "Versi",
     "platform": "Sistem",
     "runtime": "Mode",
     "runtime_desktop": "Aplikasi desktop",
     "runtime_browser": "Pratinjau browser (tanpa fitur desktop)",
-    "privacy": "Semua data siswa disimpan dan diproses hanya di perangkat ini."
+    "privacy": "Semua data siswa disimpan dan diproses hanya di perangkat ini.",
+    "setupTitle": "Pasang model AI dulu",
+    "setupDesc": "Qoreksian butuh model AI di laptop ini. Download sekali (±3 GB) atau salin dari flashdisk.",
+    "setupAction": "Pasang model",
+    "engine": "Mesin AI"
+  },
+  "hardware": {
+    "title": "Laptop ini",
+    "ram": "RAM",
+    "cpu": "Prosesor",
+    "recommend": "Rekomendasi: model {{tier}}"
+  },
+  "tier": {
+    "ringan": "Ringan",
+    "standar": "Standar",
+    "ringanDesc": "Untuk laptop RAM 8 GB. Lebih cepat, penilaian cukup baik.",
+    "standarDesc": "Untuk laptop RAM 16 GB atau lebih. Penilaian lebih teliti, lebih lambat."
+  },
+  "models": {
+    "title": "Model AI",
+    "desc": "Pilih model yang cocok dengan laptop Anda. Model hanya perlu dipasang sekali dan bisa dipakai tanpa internet.",
+    "recommended": "Direkomendasikan",
+    "installed": "Terpasang",
+    "notInstalled": "Belum dipasang",
+    "partial": "Download belum selesai ({{percent}}%)",
+    "size": "Ukuran",
+    "license": "Lisensi",
+    "lowMemory": "RAM laptop ini mungkin kurang untuk model ini; bisa lambat atau gagal dimuat.",
+    "download": "Download",
+    "resume": "Lanjutkan download",
+    "delete": "Hapus",
+    "deleteConfirm": "Hapus model {{name}} dari laptop ini?",
+    "use": "Gunakan",
+    "inUse": "Sedang dipakai",
+    "importTitle": "Pasang dari flashdisk",
+    "importDesc": "Tidak ada internet? Salin file model (.gguf) dari laptop lain yang sudah memasangnya. Qoreksian akan memeriksa keasliannya.",
+    "importFiles": "Pilih file .gguf",
+    "importFolder": "Pilih folder",
+    "openFolder": "Buka folder model",
+    "openFolderDesc": "Untuk membagikan model ke guru lain: salin isi folder ini ke flashdisk.",
+    "importDone": "{{count}} file berhasil dipasang.",
+    "transfer": {
+      "downloading": "Mengunduh {{file}}",
+      "copying": "Menyalin {{file}}",
+      "verifying": "Memeriksa keaslian {{file}}…",
+      "speed": "{{speed}}/detik"
+    }
+  },
+  "engine": {
+    "state": {
+      "stopped": "Mati",
+      "starting": "Memuat model…",
+      "ready": "Siap",
+      "failed": "Gagal"
+    },
+    "start": "Nyalakan",
+    "stop": "Matikan",
+    "accelerator": "Diproses oleh",
+    "cpu": "CPU (prosesor)",
+    "gpu": "GPU {{backend}}: {{device}}",
+    "memory": "Memori (perkiraan)",
+    "loadTime": "Waktu muat",
+    "missing": "Mesin AI (llama-server) tidak ditemukan di instalasi ini.",
+    "noModel": "Belum ada model yang terpasang.",
+    "showLog": "Lihat log teknis",
+    "loadingHint": "Memuat model bisa memakan waktu 10 detik sampai 2–3 menit pada pemakaian pertama, tergantung laptop. Setelah itu app mengecek apakah GPU memberi jawaban yang benar.",
+    "mode": "Diproses dengan",
+    "modes": {
+      "auto": "Otomatis (disarankan)",
+      "gpu": "GPU",
+      "cpu": "CPU saja"
+    },
+    "modeHint": "Otomatis memakai GPU kalau jawabannya benar. Kalau GPU memberi jawaban kacau, app pindah ke CPU dan mengingatnya untuk laptop ini.",
+    "cpuWithGpu": "CPU (prosesor), GPU tidak dipakai",
+    "gpuCheck": {
+      "passed": "GPU lolos pengecekan: jawabannya benar.",
+      "fellBack": "GPU {{device}} memberi jawaban kacau, jadi app memakai CPU. Pilihan ini diingat untuk laptop ini.",
+      "knownBroken": "GPU {{device}} pernah memberi jawaban kacau di laptop ini, jadi app langsung memakai CPU.",
+      "failed": "GPU {{device}} memberi jawaban kacau, jadi hasil penilaian tidak bisa dipercaya. Pilih Otomatis atau CPU saja, lalu nyalakan ulang."
+    }
+  },
+  "benchmark": {
+    "title": "Tes kecepatan",
+    "desc": "Mengukur seberapa cepat laptop ini menilai esai dan membaca foto. Hasilnya membantu kami memilih model yang tepat untuk berbagai laptop.",
+    "needEngine": "Nyalakan mesin AI di halaman Model AI terlebih dahulu.",
+    "run": "Mulai tes",
+    "running": "Sedang berjalan…",
+    "steps": {
+      "grading1": "Menilai esai contoh (1/2)",
+      "grading2": "Menilai esai contoh lagi untuk cek konsistensi (2/2)",
+      "vision": "Membaca teks dari gambar"
+    },
+    "results": "Hasil",
+    "grading": "Penilaian esai",
+    "vision": "Baca gambar",
+    "time": "Waktu",
+    "promptSpeed": "Membaca",
+    "genSpeed": "Menulis",
+    "tokPerSec": "{{value}} token/detik",
+    "level": "Level",
+    "consistent": "Konsisten",
+    "consistentYes": "Ya, nilai sama di kedua percobaan",
+    "consistentNo": "Tidak, nilai berbeda",
+    "visionText": "Teks terbaca",
+    "sampleOutput": "Contoh hasil penilaian",
+    "reason": "Alasan",
+    "evidence": "Bukti",
+    "suggestion": "Saran",
+    "copyReport": "Salin laporan",
+    "reportHint": "Kirim laporan ini ke pengembang untuk membantu memilih model.",
+    "feedbackUsed": "Gaya feedback: {{style}}"
+  },
+  "errors": {
+    "network": "Koneksi internet bermasalah. Coba lagi nanti; download akan dilanjutkan dari posisi terakhir.",
+    "disk_space": "Ruang penyimpanan tidak cukup. Kosongkan sebagian ruang lalu coba lagi.",
+    "checksum": "File rusak atau tidak cocok, sehingga dihapus. Silakan ulangi.",
+    "invalid_file": "File yang dipilih bukan model Qoreksian.",
+    "cancelled": "Dibatalkan.",
+    "busy": "Masih ada proses download/salin yang berjalan.",
+    "engine": "Mesin AI bermasalah.",
+    "generic": "Terjadi kesalahan.",
+    "gpu_faulty_switched": "GPU memberi jawaban kacau, jadi hasil ini dibuang. App sudah pindah ke CPU dan akan mengingatnya untuk laptop ini. Silakan ulangi.",
+    "gpu_faulty": "GPU memberi jawaban kacau, jadi hasil ini dibuang. Pilih \"Otomatis\" atau \"CPU saja\" di halaman Model AI, lalu nyalakan ulang."
+  },
+  "feedback": {
+    "title": "Gaya feedback",
+    "desc": "Seberapa panjang AI menulis alasan dan saran untuk tiap kriteria. Sebagian besar waktu penilaian habis untuk menulis, jadi pilihan ini sangat memengaruhi kecepatan.",
+    "benefits": "Kelebihan",
+    "risks": "Risiko",
+    "ringkas": {
+      "name": "Ringkas",
+      "summary": "Alasan 1–2 kalimat, maksimal 2 kutipan bukti, saran 1 kalimat.",
+      "benefits": "Kira-kira 2–3× lebih cepat, cocok untuk laptop yang lambat dan kelas yang besar. Mudah dibaca sekilas.",
+      "risks": "Alasannya kurang rinci, jadi untuk nilai yang meragukan Bapak/Ibu mungkin perlu membaca esainya sendiri. Saran untuk siswa singkat."
+    },
+    "lengkap": {
+      "name": "Lengkap",
+      "summary": "Alasan 3–5 kalimat, sampai 4 kutipan bukti, saran yang lebih konkret.",
+      "benefits": "Lebih mudah memeriksa kenapa AI memberi nilai itu. Saran bisa langsung dibagikan ke siswa.",
+      "risks": "Kira-kira 2–3× lebih lama; di laptop lambat bisa lebih dari 1 menit per kriteria. Tulisan yang panjang juga lebih mungkin memuat kalimat yang kurang tepat, jadi tetap perlu dibaca."
+    }
   }
 }

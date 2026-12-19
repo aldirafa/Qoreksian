@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    examessayhelper_lib::run()
+    qoreksian_lib::run()
 }

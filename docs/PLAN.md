@@ -1,13 +1,13 @@
-# Exam Essay Helper: Rencana Pengembangan
+# Qoreksian: Rencana Pengembangan
 
-> Status: **Fase 0 selesai** (fondasi Tauri + Vite + React + bun, CI). Berikutnya: Fase 1.
+> Status: **Fase 1 selesai** (AI lokal: model, engine, tes kecepatan). Berikutnya: benchmark di laptop asli, lalu Fase 2.
 >
 > Keputusan yang sudah diambil:
-> - Dua pilihan model untuk guru: **Ringan** dan **Standar** (§4).
+> - Dua cara memasang model: **download dari Hugging Face** atau **import dari flashdisk**; dan dua pilihan model: **Ringan** dan **Standar** (§4). Model tidak ditaruh di GitHub Releases.
 > - Foto tulisan tangan: transkripsi → verifikasi guru → penilaian (§5).
-> - Platform: **Windows, macOS, dan Linux**.
+> - Platform: **Windows, macOS (Apple Silicon saja), dan Linux**. llama.cpp tidak menerbitkan build macOS Intel.
 > - Installer **tanpa code signing** untuk saat ini; pengguna Mac menjalankan `xattr` (lihat README).
-> - Nama app: masih didiskusikan (§13).
+> - Nama app: **Qoreksian** (§13).
 
 ## 1. Tujuan
 
@@ -54,12 +54,52 @@ Model **tidak dibundel di installer** (terlalu besar). Saat pertama dibuka, app 
 
 Guru hanya melihat **dua pilihan**: **Ringan** dan **Standar**. App merekomendasikan salah satunya berdasarkan RAM yang terdeteksi, dan guru bisa ganti manual:
 
-| Tier                   | Kandidat (difinalkan & dibenchmark di fase 1) | Ukuran ± |
-| ---------------------- | --------------------------------------------- | -------- |
-| Ringan (8 GB Windows)  | Gemma 3 4B IT / Qwen3-VL 4B, Q4_K_M + mmproj  | 3–3.5 GB |
-| Standar (≥16 GB / Mac) | Qwen3-VL 8B / Gemma 3 12B, Q4_K_M             | 5–8 GB   |
+| Pilihan     | Model       | File (Hugging Face `ggml-org`)                                 | Ukuran | RAM    |
+| ----------- | ----------- | -------------------------------------------------------------- | ------ | ------ |
+| **Ringan**  | Qwen3.5 4B  | `Qwen3.5-4B-Q4_K_M.gguf` + `mmproj-Qwen3.5-4B-Q8_0.gguf`       | 3,4 GB | 8 GB   |
+| **Standar** | Gemma 4 12B | `gemma-4-12B-it-Q4_0.gguf` + `mmproj-gemma-4-12B-it-Q8_0.gguf` | 7,4 GB | 16 GB+ |
 
-Kriteria pemilihan: multibahasa kuat (Indonesia, Inggris, bahasa asing lain), punya kemampuan vision (untuk foto tulisan tangan), lisensi mengizinkan distribusi, dan **konsistensi skor** di set uji kita sendiri (lihat §8). Daftar ini akan dicek ulang ke rilis model terbaru saat implementasi.
+Keduanya Apache-2.0, tidak perlu login, multibahasa, dan punya vision. Revisi repo dan SHA-256 dikunci di `src-tauri/src/catalog.rs`. Rekomendasi otomatis: Standar bila RAM ≥ 14 GiB (laptop "16 GB"), selain itu Ringan.
+
+Kandidat lain yang dilihat: Gemma 4 E4B (5,2 GB dengan mmproj, terlalu besar untuk 8 GB), Gemma 4 E2B (muat, tapi lebih lemah dari Qwen3.5 4B), Gemma 3 / Qwen3-VL (sudah tergantikan).
+
+### Engine (llama.cpp)
+
+- `llama-server` dari rilis resmi llama.cpp (versi dikunci di `scripts/llama.json`), dibundel sebagai resource Tauri: Windows **Vulkan** (iGPU Intel/AMD, fallback CPU), macOS **Metal** (arm64), Linux **Vulkan**. Checksum arsip dicek terhadap digest rilis GitHub saat build.
+- Berjalan di `127.0.0.1`, port acak, **API key acak** (via env, tidak terlihat di daftar proses), `--offline`, `--reasoning off`, `--parallel 1`, konteks 8192.
+- GPU dideteksi dengan `llama-server --list-devices`.
+- Server ikut mati saat app ditutup. Kalau app crash/di-kill: di Linux server langsung mati (PDEATHSIG); di Windows/macOS server yatim dimatikan saat app dibuka lagi (PID file).
+- Frontend tidak pernah bicara langsung ke server: semua lewat command Rust (`llm_chat`, streaming via Tauri Channel).
+
+### Hasil uji awal (server cloud, 4 vCPU Xeon, tanpa GPU)
+
+| Model                 | Muat  | Nilai 1 kriteria (esai ±180 kata) | Baca prompt | Tulis     | Baca gambar | Konsisten        |
+| --------------------- | ----- | --------------------------------- | ----------- | --------- | ----------- | ---------------- |
+| Ringan (Qwen3.5 4B)   | 4,8 s | ±40 s                             | ±100 tok/s  | 7,7 tok/s | 8,4 s       | ya (level 4, 2×) |
+| Standar (Gemma 4 12B) | ±11 s | ±75 s                             | ±29 tok/s   | 4,5 tok/s | 12,9 s      | ya (level 4, 2×) |
+
+Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai. Memori di CPU: Ringan ±3,9 GB privat (+3 GB cache file yang bisa dilepas OS); Standar ±13 GB RSS, karena llama.cpp menyalin bobot ke format khusus CPU. `--no-repack` menurunkannya ke 7,8 GB tapi 40% lebih lambat. Keputusan ditunda sampai ada angka dari laptop asli dengan GPU.
+
+### Hasil laptop asli
+
+| Perangkat                                                    | Model               | Muat   | Nilai 1 kriteria             | Baca prompt   | Tulis         | Baca gambar | Konsisten        |
+| ------------------------------------------------------------ | ------------------- | ------ | ---------------------------- | ------------- | ------------- | ----------- | ---------------- |
+| MacBook Air M1, RAM 8 GB (Metal)                             | Ringan (Qwen3.5 4B) | 6,4 s  | ±24 s                        | 139–181 tok/s | 16,5 tok/s    | 4,3 s       | ya (level 4, 2×) |
+| Windows 11, i7-8700T, RAM 12 GB (Vulkan, AMD Radeon R7 M460) | Ringan              | 145 s  | 114–122 s, **jawaban kacau** | 15–24 tok/s   | 5,1 tok/s     | 60 s, kacau | –                |
+| Windows 11, i7-8700T, RAM 12 GB (CPU saja, Ringkas)          | Ringan              | 15,9 s | ±36 s                        | 32–33 tok/s   | 5,5–5,9 tok/s | 17,7 s      | ya (level 4, 2×) |
+| Windows 11, i7-8700T, RAM 12 GB (CPU saja, Lengkap)          | Ringan              | 15,9 s | ±69 s                        | 33 tok/s      | 5,6 tok/s     | 29,3 s      | ya (level 4, 2×) |
+
+Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Angka ini perlu dihitung ulang di Fase 2 supaya tidak menyesatkan.
+
+Catatan Windows: GPU AMD lama (driver Vulkan legacy) menjalankan model tapi hasil hitungannya salah, jadi model menulis "GGGG…". GPU itu juga lebih lambat daripada CPU-nya sendiri. Perbaikannya:
+
+- **Cek GPU otomatis:** setelah model dimuat di GPU, app memberi esai contoh dan meminta model menyalin kalimat pertama paragraf kedua. Kalau jawabannya salah, GPU dianggap rusak. Di mode Otomatis model dimuat ulang di CPU, dan hasil cek disimpan per GPU + model di `gpu-checks.json` (dengan nomor versi cek), sehingga start berikutnya langsung memakai CPU. Riwayat: versi 1 (deret 1–60, ±200 token) dan versi 2 (deret 1–200, ±900 token) sama-sama lolos di GPU AMD itu, padahal penilaian tetap kacau. Jadi masalahnya bukan panjang konteks; dugaan kami hitungan GPU itu meluap hanya untuk isi tertentu, sehingga versi 3 memakai teks esai sungguhan. Belum terbukti menangkap GPU itu; pelindung utamanya adalah jaring pengaman di bawah, yang sudah terbukti bekerja di PC tersebut.
+- **Jaring pengaman saat dipakai:** kalau jawaban model berisi huruf/angka yang sama ≥ 12 kali berturut-turut ("GGGG…"), atau llama-server melapor error di tengah streaming, saat berjalan di GPU, jawabannya dibuang, GPU dicatat rusak, dan mode Otomatis memuat ulang model di CPU.
+- **Pilihan manual:** Otomatis / GPU / CPU saja. Mode CPU memakai `--device none --no-mmproj-offload`.
+- **Gaya feedback:** Ringkas (default) atau Lengkap, dengan kelebihan dan risikonya dijelaskan di app. Diukur di CPU: Ringkas 2,6× lebih cepat untuk Ringan (17,9 s vs 46,9 s) dan 1,9× untuk Standar (36,6 s vs 67,9 s).
+- **Memori** kini ditampilkan sebagai perkiraan: memori proses, minimal sebesar file model. Di Linux/Windows dengan CPU angkanya bisa terlalu tinggi karena halaman file yang di-mmap ikut terhitung; perlu diperbaiki per OS nanti.
+
+**Berikutnya:** tes ulang di Windows (Otomatis harus pindah ke CPU), lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
 
 ## 5. Sumber jawaban siswa
 
@@ -118,14 +158,14 @@ Kenapa tidak langsung menilai dari foto? Karena siswa jadi dinilai berdasarkan _
 ## 10. Struktur repo yang direncanakan
 
 ```
-examessayhelper/
+qoreksian/
 ├─ src/                 # React (Vite)
 │  ├─ features/         # rubric, submissions, grading, review, export, onboarding
 │  ├─ components/ui/    # shadcn (dipindah dari repo lama)
 │  ├─ lib/              # llm client, parsers, db, i18n
 │  └─ locales/          # id, en
-├─ src-tauri/           # Rust: lifecycle sidecar, download model, deteksi hardware
-│  └─ binaries/         # llama-server per platform (diunduh saat build/CI)
+├─ src-tauri/           # Rust: lifecycle llama-server, download/import model, deteksi hardware
+│  └─ llama/            # llama-server per platform (diunduh saat build/CI)
 ├─ eval/                # dataset contoh + skrip benchmark
 └─ docs/
 ```
@@ -134,15 +174,15 @@ examessayhelper/
 
 ## 11. Tahapan
 
-| Fase                   | Isi                                                                                                                          | Hasil yang bisa dicoba                                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **0. Fondasi**         | Bersihkan template; setup Tauri 2 + Vite + React + Tailwind + bun; lint/format/test; CI GitHub Actions build Windows & macOS | App kosong yang bisa dibuka di Win/Mac                      |
-| **1. Inference lokal** | Sidecar llama-server, deteksi hardware, download/import model, benchmark kandidat model                                      | Bisa "ngobrol" dengan model offline + angka kecepatan nyata |
-| **2. Inti penilaian**  | Editor rubrik, input teks, mesin penilaian per kriteria, layar review                                                        | **MVP:** nilai esai yang diketik berdasarkan rubrik         |
-| **3. Input lengkap**   | DOCX/PDF, import CSV/XLSX Google Forms, batch queue                                                                          | Nilai satu kelas sekaligus                                  |
-| **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi                                                                                        | Nilai dari foto                                             |
-| **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                             |
-| **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                                  |
+| Fase                   | Isi                                                                                                                          | Hasil yang bisa dicoba                                |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **0. Fondasi**         | Bersihkan template; setup Tauri 2 + Vite + React + Tailwind + bun; lint/format/test; CI GitHub Actions build Windows & macOS | App kosong yang bisa dibuka di Win/Mac                |
+| **1. Inference lokal** | Sidecar llama-server, deteksi hardware, download/import model, benchmark kandidat model                                      | Model terpasang & jalan offline + layar tes kecepatan |
+| **2. Inti penilaian**  | Editor rubrik, input teks, mesin penilaian per kriteria, layar review                                                        | **MVP:** nilai esai yang diketik berdasarkan rubrik   |
+| **3. Input lengkap**   | DOCX/PDF, import CSV/XLSX Google Forms, batch queue                                                                          | Nilai satu kelas sekaligus                            |
+| **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi                                                                                        | Nilai dari foto                                       |
+| **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                       |
+| **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                            |
 
 ## 12. Risiko & hal yang perlu diputuskan
 
@@ -152,6 +192,6 @@ examessayhelper/
 - **Lisensi model** (Gemma/Qwen) harus dicek untuk distribusi ulang.
 - **Etika:** app diposisikan sebagai _asisten_, bukan pengganti penilaian guru; tidak ada data yang dikirim ke internet (tanpa telemetry).
 
-## 13. Nama aplikasi (diskusi)
+## 13. Nama aplikasi
 
-Nama kerja: **Exam Essay Helper**. Nama ditaruh di satu tempat (`productName` di `src-tauri/tauri.conf.json` dan `app.name` di file terjemahan) sehingga mudah diganti. Identifier bundle (`id.examessayhelper.app`) sebaiknya difinalkan **sebelum rilis pertama**, karena mengubahnya nanti akan memindahkan lokasi data pengguna.
+**Qoreksian** (dari "koreksian", tumpukan kerjaan koreksi guru; huruf Q supaya unik). Identifier bundle: `id.qoreksian.app`; jangan diubah lagi setelah rilis, karena menentukan lokasi data & model di laptop guru.
