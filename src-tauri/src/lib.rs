@@ -373,7 +373,7 @@ mod e2e {
         assert!(!status.on_gpu);
         assert_eq!(status.gpu_check, Some(GpuCheck::FellBack));
         let saved = std::fs::read_to_string(data.path().join("gpu-checks.json")).unwrap();
-        assert!(saved.contains("Vulkan|Fake GPU|"), "{saved}");
+        assert!(saved.contains("v2|Vulkan|Fake GPU|"), "{saved}");
         assert!(engine.connection().await.is_ok());
         engine.stop().await;
 

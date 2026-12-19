@@ -640,10 +640,13 @@ pub fn plan_device(
     }
 }
 
+/// Bump when the check changes, so verdicts from an older (weaker) check are ignored.
+const GPU_CHECK_VERSION: u32 = 2;
+
 fn gpu_check_key(acc: &Accelerator, model_id: &str) -> Option<String> {
     let backend = acc.backend.as_deref()?;
     Some(format!(
-        "{backend}|{}|{model_id}",
+        "v{GPU_CHECK_VERSION}|{backend}|{}|{model_id}",
         acc.device.as_deref().unwrap_or("?")
     ))
 }
@@ -826,7 +829,7 @@ mod tests {
         };
         assert_eq!(
             gpu_check_key(&acc, "m").as_deref(),
-            Some("Vulkan|AMD Radeon R7 M460|m")
+            Some("v2|Vulkan|AMD Radeon R7 M460|m")
         );
     }
 
