@@ -20,7 +20,8 @@ function rubricSchema(limits: { levelDesc: number; criterionDesc: number; criter
     type: "object",
     properties: {
       nama: str(80),
-      deskripsi: str(limits.levelDesc),
+      // Required non-empty: a small model may otherwise answer "" everywhere.
+      deskripsi: { type: "string", minLength: 1, maxLength: limits.levelDesc },
       skorMin: { type: "number" },
       skorMaks: { type: "number" },
     },
@@ -38,7 +39,7 @@ function rubricSchema(limits: { levelDesc: number; criterionDesc: number; criter
         items: {
           type: "object",
           properties: {
-            nama: str(120),
+            nama: { type: "string", minLength: 1, maxLength: 120 },
             deskripsi: str(limits.criterionDesc),
             skorMaks: { type: "number" },
             level: { type: "array", maxItems: 8, items: level },
