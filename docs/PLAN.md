@@ -1,13 +1,13 @@
-# Exam Essay Helper: Rencana Pengembangan
+# Qoreksian: Rencana Pengembangan
 
 > Status: **Fase 0 selesai** (fondasi Tauri + Vite + React + bun, CI). Berikutnya: Fase 1.
 >
 > Keputusan yang sudah diambil:
-> - Dua pilihan model untuk guru: **Ringan** dan **Standar** (§4).
+> - Dua cara memasang model: **download dari Hugging Face** atau **import dari flashdisk**; dan dua pilihan model: **Ringan** dan **Standar** (§4). Model tidak ditaruh di GitHub Releases.
 > - Foto tulisan tangan: transkripsi → verifikasi guru → penilaian (§5).
 > - Platform: **Windows, macOS, dan Linux**.
 > - Installer **tanpa code signing** untuk saat ini; pengguna Mac menjalankan `xattr` (lihat README).
-> - Nama app: masih didiskusikan (§13).
+> - Nama app: **Qoreksian** (§13).
 
 ## 1. Tujuan
 
@@ -118,7 +118,7 @@ Kenapa tidak langsung menilai dari foto? Karena siswa jadi dinilai berdasarkan _
 ## 10. Struktur repo yang direncanakan
 
 ```
-examessayhelper/
+qoreksian/
 ├─ src/                 # React (Vite)
 │  ├─ features/         # rubric, submissions, grading, review, export, onboarding
 │  ├─ components/ui/    # shadcn (dipindah dari repo lama)
@@ -152,6 +152,6 @@ examessayhelper/
 - **Lisensi model** (Gemma/Qwen) harus dicek untuk distribusi ulang.
 - **Etika:** app diposisikan sebagai _asisten_, bukan pengganti penilaian guru; tidak ada data yang dikirim ke internet (tanpa telemetry).
 
-## 13. Nama aplikasi (diskusi)
+## 13. Nama aplikasi
 
-Nama kerja: **Exam Essay Helper**. Nama ditaruh di satu tempat (`productName` di `src-tauri/tauri.conf.json` dan `app.name` di file terjemahan) sehingga mudah diganti. Identifier bundle (`id.examessayhelper.app`) sebaiknya difinalkan **sebelum rilis pertama**, karena mengubahnya nanti akan memindahkan lokasi data pengguna.
+**Qoreksian** (dari "koreksian", tumpukan kerjaan koreksi guru; huruf Q supaya unik). Identifier bundle: `id.qoreksian.app`; jangan diubah lagi setelah rilis, karena menentukan lokasi data & model di laptop guru.

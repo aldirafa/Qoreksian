@@ -66,12 +66,12 @@ jobs:
           uploadWorkflowArtifacts: true
           # Only create a (draft) release for tag pushes.
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
-          releaseName: "Exam Essay Helper ${{ github.ref_name }}"
+          releaseName: "Qoreksian ${{ github.ref_name }}"
           releaseBody: |
             Installers are not code-signed yet.
             - Windows: on the SmartScreen warning, click "More info" then "Run anyway".
             - macOS: move the app to Applications, then run
-              `xattr -cr "/Applications/Exam Essay Helper.app"` in Terminal.
+              `xattr -cr "/Applications/Qoreksian.app"` in Terminal.
             See README for details.
           releaseDraft: true
           prerelease: true

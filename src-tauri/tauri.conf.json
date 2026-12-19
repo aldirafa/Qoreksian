@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Exam Essay Helper",
+  "productName": "Qoreksian",
   "version": "../package.json",
-  "identifier": "id.examessayhelper.app",
+  "identifier": "id.qoreksian.app",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Exam Essay Helper",
+        "title": "Qoreksian",
         "width": 1200,
         "height": 800,
         "minWidth": 900,

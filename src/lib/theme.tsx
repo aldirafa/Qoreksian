@@ -2,7 +2,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useS
 
 export type Theme = "light" | "dark" | "system";
 
-const STORAGE_KEY = "eeh.theme";
+const STORAGE_KEY = "qoreksian.theme";
 
 type ThemeContextValue = {
   theme: Theme;

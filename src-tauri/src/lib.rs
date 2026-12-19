@@ -22,5 +22,5 @@ pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![app_info])
         .run(tauri::generate_context!())
-        .expect("error while running Exam Essay Helper");
+        .expect("error while running Qoreksian");
 }

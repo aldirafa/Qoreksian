@@ -1,4 +1,4 @@
-# Exam Essay Helper
+# Qoreksian
 
 Aplikasi desktop untuk membantu guru **menilai jawaban esai berdasarkan rubrik**, dengan AI yang berjalan **offline** di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
@@ -22,7 +22,7 @@ Installer belum memakai code signing, jadi sistem operasi akan memberi peringata
 - **macOS:** setelah app dipindah ke folder Applications, buka **Terminal** dan jalankan:
 
   ```sh
-  xattr -cr "/Applications/Exam Essay Helper.app"
+  xattr -cr "/Applications/Qoreksian.app"
   ```
 
   Tanpa langkah ini macOS akan bilang app "rusak" (_damaged_). Ini hanya menghapus tanda "diunduh dari internet"; lakukan hanya untuk installer dari halaman rilis resmi repo ini.
