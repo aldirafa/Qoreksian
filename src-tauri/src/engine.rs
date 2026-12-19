@@ -69,9 +69,9 @@ pub struct EngineStatus {
     pub model_id: Option<String>,
     /// How long loading the model took, in milliseconds.
     pub load_ms: Option<u64>,
-    /// Estimated memory the loaded model takes, in bytes: the process's resident memory,
-    /// but at least the size of the model files, because weights that are memory-mapped
-    /// or held by the GPU (unified memory on Apple Silicon) are not counted as resident.
+    /// Estimated memory the loaded model takes, in bytes: the memory the process holds
+    /// (see `process_memory`), but at least the size of the model files, because weights
+    /// that are memory-mapped or held by the GPU are not counted there.
     pub memory_bytes: Option<u64>,
     /// The GPU found on this computer, whether or not it is used.
     pub accelerator: Accelerator,
@@ -751,6 +751,51 @@ fn random_key() -> String {
     hex::encode(bytes)
 }
 
+/// Memory the process holds that the system cannot simply drop: anonymous memory on
+/// Linux, private bytes on Windows. Plain resident memory also counts the model file's
+/// pages in the file cache, which on the CPU (where llama.cpp repacks the weights into
+/// its own memory) roughly doubles the figure.
+#[cfg(target_os = "linux")]
+fn process_memory(pid: u32) -> Option<u64> {
+    let status = std::fs::read_to_string(format!("/proc/{pid}/status")).ok()?;
+    rss_anon_bytes(&status)
+}
+
+#[cfg(any(target_os = "linux", test))]
+fn rss_anon_bytes(status: &str) -> Option<u64> {
+    let line = status.lines().find(|l| l.starts_with("RssAnon:"))?;
+    let kib: u64 = line.split_whitespace().nth(1)?.parse().ok()?;
+    Some(kib * 1024)
+}
+
+#[cfg(windows)]
+fn process_memory(pid: u32) -> Option<u64> {
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::System::ProcessStatus::{
+        GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS, PROCESS_MEMORY_COUNTERS_EX,
+    };
+    use windows_sys::Win32::System::Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION};
+    // SAFETY: the handle is checked for null, used once and closed; the counters struct
+    // is sized as the call is told.
+    unsafe {
+        let handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if handle.is_null() {
+            return None;
+        }
+        let mut counters: PROCESS_MEMORY_COUNTERS_EX = std::mem::zeroed();
+        let ok = GetProcessMemoryInfo(
+            handle,
+            (&raw mut counters).cast::<PROCESS_MEMORY_COUNTERS>(),
+            size_of::<PROCESS_MEMORY_COUNTERS_EX>() as u32,
+        );
+        CloseHandle(handle);
+        (ok != 0).then_some(counters.PrivateUsage as u64)
+    }
+}
+
+/// macOS: resident memory. Model weights live in unified memory the GPU maps from the
+/// file, so they are not counted; the caller adds the model size as a floor.
+#[cfg(not(any(target_os = "linux", windows)))]
 fn process_memory(pid: u32) -> Option<u64> {
     use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
     let mut sys = System::new().ok()?;
@@ -766,6 +811,13 @@ fn process_memory(pid: u32) -> Option<u64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_anonymous_memory() {
+        let status = "Name:\tllama-server\nVmRSS:\t 6922340 kB\nRssAnon:\t 3952184 kB\nRssFile:\t 2970156 kB\n";
+        assert_eq!(rss_anon_bytes(status), Some(3_952_184 * 1024));
+        assert_eq!(rss_anon_bytes("VmRSS: 1 kB"), None);
+    }
     use crate::catalog::CATALOG;
 
     #[test]
