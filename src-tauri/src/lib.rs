@@ -13,7 +13,7 @@ use tauri::ipc::Channel;
 use tauri::{Manager, State};
 
 use crate::catalog::FileRole;
-use crate::engine::{Engine, EngineStatus};
+use crate::engine::{AcceleratorMode, Engine, EngineStatus};
 use crate::error::{AppError, Result};
 use crate::hardware::HardwareInfo;
 use crate::llm::{ChatEvent, ChatRequest, ChatResult};
@@ -104,6 +104,7 @@ async fn model_delete(
 #[tauri::command]
 async fn engine_start(
     id: String,
+    mode: Option<AcceleratorMode>,
     store: State<'_, ModelStore>,
     engine: State<'_, Engine>,
 ) -> Result<EngineStatus> {
@@ -118,7 +119,9 @@ async fn engine_start(
         .path_of(spec, FileRole::Model)
         .expect("catalog has a model file");
     let mmproj = store.path_of(spec, FileRole::Mmproj);
-    engine.start(spec, &model, mmproj.as_deref()).await
+    engine
+        .start(spec, &model, mmproj.as_deref(), mode.unwrap_or_default())
+        .await
 }
 
 #[tauri::command]
@@ -191,7 +194,11 @@ pub fn run() {
             let data = app.path().app_data_dir()?;
             std::fs::create_dir_all(&data)?;
             app.manage(ModelStore::new(data.join("models")));
-            app.manage(Engine::new(llama_dirs(app), data.join("llama-server.pid")));
+            app.manage(Engine::new(
+                llama_dirs(app),
+                data.join("llama-server.pid"),
+                data.join("gpu-checks.json"),
+            ));
             app.manage(ChatCancel::default());
             Ok(())
         })
@@ -229,7 +236,7 @@ pub fn run() {
 mod e2e {
     use super::*;
     use crate::catalog::Tier;
-    use crate::engine::EngineState;
+    use crate::engine::{EngineState, GpuCheck};
 
     #[tokio::test(flavor = "multi_thread")]
     #[ignore]
@@ -253,12 +260,18 @@ mod e2e {
             .unwrap();
         assert!(store.is_model_installed(spec));
 
-        let engine = Engine::new(vec![PathBuf::from(llama)], data.path().join("server.pid"));
+        let engine = Engine::new(
+            vec![PathBuf::from(llama)],
+            data.path().join("server.pid"),
+            data.path().join("gpu-checks.json"),
+        );
+        // CPU mode exercises the --device none flags on any machine.
         let status = engine
             .start(
                 spec,
                 &store.path_of(spec, FileRole::Model).unwrap(),
                 store.path_of(spec, FileRole::Mmproj).as_deref(),
+                AcceleratorMode::Cpu,
             )
             .await
             .unwrap();
@@ -268,6 +281,10 @@ mod e2e {
             "{status:?}\n{:?}",
             engine.log_tail(30)
         );
+        assert!(!status.on_gpu);
+        assert!(status.memory_bytes.unwrap() >= spec.total_size());
+        // The model must pass the GPU correctness check when it computes correctly.
+        assert!(engine.gpu_check().await, "{:?}", engine.log_tail(3));
 
         let req: ChatRequest = serde_json::from_value(serde_json::json!({
             "messages": [{"role": "user", "content": "Siswa menjawab: 'Ibu kota Indonesia adalah Jakarta.' Apakah benar? Beri level 1-4."}],
@@ -296,5 +313,38 @@ mod e2e {
 
         engine.stop().await;
         assert_eq!(engine.status().await.state, EngineState::Stopped);
+
+        // A GPU that gives garbled answers: Auto mode falls back to the CPU and remembers.
+        let model = store.path_of(spec, FileRole::Model).unwrap();
+        let mmproj = store.path_of(spec, FileRole::Mmproj);
+        engine.fake_gpu(false).await;
+        let status = engine
+            .start(spec, &model, mmproj.as_deref(), AcceleratorMode::Auto)
+            .await
+            .unwrap();
+        assert_eq!(status.state, EngineState::Ready, "{status:?}");
+        assert!(!status.on_gpu);
+        assert_eq!(status.gpu_check, Some(GpuCheck::FellBack));
+        let saved = std::fs::read_to_string(data.path().join("gpu-checks.json")).unwrap();
+        assert!(saved.contains("Vulkan|Fake GPU|"), "{saved}");
+        assert!(engine.connection().await.is_ok());
+        engine.stop().await;
+
+        let status = engine
+            .start(spec, &model, mmproj.as_deref(), AcceleratorMode::Auto)
+            .await
+            .unwrap();
+        assert_eq!(status.gpu_check, Some(GpuCheck::KnownBroken));
+        assert!(!status.on_gpu);
+        engine.stop().await;
+
+        // Forcing the GPU keeps it, but says its answers are wrong.
+        let status = engine
+            .start(spec, &model, mmproj.as_deref(), AcceleratorMode::Gpu)
+            .await
+            .unwrap();
+        assert_eq!(status.gpu_check, Some(GpuCheck::Failed));
+        assert!(status.on_gpu);
+        engine.stop().await;
     }
 }

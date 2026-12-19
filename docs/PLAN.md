@@ -82,14 +82,21 @@ Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai
 
 ### Hasil laptop asli
 
-| Perangkat                        | Model               | Muat  | Nilai 1 kriteria | Baca prompt   | Tulis      | Baca gambar | Konsisten        |
-| -------------------------------- | ------------------- | ----- | ---------------- | ------------- | ---------- | ----------- | ---------------- |
-| MacBook Air M1, RAM 8 GB (Metal) | Ringan (Qwen3.5 4B) | 6,4 s | ±24 s            | 139–181 tok/s | 16,5 tok/s | 4,3 s       | ya (level 4, 2×) |
-| Windows 11 (iGPU, Vulkan)        | Ringan              | –     | –                | –             | –          | –           | –                |
+| Perangkat                                                    | Model               | Muat  | Nilai 1 kriteria             | Baca prompt   | Tulis      | Baca gambar | Konsisten        |
+| ------------------------------------------------------------ | ------------------- | ----- | ---------------------------- | ------------- | ---------- | ----------- | ---------------- |
+| MacBook Air M1, RAM 8 GB (Metal)                             | Ringan (Qwen3.5 4B) | 6,4 s | ±24 s                        | 139–181 tok/s | 16,5 tok/s | 4,3 s       | ya (level 4, 2×) |
+| Windows 11, i7-8700T, RAM 12 GB (Vulkan, AMD Radeon R7 M460) | Ringan              | 145 s | 114–122 s, **jawaban kacau** | 15–24 tok/s   | 5,1 tok/s  | 60 s, kacau | –                |
 
 Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Angka ini perlu dihitung ulang di Fase 2 supaya tidak menyesatkan.
 
-**Berikutnya:** jalankan "Tes kecepatan" di laptop Windows (iGPU), lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
+Catatan Windows: GPU AMD lama (driver Vulkan legacy) menjalankan model tapi hasil hitungannya salah, jadi model menulis "GGGG…". GPU itu juga lebih lambat daripada CPU-nya sendiri. Perbaikannya:
+
+- **Cek GPU otomatis:** setelah model dimuat di GPU, app meminta model melanjutkan deret angka 1–60. Kalau jawabannya tidak memuat 61–65 berurutan, GPU dianggap rusak. Di mode Otomatis model dimuat ulang di CPU, dan hasil cek disimpan per GPU + model di `gpu-checks.json`, sehingga start berikutnya langsung memakai CPU.
+- **Pilihan manual:** Otomatis / GPU / CPU saja. Mode CPU memakai `--device none --no-mmproj-offload`.
+- **Gaya feedback:** Ringkas (default) atau Lengkap, dengan kelebihan dan risikonya dijelaskan di app. Diukur di CPU: Ringkas 2,6× lebih cepat untuk Ringan (17,9 s vs 46,9 s) dan 1,9× untuk Standar (36,6 s vs 67,9 s).
+- **Memori** kini ditampilkan sebagai perkiraan: memori proses, minimal sebesar file model. Di Linux/Windows dengan CPU angkanya bisa terlalu tinggi karena halaman file yang di-mmap ikut terhitung; perlu diperbaiki per OS nanti.
+
+**Berikutnya:** tes ulang di Windows (Otomatis harus pindah ke CPU), lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
 
 ## 5. Sumber jawaban siswa
 

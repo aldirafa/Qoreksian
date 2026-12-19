@@ -89,12 +89,26 @@
     "accelerator": "Diproses oleh",
     "cpu": "CPU (prosesor)",
     "gpu": "GPU {{backend}}: {{device}}",
-    "memory": "Memori terpakai",
+    "memory": "Memori (perkiraan)",
     "loadTime": "Waktu muat",
     "missing": "Mesin AI (llama-server) tidak ditemukan di instalasi ini.",
     "noModel": "Belum ada model yang terpasang.",
     "showLog": "Lihat log teknis",
-    "loadingHint": "Memuat model bisa memakan waktu 10–60 detik, tergantung kecepatan laptop."
+    "loadingHint": "Memuat model bisa memakan waktu 10 detik sampai 2–3 menit pada pemakaian pertama, tergantung laptop. Setelah itu app mengecek apakah GPU memberi jawaban yang benar.",
+    "mode": "Diproses dengan",
+    "modes": {
+      "auto": "Otomatis (disarankan)",
+      "gpu": "GPU",
+      "cpu": "CPU saja"
+    },
+    "modeHint": "Otomatis memakai GPU kalau jawabannya benar. Kalau GPU memberi jawaban kacau, app pindah ke CPU dan mengingatnya untuk laptop ini.",
+    "cpuWithGpu": "CPU (prosesor), GPU tidak dipakai",
+    "gpuCheck": {
+      "passed": "GPU lolos pengecekan: jawabannya benar.",
+      "fellBack": "GPU {{device}} memberi jawaban kacau, jadi app memakai CPU. Pilihan ini diingat untuk laptop ini.",
+      "knownBroken": "GPU {{device}} pernah memberi jawaban kacau di laptop ini, jadi app langsung memakai CPU.",
+      "failed": "GPU {{device}} memberi jawaban kacau, jadi hasil penilaian tidak bisa dipercaya. Pilih Otomatis atau CPU saja, lalu nyalakan ulang."
+    }
   },
   "benchmark": {
     "title": "Tes kecepatan",
@@ -124,7 +138,8 @@
     "evidence": "Bukti",
     "suggestion": "Saran",
     "copyReport": "Salin laporan",
-    "reportHint": "Kirim laporan ini ke pengembang untuk membantu memilih model."
+    "reportHint": "Kirim laporan ini ke pengembang untuk membantu memilih model.",
+    "feedbackUsed": "Gaya feedback: {{style}}"
   },
   "errors": {
     "network": "Koneksi internet bermasalah. Coba lagi nanti; download akan dilanjutkan dari posisi terakhir.",
@@ -135,5 +150,23 @@
     "busy": "Masih ada proses download/salin yang berjalan.",
     "engine": "Mesin AI bermasalah.",
     "generic": "Terjadi kesalahan."
+  },
+  "feedback": {
+    "title": "Gaya feedback",
+    "desc": "Seberapa panjang AI menulis alasan dan saran untuk tiap kriteria. Sebagian besar waktu penilaian habis untuk menulis, jadi pilihan ini sangat memengaruhi kecepatan.",
+    "benefits": "Kelebihan",
+    "risks": "Risiko",
+    "ringkas": {
+      "name": "Ringkas",
+      "summary": "Alasan 1–2 kalimat, maksimal 2 kutipan bukti, saran 1 kalimat.",
+      "benefits": "Kira-kira 2–3× lebih cepat, cocok untuk laptop yang lambat dan kelas yang besar. Mudah dibaca sekilas.",
+      "risks": "Alasannya kurang rinci, jadi untuk nilai yang meragukan Bapak/Ibu mungkin perlu membaca esainya sendiri. Saran untuk siswa singkat."
+    },
+    "lengkap": {
+      "name": "Lengkap",
+      "summary": "Alasan 3–5 kalimat, sampai 4 kutipan bukti, saran yang lebih konkret.",
+      "benefits": "Lebih mudah memeriksa kenapa AI memberi nilai itu. Saran bisa langsung dibagikan ke siswa.",
+      "risks": "Kira-kira 2–3× lebih lama; di laptop lambat bisa lebih dari 1 menit per kriteria. Tulisan yang panjang juga lebih mungkin memuat kalimat yang kurang tepat, jadi tetap perlu dibaca."
+    }
   }
 }

@@ -11,10 +11,13 @@ import {
   runBenchmark,
   type StepResult,
 } from "@/features/benchmark/benchmark";
-import { AcceleratorText, EngineStateBadge } from "@/features/models/engine-card";
+import type { FeedbackStyle } from "@/features/grading/feedback-style";
+import { FeedbackStylePicker } from "@/features/grading/feedback-style-picker";
+import { AcceleratorText, EngineStateBadge, GpuCheckNote } from "@/features/models/engine-card";
 import { useAppState } from "@/lib/app-state";
 import { describeError } from "@/lib/errors";
 import { formatNumber, formatSeconds } from "@/lib/format";
+import { preferences } from "@/lib/preferences";
 import { getAppInfo } from "@/lib/tauri";
 
 export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
@@ -25,6 +28,12 @@ export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [appVersion, setAppVersion] = useState("-");
+  const [style, setStyle] = useState<FeedbackStyle>(preferences.feedbackStyle);
+
+  function chooseStyle(s: FeedbackStyle) {
+    setStyle(s);
+    preferences.setFeedbackStyle(s);
+  }
 
   useEffect(() => {
     void getAppInfo().then((i) => i && setAppVersion(`${i.version} (${i.os}/${i.arch})`));
@@ -38,7 +47,7 @@ export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
     setResult(null);
     setCopied(false);
     try {
-      const r = await runBenchmark(setStep);
+      const r = await runBenchmark(style, setStep);
       await refreshEngine();
       setResult(r);
     } catch (e) {
@@ -87,6 +96,7 @@ export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
           )}
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
+          {engine && <GpuCheckNote status={engine} />}
           {!ready ? (
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-muted-foreground text-sm">{t("benchmark.needEngine")}</span>
@@ -95,6 +105,9 @@ export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
               </Button>
             </div>
           ) : (
+            <FeedbackStylePicker value={style} onChange={chooseStyle} disabled={step !== null} />
+          )}
+          {ready && (
             <div className="flex flex-wrap items-center gap-3">
               <Button disabled={step !== null} onClick={() => void start()}>
                 {step ? <Loader2 className="animate-spin" /> : <Play />}
@@ -123,7 +136,10 @@ export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
         <Card>
           <CardHeader>
             <CardTitle>{t("benchmark.results")}</CardTitle>
-            <CardDescription>{t("benchmark.reportHint")}</CardDescription>
+            <CardDescription>
+              {t("benchmark.feedbackUsed", { style: t(`feedback.${result.style}.name`) })}.{" "}
+              {t("benchmark.reportHint")}
+            </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
             <ResultsTable result={result} />

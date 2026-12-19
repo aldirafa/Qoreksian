@@ -1,13 +1,13 @@
 //! Runs `llama-server` (llama.cpp) as a child process bound to 127.0.0.1 with a random
 //! API key, so only this app can talk to it. One model is loaded at a time.
 
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::process::{Child, Command};
 
@@ -17,6 +17,8 @@ use crate::error::{AppError, Result};
 const LOG_LINES: usize = 400;
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(300);
 const LIST_DEVICES_TIMEOUT: Duration = Duration::from_secs(30);
+/// Generous: on a slow GPU the check's ~150-token prompt plus short answer can take a while.
+const GPU_CHECK_TIMEOUT: Duration = Duration::from_secs(180);
 
 #[cfg(windows)]
 pub const SERVER_EXE: &str = "llama-server.exe";
@@ -32,6 +34,34 @@ pub enum EngineState {
     Failed,
 }
 
+/// Where the teacher wants the model to run.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum AcceleratorMode {
+    /// Use the GPU if it gives correct answers, otherwise fall back to the CPU.
+    #[default]
+    Auto,
+    /// Always use the GPU, even if its answers looked wrong.
+    Gpu,
+    Cpu,
+}
+
+/// Outcome of checking that the GPU computes correctly with this model. Some old GPU
+/// drivers (e.g. legacy AMD Radeon on Windows) run llama.cpp's Vulkan shaders but return
+/// garbage, so the model writes nonsense.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum GpuCheck {
+    /// Answers were correct (now or on an earlier start with this GPU and model).
+    Passed,
+    /// Answers were wrong; running on the GPU anyway because the teacher chose GPU.
+    Failed,
+    /// Answers were wrong just now, so the model was restarted on the CPU.
+    FellBack,
+    /// Answers were wrong on an earlier start, so the CPU was used straight away.
+    KnownBroken,
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EngineStatus {
@@ -39,9 +69,16 @@ pub struct EngineStatus {
     pub model_id: Option<String>,
     /// How long loading the model took, in milliseconds.
     pub load_ms: Option<u64>,
-    /// Resident memory of the llama-server process, in bytes.
+    /// Estimated memory the loaded model takes, in bytes: the process's resident memory,
+    /// but at least the size of the model files, because weights that are memory-mapped
+    /// or held by the GPU (unified memory on Apple Silicon) are not counted as resident.
     pub memory_bytes: Option<u64>,
+    /// The GPU found on this computer, whether or not it is used.
     pub accelerator: Accelerator,
+    pub mode: AcceleratorMode,
+    /// Whether the model actually runs on the GPU.
+    pub on_gpu: bool,
+    pub gpu_check: Option<GpuCheck>,
     pub error: Option<String>,
 }
 
@@ -68,6 +105,8 @@ struct Running {
     port: u16,
     api_key: String,
     model_id: String,
+    mode: AcceleratorMode,
+    model_bytes: u64,
     started: Instant,
     load_ms: Option<u64>,
 }
@@ -79,6 +118,9 @@ struct Inner {
     error: Option<String>,
     model_id: Option<String>,
     accelerator: Option<Accelerator>,
+    mode: AcceleratorMode,
+    on_gpu: bool,
+    gpu_check: Option<GpuCheck>,
 }
 
 pub struct Engine {
@@ -88,12 +130,17 @@ pub struct Engine {
     /// Records the running server's PID, so a server orphaned by a crash or a force-quit
     /// can be stopped the next time the app starts.
     pid_file: PathBuf,
+    /// Remembers which GPU + model combinations computed correctly (JSON map).
+    gpu_checks_file: PathBuf,
     http: reqwest::Client,
+    /// Tests only: pretend there is a GPU whose check gives this result.
+    #[cfg(test)]
+    fake_gpu: Mutex<Option<bool>>,
 }
 
 impl Engine {
     /// `bin_dirs` are searched in order for the llama-server executable.
-    pub fn new(bin_dirs: Vec<PathBuf>, pid_file: PathBuf) -> Self {
+    pub fn new(bin_dirs: Vec<PathBuf>, pid_file: PathBuf, gpu_checks_file: PathBuf) -> Self {
         kill_orphan(&pid_file);
         let http = reqwest::Client::builder()
             .no_proxy()
@@ -105,7 +152,10 @@ impl Engine {
             logs: Default::default(),
             bin_dirs,
             pid_file,
+            gpu_checks_file,
             http,
+            #[cfg(test)]
+            fake_gpu: Mutex::new(None),
         }
     }
 
@@ -135,17 +185,21 @@ impl Engine {
             inner.error = Some(format!("llama-server exited ({code})"));
             let _ = std::fs::remove_file(&self.pid_file);
         }
-        let memory_bytes = inner
-            .running
-            .as_ref()
-            .and_then(|r| r.pid)
-            .and_then(process_memory);
+        let memory_bytes = inner.running.as_ref().map(|r| {
+            r.pid
+                .and_then(process_memory)
+                .unwrap_or(0)
+                .max(r.model_bytes)
+        });
         EngineStatus {
             state: inner.state.unwrap_or(EngineState::Stopped),
             model_id: inner.model_id.clone(),
             load_ms: inner.running.as_ref().and_then(|r| r.load_ms),
             memory_bytes,
             accelerator: inner.accelerator.clone().unwrap_or_default(),
+            mode: inner.mode,
+            on_gpu: inner.on_gpu,
+            gpu_check: inner.gpu_check,
             error: inner.error.clone(),
         }
     }
@@ -195,36 +249,105 @@ impl Engine {
         }
     }
 
+    /// Loads `spec` and waits until it answers. On a GPU that has not computed correctly
+    /// with this model before, asks a question with a known answer first; in Auto mode a
+    /// wrong answer restarts the model on the CPU, and that is remembered.
     pub async fn start(
         &self,
         spec: &ModelSpec,
         model: &Path,
         mmproj: Option<&Path>,
+        mode: AcceleratorMode,
     ) -> Result<EngineStatus> {
-        let mut inner = self.inner.lock().await;
-        if let Some(r) = &inner.running
-            && r.model_id == spec.id
-            && inner.state == Some(EngineState::Ready)
         {
-            drop(inner);
-            return Ok(self.status().await);
+            let inner = self.inner.lock().await;
+            if let Some(r) = &inner.running
+                && r.model_id == spec.id
+                && r.mode == mode
+                && inner.state == Some(EngineState::Ready)
+            {
+                drop(inner);
+                return Ok(self.status().await);
+            }
         }
-        if let Some(mut r) = inner.running.take() {
-            let _ = r.child.kill().await;
-        }
-
         let exe = self.server_path().ok_or_else(|| {
             AppError::Engine(format!("{SERVER_EXE} not found in {:?}", self.bin_dirs))
         })?;
-        if inner.accelerator.is_none() {
-            inner.accelerator = Some(self.detect_accelerator(&exe).await);
+        let accelerator = {
+            let mut inner = self.inner.lock().await;
+            if inner.accelerator.is_none() {
+                inner.accelerator = Some(self.detect_accelerator(&exe).await);
+            }
+            inner.accelerator.clone().unwrap_or_default()
+        };
+
+        let key = gpu_check_key(&accelerator, spec.id);
+        let known = key
+            .as_ref()
+            .and_then(|k| self.load_gpu_checks().get(k).copied());
+        let (use_gpu, mut check) = plan_device(mode, accelerator.backend.is_some(), known);
+
+        if !self
+            .launch(&exe, spec, model, mmproj, mode, use_gpu)
+            .await?
+        {
+            // A GPU driver can also crash outright while loading; Auto mode then tries the
+            // CPU (without remembering it: the cause may have been something else).
+            if !(use_gpu && mode == AcceleratorMode::Auto)
+                || !self.launch(&exe, spec, model, mmproj, mode, false).await?
+            {
+                return Ok(self.status().await);
+            }
+            check = Some(GpuCheck::FellBack);
+        }
+        if use_gpu && check.is_none() {
+            let passed = self.gpu_check().await;
+            if let Some(key) = &key {
+                self.save_gpu_check(key, passed);
+            }
+            check = Some(match (passed, mode) {
+                (true, _) => GpuCheck::Passed,
+                (false, AcceleratorMode::Gpu) => GpuCheck::Failed,
+                (false, _) => GpuCheck::FellBack,
+            });
+            if check == Some(GpuCheck::FellBack)
+                && !self.launch(&exe, spec, model, mmproj, mode, false).await?
+            {
+                self.inner.lock().await.gpu_check = check;
+                return Ok(self.status().await);
+            }
+        }
+
+        let mut inner = self.inner.lock().await;
+        if inner.running.is_some() {
+            inner.state = Some(EngineState::Ready);
+            inner.gpu_check = check;
+        }
+        drop(inner);
+        Ok(self.status().await)
+    }
+
+    /// Starts llama-server and waits until it has loaded the model. Returns false if it
+    /// failed (the reason is in the status). Leaves the state at Starting.
+    async fn launch(
+        &self,
+        exe: &Path,
+        spec: &ModelSpec,
+        model: &Path,
+        mmproj: Option<&Path>,
+        mode: AcceleratorMode,
+        use_gpu: bool,
+    ) -> Result<bool> {
+        let mut inner = self.inner.lock().await;
+        if let Some(mut r) = inner.running.take() {
+            let _ = r.child.kill().await;
         }
         let port = free_port()?;
         let api_key = random_key();
         self.logs.lock().unwrap().clear();
 
-        let mut cmd = self.command(&exe);
-        cmd.args(server_args(spec, model, mmproj, port))
+        let mut cmd = self.command(exe);
+        cmd.args(server_args(spec, model, mmproj, port, use_gpu))
             .env("LLAMA_API_KEY", &api_key)
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
@@ -238,7 +361,14 @@ impl Engine {
             });
         }
 
-        let mut child = cmd.spawn()?;
+        let mut child = match cmd.spawn() {
+            Ok(child) => child,
+            Err(e) => {
+                inner.state = Some(EngineState::Failed);
+                inner.error = Some(e.to_string());
+                return Err(e.into());
+            }
+        };
         let pid = child.id();
         if let Some(pid) = pid {
             let _ = std::fs::write(&self.pid_file, pid.to_string());
@@ -275,33 +405,37 @@ impl Engine {
             port,
             api_key: api_key.clone(),
             model_id: spec.id.into(),
+            mode,
+            model_bytes: spec.total_size(),
             started: Instant::now(),
             load_ms: None,
         });
         inner.state = Some(EngineState::Starting);
         inner.model_id = Some(spec.id.into());
+        inner.mode = mode;
+        inner.on_gpu = use_gpu;
+        inner.gpu_check = None;
         inner.error = None;
         drop(inner);
 
-        self.wait_ready(port, &api_key).await;
-        Ok(self.status().await)
+        Ok(self.wait_loaded(port, &api_key).await)
     }
 
-    async fn wait_ready(&self, port: u16, api_key: &str) {
+    async fn wait_loaded(&self, port: u16, api_key: &str) -> bool {
         let url = format!("http://127.0.0.1:{port}/health");
         let deadline = Instant::now() + STARTUP_TIMEOUT;
         loop {
             tokio::time::sleep(Duration::from_millis(400)).await;
             let mut inner = self.inner.lock().await;
             let Some(r) = inner.running.as_mut() else {
-                return;
+                return false;
             };
             if let Ok(Some(code)) = r.child.try_wait() {
                 inner.running = None;
                 inner.state = Some(EngineState::Failed);
                 inner.error = Some(format!("llama-server exited during startup ({code})"));
                 let _ = std::fs::remove_file(&self.pid_file);
-                return;
+                return false;
             }
             if Instant::now() > deadline {
                 let _ = r.child.kill().await;
@@ -309,7 +443,7 @@ impl Engine {
                 inner.state = Some(EngineState::Failed);
                 inner.error = Some("timed out while loading the model".into());
                 let _ = std::fs::remove_file(&self.pid_file);
-                return;
+                return false;
             }
             drop(inner);
 
@@ -322,12 +456,89 @@ impl Engine {
                 .is_ok_and(|r| r.status().is_success());
             if ok {
                 let mut inner = self.inner.lock().await;
-                if let Some(r) = inner.running.as_mut() {
-                    r.load_ms = Some(r.started.elapsed().as_millis() as u64);
-                    inner.state = Some(EngineState::Ready);
-                }
-                return;
+                return match inner.running.as_mut() {
+                    Some(r) => {
+                        r.load_ms = Some(r.started.elapsed().as_millis() as u64);
+                        true
+                    }
+                    None => false,
+                };
             }
+        }
+    }
+
+    /// Asks the loaded model to continue a number sequence. The prompt is long enough to
+    /// go through the batched (prompt) kernels as well as the one-token (generation) ones.
+    pub async fn gpu_check(&self) -> bool {
+        #[cfg(test)]
+        if let Some(passes) = *self.fake_gpu.lock().unwrap() {
+            return passes;
+        }
+        let (port, api_key) = {
+            let inner = self.inner.lock().await;
+            match &inner.running {
+                Some(r) => (r.port, r.api_key.clone()),
+                None => return false,
+            }
+        };
+        let body = serde_json::json!({
+            "messages": [{"role": "user", "content": gpu_check_prompt()}],
+            "max_tokens": 48,
+            "temperature": 0,
+            "seed": 42,
+            "cache_prompt": false,
+        });
+        let response = self
+            .http
+            .post(format!("http://127.0.0.1:{port}/v1/chat/completions"))
+            .bearer_auth(api_key)
+            .timeout(GPU_CHECK_TIMEOUT)
+            .json(&body)
+            .send()
+            .await;
+        let Ok(response) = response else { return false };
+        let Ok(value) = response.json::<serde_json::Value>().await else {
+            return false;
+        };
+        let answer = value["choices"][0]["message"]["content"]
+            .as_str()
+            .unwrap_or_default();
+        let passed = gpu_check_passes(answer);
+        self.logs.lock().unwrap().push_back(format!(
+            "qoreksian: GPU check {}: {answer:?}",
+            if passed { "passed" } else { "FAILED" }
+        ));
+        passed
+    }
+
+    /// Tests only: pretend this computer has a GPU whose answers are right or wrong.
+    #[cfg(test)]
+    pub async fn fake_gpu(&self, check_passes: bool) {
+        *self.fake_gpu.lock().unwrap() = Some(check_passes);
+        self.inner.lock().await.accelerator = Some(Accelerator {
+            backend: Some("Vulkan".into()),
+            device: Some("Fake GPU".into()),
+            memory_mib: Some(4096),
+        });
+    }
+
+    fn load_gpu_checks(&self) -> HashMap<String, GpuCheck> {
+        std::fs::read(&self.gpu_checks_file)
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default()
+    }
+
+    fn save_gpu_check(&self, key: &str, passed: bool) {
+        let mut checks = self.load_gpu_checks();
+        let verdict = if passed {
+            GpuCheck::Passed
+        } else {
+            GpuCheck::Failed
+        };
+        checks.insert(key.to_string(), verdict);
+        if let Ok(json) = serde_json::to_vec_pretty(&checks) {
+            let _ = std::fs::write(&self.gpu_checks_file, json);
         }
     }
 
@@ -357,6 +568,7 @@ pub fn server_args(
     model: &Path,
     mmproj: Option<&Path>,
     port: u16,
+    use_gpu: bool,
 ) -> Vec<String> {
     let mut args: Vec<String> = vec![
         "--model".into(),
@@ -381,7 +593,58 @@ pub fn server_args(
         args.push("--mmproj".into());
         args.push(mmproj.display().to_string());
     }
+    if !use_gpu {
+        // Keep both the language model and the image encoder off the GPU.
+        args.extend([
+            "--device".into(),
+            "none".into(),
+            "--no-mmproj-offload".into(),
+        ]);
+    }
     args
+}
+
+/// Decides whether to try the GPU, and the check result already known if any.
+/// `known` is the remembered check for this GPU and model (Passed or Failed).
+pub fn plan_device(
+    mode: AcceleratorMode,
+    has_gpu: bool,
+    known: Option<GpuCheck>,
+) -> (bool, Option<GpuCheck>) {
+    match (mode, has_gpu, known) {
+        (AcceleratorMode::Cpu, _, _) | (_, false, _) => (false, None),
+        (_, true, Some(GpuCheck::Passed)) => (true, Some(GpuCheck::Passed)),
+        (AcceleratorMode::Auto, true, Some(_)) => (false, Some(GpuCheck::KnownBroken)),
+        // GPU mode, or never checked: run (again) and check.
+        (_, true, _) => (true, None),
+    }
+}
+
+fn gpu_check_key(acc: &Accelerator, model_id: &str) -> Option<String> {
+    let backend = acc.backend.as_deref()?;
+    Some(format!(
+        "{backend}|{}|{model_id}",
+        acc.device.as_deref().unwrap_or("?")
+    ))
+}
+
+pub fn gpu_check_prompt() -> String {
+    let numbers: Vec<String> = (1..=60).map(|n| n.to_string()).collect();
+    format!(
+        "Continue this sequence with the next ten numbers. Reply with the numbers only, \
+         separated by commas.\n\n{},",
+        numbers.join(", ")
+    )
+}
+
+/// True if the answer contains 61, 62, 63, 64, 65 in a row: easy for any working model,
+/// and garbage output (e.g. "GGGG…") never matches.
+pub fn gpu_check_passes(answer: &str) -> bool {
+    let numbers: Vec<u32> = answer
+        .split(|c: char| !c.is_ascii_digit())
+        .filter_map(|t| t.parse().ok())
+        .collect();
+    numbers.windows(5).any(|w| w == [61, 62, 63, 64, 65])
 }
 
 /// Parses `llama-server --list-devices`, e.g.
@@ -488,6 +751,7 @@ mod tests {
             Path::new("/m/model.gguf"),
             Some(Path::new("/m/mm.gguf")),
             4242,
+            true,
         );
         let joined = args.join(" ");
         assert!(joined.contains("--host 127.0.0.1"));
@@ -495,6 +759,52 @@ mod tests {
         assert!(joined.contains("--mmproj /m/mm.gguf"));
         assert!(joined.contains("--offline"));
         assert!(!joined.contains("--api-key"), "key goes via env, not argv");
+        assert!(!joined.contains("--device"));
+
+        let cpu = server_args(spec, Path::new("/m/model.gguf"), None, 4242, false).join(" ");
+        assert!(cpu.contains("--device none --no-mmproj-offload"));
+    }
+
+    #[test]
+    fn device_plan() {
+        use AcceleratorMode::*;
+        use GpuCheck::*;
+        assert_eq!(plan_device(Auto, false, None), (false, None));
+        assert_eq!(plan_device(Cpu, true, Some(Passed)), (false, None));
+        assert_eq!(plan_device(Auto, true, None), (true, None));
+        assert_eq!(plan_device(Auto, true, Some(Passed)), (true, Some(Passed)));
+        assert_eq!(
+            plan_device(Auto, true, Some(Failed)),
+            (false, Some(KnownBroken))
+        );
+        // Forcing the GPU checks it again, so a driver update can clear the verdict.
+        assert_eq!(plan_device(Gpu, true, Some(Failed)), (true, None));
+    }
+
+    #[test]
+    fn gpu_check_answers() {
+        assert!(gpu_check_passes("61, 62, 63, 64, 65, 66, 67, 68, 69, 70"));
+        assert!(gpu_check_passes("61,62,63,64,65"));
+        assert!(gpu_check_passes("Here you go: 61, 62, 63, 64, 65, 66"));
+        assert!(!gpu_check_passes("GGGGGGGGGGGGGGGGGGGGGGGG"));
+        assert!(!gpu_check_passes("61, 62, 6GGGGGGGGGGGGG"));
+        assert!(!gpu_check_passes("61, 63, 62, 64, 65"));
+        assert!(!gpu_check_passes(""));
+        assert!(gpu_check_prompt().ends_with("59, 60,"));
+    }
+
+    #[test]
+    fn gpu_check_key_needs_a_gpu() {
+        assert_eq!(gpu_check_key(&Accelerator::default(), "m"), None);
+        let acc = Accelerator {
+            backend: Some("Vulkan".into()),
+            device: Some("AMD Radeon R7 M460".into()),
+            memory_mib: Some(4096),
+        };
+        assert_eq!(
+            gpu_check_key(&acc, "m").as_deref(),
+            Some("Vulkan|AMD Radeon R7 M460|m")
+        );
     }
 
     #[test]

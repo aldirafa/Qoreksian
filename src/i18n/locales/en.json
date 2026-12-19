@@ -89,12 +89,26 @@
     "accelerator": "Running on",
     "cpu": "CPU (processor)",
     "gpu": "GPU {{backend}}: {{device}}",
-    "memory": "Memory used",
+    "memory": "Memory (estimate)",
     "loadTime": "Load time",
     "missing": "The AI engine (llama-server) was not found in this installation.",
     "noModel": "No model installed yet.",
     "showLog": "Show technical log",
-    "loadingHint": "Loading the model can take 10–60 seconds depending on the laptop."
+    "loadingHint": "Loading the model can take from 10 seconds to 2–3 minutes the first time, depending on the computer. The app then checks that the GPU gives correct answers.",
+    "mode": "Run on",
+    "modes": {
+      "auto": "Automatic (recommended)",
+      "gpu": "GPU",
+      "cpu": "CPU only"
+    },
+    "modeHint": "Automatic uses the GPU when its answers are correct. If the GPU gives garbled answers, the app switches to the CPU and remembers that for this computer.",
+    "cpuWithGpu": "CPU (processor), GPU not used",
+    "gpuCheck": {
+      "passed": "The GPU passed the check: its answers are correct.",
+      "fellBack": "The GPU {{device}} gave garbled answers, so the app uses the CPU. This is remembered for this computer.",
+      "knownBroken": "The GPU {{device}} gave garbled answers on this computer before, so the app uses the CPU right away.",
+      "failed": "The GPU {{device}} gives garbled answers, so grades cannot be trusted. Choose Automatic or CPU only, then start again."
+    }
   },
   "benchmark": {
     "title": "Speed test",
@@ -124,7 +138,8 @@
     "evidence": "Evidence",
     "suggestion": "Suggestion",
     "copyReport": "Copy report",
-    "reportHint": "Send this report to the developers to help choose models."
+    "reportHint": "Send this report to the developers to help choose models.",
+    "feedbackUsed": "Feedback style: {{style}}"
   },
   "errors": {
     "network": "Internet connection problem. Try again later; the download resumes where it stopped.",
@@ -135,5 +150,23 @@
     "busy": "A download or copy is still running.",
     "engine": "The AI engine ran into a problem.",
     "generic": "Something went wrong."
+  },
+  "feedback": {
+    "title": "Feedback style",
+    "desc": "How much the AI writes as reasoning and suggestions for each criterion. Most grading time is spent writing, so this choice strongly affects speed.",
+    "benefits": "Benefits",
+    "risks": "Risks",
+    "ringkas": {
+      "name": "Short",
+      "summary": "Reasoning in 1–2 sentences, at most 2 quoted pieces of evidence, a 1-sentence suggestion.",
+      "benefits": "About 2–3× faster, good for slow computers and large classes. Easy to skim.",
+      "risks": "Less detailed reasoning, so for borderline grades you may need to read the essay yourself. Suggestions for students are brief."
+    },
+    "lengkap": {
+      "name": "Detailed",
+      "summary": "Reasoning in 3–5 sentences, up to 4 quoted pieces of evidence, more concrete suggestions.",
+      "benefits": "Easier to check why the AI gave a grade. Suggestions can be shared with students directly.",
+      "risks": "About 2–3× slower; on a slow computer it can take over a minute per criterion. Longer text is also more likely to contain an inaccurate sentence, so it still needs reading."
+    }
   }
 }

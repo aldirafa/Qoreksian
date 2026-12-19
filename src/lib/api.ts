@@ -55,12 +55,23 @@ export type Accelerator = {
   memoryMib: number | null;
 };
 
+/** Where the model runs: auto = GPU if it computes correctly, else CPU. */
+export type AcceleratorMode = "auto" | "gpu" | "cpu";
+
+/** Result of checking that the GPU gives correct answers (see src-tauri/src/engine.rs). */
+export type GpuCheck = "passed" | "failed" | "fellBack" | "knownBroken";
+
 export type EngineStatus = {
   state: EngineState;
   modelId: string | null;
   loadMs: number | null;
+  /** Estimated memory the loaded model takes. */
   memoryBytes: number | null;
+  /** The GPU found on this computer, used or not. */
   accelerator: Accelerator;
+  mode: AcceleratorMode;
+  onGpu: boolean;
+  gpuCheck: GpuCheck | null;
   error: string | null;
 };
 
@@ -124,7 +135,8 @@ export const api = {
   transferCancel: () => invoke<void>("transfer_cancel"),
 
   engineAvailable: () => invoke<boolean>("engine_available"),
-  engineStart: (id: string) => invoke<EngineStatus>("engine_start", { id }),
+  engineStart: (id: string, mode: AcceleratorMode) =>
+    invoke<EngineStatus>("engine_start", { id, mode }),
   engineStop: () => invoke<EngineStatus>("engine_stop"),
   engineStatus: () => invoke<EngineStatus>("engine_status"),
   engineLog: () => invoke<string[]>("engine_log"),

@@ -1,4 +1,5 @@
 import sampleImage from "@/assets/benchmark-sample.jpg";
+import { type FeedbackStyle, gradingSchema, styleConfig } from "@/features/grading/feedback-style";
 import { api, type ChatResult, type EngineStatus, type HardwareInfo } from "@/lib/api";
 
 /** A representative essay answer (~180 words) graded against one rubric criterion. */
@@ -28,18 +29,6 @@ Jawaban siswa:
 ${SAMPLE_ESSAY}
 """`;
 
-export const GRADING_SCHEMA = {
-  type: "object",
-  properties: {
-    level: { type: "integer", minimum: 1, maximum: 4 },
-    alasan: { type: "string" },
-    bukti: { type: "array", items: { type: "string" }, maxItems: 4 },
-    saran: { type: "string" },
-  },
-  required: ["level", "alasan", "bukti", "saran"],
-  additionalProperties: false,
-};
-
 export type GradingOutput = { level: number; alasan: string; bukti: string[]; saran: string };
 
 export type StepResult = {
@@ -49,6 +38,7 @@ export type StepResult = {
 };
 
 export type BenchmarkResult = {
+  style: FeedbackStyle;
   grading: StepResult[];
   vision: StepResult | null;
   consistent: boolean | null;
@@ -76,18 +66,27 @@ async function imageDataUrl(): Promise<string> {
   });
 }
 
-async function runGrading(): Promise<StepResult> {
+async function runGrading(style: FeedbackStyle): Promise<StepResult> {
+  const config = styleConfig(style);
   const result = await api.chat({
     messages: [
-      { role: "system", content: GRADING_SYSTEM },
+      { role: "system", content: `${GRADING_SYSTEM} ${config.instruction}` },
       { role: "user", content: GRADING_PROMPT },
     ],
-    jsonSchema: GRADING_SCHEMA,
-    maxTokens: 500,
+    jsonSchema: gradingSchema(style),
+    maxTokens: config.maxTokens,
     cachePrompt: false,
   });
+  return { result, ...checkGrading(result) };
+}
+
+/** Parses a grading answer, explaining why it is unusable if it is. */
+export function checkGrading(result: ChatResult): { parsed?: GradingOutput; error?: string } {
   const parsed = parseGrading(result.content);
-  return { result, parsed, error: parsed ? undefined : "invalid JSON" };
+  if (parsed) return { parsed };
+  // Running out of tokens mid-answer usually means the model produced nonsense.
+  if (result.finishReason === "length") return { error: "truncated (token limit)" };
+  return { error: "invalid JSON" };
 }
 
 async function runVision(): Promise<StepResult> {
@@ -112,12 +111,13 @@ async function runVision(): Promise<StepResult> {
 
 /** Runs the benchmark: grading twice (speed + determinism), then reading an image. */
 export async function runBenchmark(
+  style: FeedbackStyle,
   onStep: (step: BenchmarkStep) => void,
 ): Promise<BenchmarkResult> {
   onStep("grading1");
-  const first = await runGrading();
+  const first = await runGrading(style);
   onStep("grading2");
-  const second = await runGrading();
+  const second = await runGrading(style);
   onStep("vision");
   let vision: StepResult | null;
   try {
@@ -127,7 +127,7 @@ export async function runBenchmark(
   }
   const consistent =
     first.parsed && second.parsed ? first.parsed.level === second.parsed.level : null;
-  return { grading: [first, second], vision, consistent };
+  return { style, grading: [first, second], vision, consistent };
 }
 
 function emptyResult(): ChatResult {
@@ -166,7 +166,9 @@ export function formatReport(opts: {
     `cpu: ${hw?.cpu ?? "-"} (${hw?.cpuCores ?? "-"} threads)`,
     `ram: ${gb(hw?.totalMemory)} GB`,
     `model: ${opts.modelName}`,
-    `accelerator: ${acc?.backend ? `${acc.backend} - ${acc.device ?? "?"} (${acc.memoryMib ?? "?"} MiB)` : "CPU"}`,
+    `gpu: ${acc?.backend ? `${acc.backend} - ${acc.device ?? "?"} (${acc.memoryMib ?? "?"} MiB)` : "none"}`,
+    `running on: ${engine?.onGpu ? "GPU" : "CPU"} (mode ${engine?.mode ?? "-"}, gpu check ${engine?.gpuCheck ?? "-"})`,
+    `feedback: ${result.style}`,
     `load: ${n((engine?.loadMs ?? 0) / 1000)} s, engine memory: ${gb(engine?.memoryBytes)} GB`,
   ];
   result.grading.forEach((g, i) => {

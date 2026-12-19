@@ -1,4 +1,4 @@
-import { AlertTriangle, Loader2, Power, PowerOff, Zap } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, Loader2, Power, PowerOff, Zap } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
@@ -11,10 +11,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { api, type EngineState, type EngineStatus } from "@/lib/api";
+import { type AcceleratorMode, api, type EngineState, type EngineStatus } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import { describeError } from "@/lib/errors";
 import { formatBytes, formatSeconds } from "@/lib/format";
+import { preferences } from "@/lib/preferences";
+
+const MODES: AcceleratorMode[] = ["auto", "gpu", "cpu"];
 
 const STATE_VARIANT: Record<EngineState, "secondary" | "warning" | "success" | "destructive"> = {
   stopped: "secondary",
@@ -38,7 +41,31 @@ export function AcceleratorText({ status }: { status: EngineStatus }) {
   const { t } = useTranslation();
   const a = status.accelerator;
   if (!a.backend) return <>{t("engine.cpu")}</>;
+  if (!status.onGpu) return <>{t("engine.cpuWithGpu")}</>;
   return <>{t("engine.gpu", { backend: a.backend, device: a.device ?? "?" })}</>;
+}
+
+/** Explains the outcome of the GPU correctness check, if it matters to the teacher. */
+export function GpuCheckNote({ status }: { status: EngineStatus }) {
+  const { t } = useTranslation();
+  const check = status.gpuCheck;
+  if (!check || status.state !== "ready") return null;
+  const device = status.accelerator.device ?? "GPU";
+  const text = t(`engine.gpuCheck.${check}`, { device });
+  if (check === "failed")
+    return (
+      <p className="flex items-start gap-2 text-destructive text-sm">
+        <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
+        {text}
+      </p>
+    );
+  const Icon = check === "passed" ? CheckCircle2 : Info;
+  return (
+    <p className="flex items-start gap-2 text-muted-foreground text-sm">
+      <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
+      {text}
+    </p>
+  );
 }
 
 /** Start/stop the AI engine and show what hardware it runs on. */
@@ -54,6 +81,7 @@ export function EngineCard() {
   const selected = choice ?? preferred?.spec.id;
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
   const [log, setLog] = useState<string[] | null>(null);
+  const [mode, setMode] = useState<AcceleratorMode>(preferences.acceleratorMode);
   const starting = engine?.state === "starting";
 
   async function start() {
@@ -66,14 +94,22 @@ export function EngineCard() {
       loadMs: null,
       memoryBytes: null,
       accelerator: { backend: null, device: null, memoryMib: null },
+      mode,
+      onGpu: false,
+      gpuCheck: null,
       error: null,
     });
     try {
-      setEngine(await api.engineStart(selected));
+      setEngine(await api.engineStart(selected, mode));
     } catch (e) {
       setError(describeError(t, e));
       setEngine(await api.engineStatus());
     }
+  }
+
+  function chooseMode(m: AcceleratorMode) {
+    setMode(m);
+    preferences.setAcceleratorMode(m);
   }
 
   async function stop() {
@@ -131,6 +167,31 @@ export function EngineCard() {
           </div>
         )}
 
+        {installed.length > 0 && (
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="text-muted-foreground">{t("engine.mode")}</span>
+              <Select
+                value={mode}
+                onValueChange={(v) => chooseMode(v as AcceleratorMode)}
+                disabled={starting}
+              >
+                <SelectTrigger className="w-56" aria-label={t("engine.mode")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {MODES.map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {t(`engine.modes.${m}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <p className="text-muted-foreground text-xs">{t("engine.modeHint")}</p>
+          </div>
+        )}
+
         {engine?.state === "ready" && (
           <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-sm">
             <dt className="text-muted-foreground">{t("engine.accelerator")}</dt>
@@ -151,6 +212,7 @@ export function EngineCard() {
             )}
           </dl>
         )}
+        {engine && <GpuCheckNote status={engine} />}
 
         {(error || engine?.state === "failed") && (
           <div className="flex flex-col gap-2 text-sm">
