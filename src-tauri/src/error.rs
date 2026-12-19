@@ -28,6 +28,9 @@ pub enum AppError {
     /// The GPU gave garbled answers; the answer was discarded.
     #[error("the GPU gave garbled answers")]
     GpuFaulty { switched_to_cpu: bool },
+    /// A document could not be read: "unsupported:<ext>", "empty" or "corrupt".
+    #[error("{0}")]
+    Document(String),
 }
 
 impl AppError {
@@ -47,6 +50,9 @@ impl AppError {
                 switched_to_cpu: true,
             } => "gpu_faulty_switched",
             AppError::GpuFaulty { .. } => "gpu_faulty",
+            AppError::Document(m) if m.starts_with("unsupported:") => "document_unsupported",
+            AppError::Document(m) if m == "empty" => "document_empty",
+            AppError::Document(_) => "document_corrupt",
         }
     }
 }
