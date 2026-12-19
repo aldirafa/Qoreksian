@@ -1,9 +1,9 @@
 {
   "repo": "ggml-org/llama.cpp",
-  "tag": "b13499",
+  "tag": "b13494",
   "assets": {
-    "windows-x64": "llama-b13499-bin-win-vulkan-x64.zip",
-    "macos-arm64": "llama-b13499-bin-macos-arm64.tar.gz",
-    "linux-x64": "llama-b13499-bin-ubuntu-vulkan-x64.tar.gz"
+    "windows-x64": "llama-b13494-bin-win-vulkan-x64.zip",
+    "macos-arm64": "llama-b13494-bin-macos-arm64.tar.gz",
+    "linux-x64": "llama-b13494-bin-ubuntu-vulkan-x64.tar.gz"
   }
 }

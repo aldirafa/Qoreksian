@@ -273,10 +273,10 @@ mod e2e {
             "messages": [{"role": "user", "content": "Siswa menjawab: 'Ibu kota Indonesia adalah Jakarta.' Apakah benar? Beri level 1-4."}],
             "jsonSchema": {
                 "type": "object",
-                "properties": {"level": {"type": "integer", "minimum": 1, "maximum": 4}, "alasan": {"type": "string"}},
+                "properties": {"level": {"type": "integer", "minimum": 1, "maximum": 4}, "alasan": {"type": "string", "maxLength": 300}},
                 "required": ["level", "alasan"]
             },
-            "maxTokens": 120
+            "maxTokens": 400
         }))
         .unwrap();
         let cancel = AtomicBool::new(false);
@@ -288,7 +288,8 @@ mod e2e {
         )
         .await
         .unwrap();
-        let v: serde_json::Value = serde_json::from_str(&result.content).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&result.content)
+            .unwrap_or_else(|e| panic!("{e}: {:?} {}", result.finish_reason, result.content));
         assert!((1..=4).contains(&v["level"].as_i64().unwrap()), "{v}");
         assert!(result.timings.predicted_per_second.unwrap() > 0.0);
         eprintln!("graded in {} ms: {v}", result.wall_ms);

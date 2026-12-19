@@ -68,6 +68,8 @@ function pickFiles(dir: string): string[] {
   const isLink = (n: string) => lstatSync(join(dir, n)).isSymbolicLink();
   const soname = (n: string) => n.match(/^(.*\.so\.\d+)\.\d+/)?.[1];
   return names.filter((n) => {
+    // Release archives ship the other llama tools as shared libraries too; only the server's is needed.
+    if (/llama-[a-z-]+-impl\./.test(n) && !/llama-server-impl\./.test(n)) return false;
     if (/\.so$/.test(n) && isLink(n)) return false;
     const s = soname(n);
     if (s && names.includes(s)) return false;
@@ -159,7 +161,13 @@ async function main() {
     const url = `https://github.com/${config.repo}/releases/download/${config.tag}/${asset}`;
     console.log(`downloading ${url}`);
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`download failed: HTTP ${res.status} for ${url}`);
+    if (!res.ok) {
+      const hint =
+        res.status === 404
+          ? " (a llama.cpp tag can exist before its release assets are published; pin an older tag in scripts/llama.json)"
+          : "";
+      throw new Error(`download failed: HTTP ${res.status} for ${url}${hint}`);
+    }
     writeFileSync(`${archive}.tmp`, new Uint8Array(await res.arrayBuffer()));
     rmSync(archive, { force: true });
     copyFileSync(`${archive}.tmp`, archive);
