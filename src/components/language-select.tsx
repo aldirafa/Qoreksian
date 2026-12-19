@@ -14,7 +14,7 @@ export function LanguageSelect() {
 
   return (
     <Select value={i18n.language} onValueChange={(v) => void setLanguage(v as LanguageCode)}>
-      <SelectTrigger aria-label={t("settings.language")} className="w-44">
+      <SelectTrigger aria-label={t("settings.language")} className="w-52">
         <Languages />
         <SelectValue />
       </SelectTrigger>

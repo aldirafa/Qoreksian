@@ -1,15 +1,10 @@
 import sampleImage from "@/assets/benchmark-sample.jpg";
 import { type FeedbackStyle, gradingSchema, styleConfig } from "@/features/grading/feedback-style";
 import { api, type ChatResult, type EngineStatus, type HardwareInfo } from "@/lib/api";
+import sampleEssay from "./sample-essay.txt?raw";
 
 /** A representative essay answer (~180 words) graded against one rubric criterion. */
-export const SAMPLE_ESSAY = `Penebangan hutan secara liar memiliki banyak dampak buruk bagi lingkungan dan manusia. Pertama, penebangan hutan menyebabkan banjir dan tanah longsor. Hal ini terjadi karena akar pohon yang biasanya menahan tanah dan menyerap air hujan sudah tidak ada lagi, sehingga air langsung mengalir ke sungai dan permukiman warga.
-
-Kedua, banyak hewan kehilangan tempat tinggalnya. Contohnya orangutan di Kalimantan yang semakin sedikit karena hutan tempat mereka hidup ditebang untuk dijadikan perkebunan. Jika ini terus terjadi, hewan-hewan tersebut bisa punah.
-
-Ketiga, udara menjadi lebih panas. Pohon menyerap karbon dioksida dan menghasilkan oksigen. Kalau pohon berkurang, karbon dioksida di udara bertambah dan menyebabkan pemanasan global.
-
-Selain itu, masyarakat adat yang bergantung pada hutan juga kehilangan sumber makanan dan obat-obatan. Menurut saya, pemerintah harus memberikan hukuman yang tegas kepada pelaku penebangan liar dan mengajak masyarakat untuk menanam pohon kembali.`;
+export const SAMPLE_ESSAY = sampleEssay.trim();
 
 const GRADING_SYSTEM =
   "Kamu adalah asisten guru yang menilai jawaban esai siswa berdasarkan satu kriteria rubrik. " +

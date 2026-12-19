@@ -641,7 +641,7 @@ pub fn plan_device(
 }
 
 /// Bump when the check changes, so verdicts from an older (weaker) check are ignored.
-const GPU_CHECK_VERSION: u32 = 2;
+const GPU_CHECK_VERSION: u32 = 3;
 
 fn gpu_check_key(acc: &Accelerator, model_id: &str) -> Option<String> {
     let backend = acc.backend.as_deref()?;
@@ -651,26 +651,25 @@ fn gpu_check_key(acc: &Accelerator, model_id: &str) -> Option<String> {
     ))
 }
 
-/// The sequence is long (about 900 tokens) on purpose: a faulty GPU seen in testing
-/// answered short prompts correctly and only went wrong past a few hundred tokens,
-/// which every essay grading prompt reaches.
+/// The benchmark's sample essay, so the check computes on the same kind of text as grading.
+const CHECK_ESSAY: &str = include_str!("../../src/features/benchmark/sample-essay.txt");
+
+/// Asks the model to copy one sentence from an essay. A faulty GPU seen in testing
+/// continued a 900-token number sequence correctly yet garbled every essay grading, so
+/// the check uses real essay text rather than an artificial prompt.
 pub fn gpu_check_prompt() -> String {
-    let numbers: Vec<String> = (1..=200).map(|n| n.to_string()).collect();
     format!(
-        "Continue this sequence with the next five numbers. Reply with the numbers only, \
-         separated by commas.\n\n{},",
-        numbers.join(", ")
+        "Berikut jawaban esai seorang siswa.\n\"\"\"\n{}\n\"\"\"\n\n\
+         Salin persis kalimat pertama dari paragraf kedua. Jawab hanya dengan kalimat itu.",
+        CHECK_ESSAY.trim()
     )
 }
 
-/// True if the answer contains 201 to 205 in a row: easy for any working model, and
-/// garbage output (e.g. "GGGG…") never matches.
+/// True if the answer is the requested sentence; garbage output (e.g. "GGGG…") never is.
 pub fn gpu_check_passes(answer: &str) -> bool {
-    let numbers: Vec<u32> = answer
-        .split(|c: char| !c.is_ascii_digit())
-        .filter_map(|t| t.parse().ok())
-        .collect();
-    numbers.windows(5).any(|w| w == [201, 202, 203, 204, 205])
+    let answer = answer.to_lowercase();
+    answer.contains("banyak hewan kehilangan tempat tinggalnya")
+        && !crate::llm::looks_garbled(&answer)
 }
 
 /// Parses `llama-server --list-devices`, e.g.
@@ -809,14 +808,22 @@ mod tests {
 
     #[test]
     fn gpu_check_answers() {
-        assert!(gpu_check_passes("201, 202, 203, 204, 205"));
-        assert!(gpu_check_passes("201,202,203,204,205,206"));
-        assert!(gpu_check_passes("Here you go: 201, 202, 203, 204, 205"));
+        assert!(gpu_check_passes(
+            "Kedua, banyak hewan kehilangan tempat tinggalnya."
+        ));
+        assert!(gpu_check_passes(
+            "\"Kedua, banyak hewan kehilangan tempat tinggalnya.\""
+        ));
         assert!(!gpu_check_passes("GGGGGGGGGGGGGGGGGGGGGGGG"));
-        assert!(!gpu_check_passes("201, 202, 2GGGGGGGGGGGGG"));
-        assert!(!gpu_check_passes("201, 203, 202, 204, 205"));
+        assert!(!gpu_check_passes(
+            "Kedua, banyak hewan kehilanganGGGGGGGGGGGGGG"
+        ));
+        assert!(!gpu_check_passes(
+            "Pertama, penebangan hutan menyebabkan banjir."
+        ));
         assert!(!gpu_check_passes(""));
-        assert!(gpu_check_prompt().ends_with("199, 200,"));
+        let prompt = gpu_check_prompt();
+        assert!(prompt.contains("Kedua, banyak hewan kehilangan tempat tinggalnya."));
     }
 
     #[test]
@@ -829,7 +836,7 @@ mod tests {
         };
         assert_eq!(
             gpu_check_key(&acc, "m").as_deref(),
-            Some("v2|Vulkan|AMD Radeon R7 M460|m")
+            Some("v3|Vulkan|AMD Radeon R7 M460|m")
         );
     }
 
