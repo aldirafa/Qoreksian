@@ -22,6 +22,12 @@ pub enum AppError {
     Engine(String),
     #[error("{0}")]
     Busy(String),
+    /// llama-server failed while generating an answer (reported mid-stream).
+    #[error("{0}")]
+    Generation(String),
+    /// The GPU gave garbled answers; the answer was discarded.
+    #[error("the GPU gave garbled answers")]
+    GpuFaulty { switched_to_cpu: bool },
 }
 
 impl AppError {
@@ -36,6 +42,11 @@ impl AppError {
             AppError::Cancelled => "cancelled",
             AppError::Engine(_) => "engine",
             AppError::Busy(_) => "busy",
+            AppError::Generation(_) => "engine",
+            AppError::GpuFaulty {
+                switched_to_cpu: true,
+            } => "gpu_faulty_switched",
+            AppError::GpuFaulty { .. } => "gpu_faulty",
         }
     }
 }

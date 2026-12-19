@@ -82,16 +82,19 @@ Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai
 
 ### Hasil laptop asli
 
-| Perangkat                                                    | Model               | Muat  | Nilai 1 kriteria             | Baca prompt   | Tulis      | Baca gambar | Konsisten        |
-| ------------------------------------------------------------ | ------------------- | ----- | ---------------------------- | ------------- | ---------- | ----------- | ---------------- |
-| MacBook Air M1, RAM 8 GB (Metal)                             | Ringan (Qwen3.5 4B) | 6,4 s | ±24 s                        | 139–181 tok/s | 16,5 tok/s | 4,3 s       | ya (level 4, 2×) |
-| Windows 11, i7-8700T, RAM 12 GB (Vulkan, AMD Radeon R7 M460) | Ringan              | 145 s | 114–122 s, **jawaban kacau** | 15–24 tok/s   | 5,1 tok/s  | 60 s, kacau | –                |
+| Perangkat                                                    | Model               | Muat   | Nilai 1 kriteria             | Baca prompt   | Tulis         | Baca gambar | Konsisten        |
+| ------------------------------------------------------------ | ------------------- | ------ | ---------------------------- | ------------- | ------------- | ----------- | ---------------- |
+| MacBook Air M1, RAM 8 GB (Metal)                             | Ringan (Qwen3.5 4B) | 6,4 s  | ±24 s                        | 139–181 tok/s | 16,5 tok/s    | 4,3 s       | ya (level 4, 2×) |
+| Windows 11, i7-8700T, RAM 12 GB (Vulkan, AMD Radeon R7 M460) | Ringan              | 145 s  | 114–122 s, **jawaban kacau** | 15–24 tok/s   | 5,1 tok/s     | 60 s, kacau | –                |
+| Windows 11, i7-8700T, RAM 12 GB (CPU saja, Ringkas)          | Ringan              | 15,9 s | ±36 s                        | 32–33 tok/s   | 5,5–5,9 tok/s | 17,7 s      | ya (level 4, 2×) |
+| Windows 11, i7-8700T, RAM 12 GB (CPU saja, Lengkap)          | Ringan              | 15,9 s | ±69 s                        | 33 tok/s      | 5,6 tok/s     | 29,3 s      | ya (level 4, 2×) |
 
 Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Angka ini perlu dihitung ulang di Fase 2 supaya tidak menyesatkan.
 
 Catatan Windows: GPU AMD lama (driver Vulkan legacy) menjalankan model tapi hasil hitungannya salah, jadi model menulis "GGGG…". GPU itu juga lebih lambat daripada CPU-nya sendiri. Perbaikannya:
 
-- **Cek GPU otomatis:** setelah model dimuat di GPU, app meminta model melanjutkan deret angka 1–60. Kalau jawabannya tidak memuat 61–65 berurutan, GPU dianggap rusak. Di mode Otomatis model dimuat ulang di CPU, dan hasil cek disimpan per GPU + model di `gpu-checks.json`, sehingga start berikutnya langsung memakai CPU.
+- **Cek GPU otomatis:** setelah model dimuat di GPU, app meminta model melanjutkan deret angka 1–200 (±900 token). Kalau jawabannya tidak memuat 201–205 berurutan, GPU dianggap rusak. Di mode Otomatis model dimuat ulang di CPU, dan hasil cek disimpan per GPU + model di `gpu-checks.json`, sehingga start berikutnya langsung memakai CPU. Versi pertama cek ini memakai deret 1–60 (±200 token) dan GPU AMD itu lolos, padahal penilaian (±390 token) tetap kacau: GPU ini baru salah hitung setelah konteks beberapa ratus token.
+- **Jaring pengaman saat dipakai:** kalau jawaban model berisi huruf/angka yang sama ≥ 12 kali berturut-turut ("GGGG…"), atau llama-server melapor error di tengah streaming, saat berjalan di GPU, jawabannya dibuang, GPU dicatat rusak, dan mode Otomatis memuat ulang model di CPU.
 - **Pilihan manual:** Otomatis / GPU / CPU saja. Mode CPU memakai `--device none --no-mmproj-offload`.
 - **Gaya feedback:** Ringkas (default) atau Lengkap, dengan kelebihan dan risikonya dijelaskan di app. Diukur di CPU: Ringkas 2,6× lebih cepat untuk Ringan (17,9 s vs 46,9 s) dan 1,9× untuk Standar (36,6 s vs 67,9 s).
 - **Memori** kini ditampilkan sebagai perkiraan: memori proses, minimal sebesar file model. Di Linux/Windows dengan CPU angkanya bisa terlalu tinggi karena halaman file yang di-mmap ikut terhitung; perlu diperbaiki per OS nanti.

@@ -155,11 +155,58 @@ async fn llm_chat(
     request: ChatRequest,
     on_event: Channel<ChatEvent>,
     engine: State<'_, Engine>,
+    store: State<'_, ModelStore>,
     cancel: State<'_, ChatCancel>,
 ) -> Result<ChatResult> {
     let conn = engine.connection().await?;
     cancel.0.store(false, Ordering::SeqCst);
-    llm::chat(conn, request, &cancel.0, &on_event).await
+    let result = llm::chat(conn, request, &cancel.0, &on_event).await;
+    let suspicious = match &result {
+        Ok(r) => llm::looks_garbled(&r.content),
+        Err(AppError::Generation(_)) => true,
+        Err(_) => false,
+    };
+    if suspicious && let Some(mode) = engine.mark_gpu_broken().await {
+        return Err(recover_from_gpu_fault(mode, &engine, &store).await);
+    }
+    result
+}
+
+/// After the GPU gave garbled answers: in Auto mode, reload the model on the CPU (the
+/// GPU is now remembered as faulty). The answer itself is discarded either way.
+async fn recover_from_gpu_fault(
+    mode: AcceleratorMode,
+    engine: &Engine,
+    store: &ModelStore,
+) -> AppError {
+    let spec = engine
+        .status()
+        .await
+        .model_id
+        .and_then(|id| catalog::find(&id));
+    let (AcceleratorMode::Auto, Some(spec)) = (mode, spec) else {
+        return AppError::GpuFaulty {
+            switched_to_cpu: false,
+        };
+    };
+    let Some(model) = store.path_of(spec, FileRole::Model) else {
+        return AppError::GpuFaulty {
+            switched_to_cpu: false,
+        };
+    };
+    engine.stop().await;
+    let restarted = engine
+        .start(
+            spec,
+            &model,
+            store.path_of(spec, FileRole::Mmproj).as_deref(),
+            mode,
+        )
+        .await
+        .is_ok_and(|s| s.state == engine::EngineState::Ready && !s.on_gpu);
+    AppError::GpuFaulty {
+        switched_to_cpu: restarted,
+    }
 }
 
 #[tauri::command]
@@ -345,6 +392,33 @@ mod e2e {
             .unwrap();
         assert_eq!(status.gpu_check, Some(GpuCheck::Failed));
         assert!(status.on_gpu);
+        engine.stop().await;
+
+        // A GPU that passes the startup check but garbles a real answer later: the
+        // answer is discarded, the GPU remembered as faulty and Auto mode moves to the CPU.
+        let _ = std::fs::remove_file(data.path().join("gpu-checks.json"));
+        engine.fake_gpu(true).await;
+        let status = engine
+            .start(spec, &model, mmproj.as_deref(), AcceleratorMode::Auto)
+            .await
+            .unwrap();
+        assert_eq!(status.gpu_check, Some(GpuCheck::Passed));
+        assert!(status.on_gpu);
+        let mode = engine.mark_gpu_broken().await.unwrap();
+        let err = recover_from_gpu_fault(mode, &engine, &store).await;
+        assert!(
+            matches!(
+                err,
+                AppError::GpuFaulty {
+                    switched_to_cpu: true
+                }
+            ),
+            "{err:?}"
+        );
+        let status = engine.status().await;
+        assert_eq!(status.state, EngineState::Ready);
+        assert!(!status.on_gpu);
+        assert_eq!(status.gpu_check, Some(GpuCheck::KnownBroken));
         engine.stop().await;
     }
 }

@@ -129,6 +129,13 @@ pub async fn chat(
             let Ok(v) = serde_json::from_str::<Value>(data) else {
                 continue;
             };
+            // llama-server reports failures mid-stream as `data: {"error": {...}}`.
+            if let Some(err) = v.get("error") {
+                let message = err["message"]
+                    .as_str()
+                    .map_or_else(|| err.to_string(), String::from);
+                return Err(AppError::Generation(format!("llama-server: {message}")));
+            }
             if let Some(choice) = v["choices"].get(0) {
                 if let Some(text) = choice["delta"]["content"].as_str()
                     && !text.is_empty()
@@ -152,6 +159,27 @@ pub async fn chat(
         timings,
         wall_ms: started.elapsed().as_millis() as u64,
     })
+}
+
+/// True if `text` looks like the output of a model whose computations went wrong, e.g.
+/// "GGGGGGGG…": the same letter or digit many times in a row, which real answers
+/// (essays, grades, transcriptions) never contain.
+pub fn looks_garbled(text: &str) -> bool {
+    const RUN: usize = 12;
+    let mut prev = None;
+    let mut run = 0;
+    for c in text.chars() {
+        if c.is_alphanumeric() && Some(c) == prev {
+            run += 1;
+            if run >= RUN {
+                return true;
+            }
+        } else {
+            run = 1;
+        }
+        prev = Some(c);
+    }
+    false
 }
 
 #[cfg(test)]
@@ -203,5 +231,20 @@ mod tests {
         }));
         assert_eq!(t.prompt_tokens, Some(120));
         assert_eq!(t.predicted_per_second, Some(20.0));
+    }
+
+    #[test]
+    fn detects_garbled_output() {
+        assert!(looks_garbled(
+            "Hewan kehilangan kehilanganGGGGGGGGGGGGGGGGGGGG"
+        ));
+        assert!(looks_garbled(
+            "{\"level\": 4, \"alasan\": \"GGGGGGGGGGGGGGGG"
+        ));
+        assert!(!looks_garbled("Penebangan hutan liar menyebabkan banjir."));
+        assert!(!looks_garbled(
+            "Jawaban: ============== bagian dua .............."
+        ));
+        assert!(!looks_garbled("1000000000 rupiah"));
     }
 }

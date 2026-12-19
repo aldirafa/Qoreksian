@@ -52,6 +52,8 @@ export function BenchmarkPage({ onGoToModels }: { onGoToModels: () => void }) {
       setResult(r);
     } catch (e) {
       setError(describeError(t, e));
+      // The engine may have moved to the CPU after a GPU fault.
+      await refreshEngine();
     } finally {
       setStep(null);
     }

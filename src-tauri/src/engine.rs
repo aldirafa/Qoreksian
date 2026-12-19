@@ -483,7 +483,7 @@ impl Engine {
         };
         let body = serde_json::json!({
             "messages": [{"role": "user", "content": gpu_check_prompt()}],
-            "max_tokens": 48,
+            "max_tokens": 40,
             "temperature": 0,
             "seed": 42,
             "cache_prompt": false,
@@ -509,6 +509,26 @@ impl Engine {
             if passed { "passed" } else { "FAILED" }
         ));
         passed
+    }
+
+    /// Records that the GPU gave wrong answers with the loaded model, e.g. garbled text
+    /// during grading that the startup check did not catch. Returns the mode the engine
+    /// runs in, or None if it was not on the GPU.
+    pub async fn mark_gpu_broken(&self) -> Option<AcceleratorMode> {
+        let mut inner = self.inner.lock().await;
+        if !inner.on_gpu || inner.state != Some(EngineState::Ready) {
+            return None;
+        }
+        let key = gpu_check_key(inner.accelerator.as_ref()?, inner.model_id.as_deref()?)?;
+        inner.gpu_check = Some(GpuCheck::Failed);
+        let mode = inner.mode;
+        drop(inner);
+        self.save_gpu_check(&key, false);
+        self.logs
+            .lock()
+            .unwrap()
+            .push_back("qoreksian: garbled output on the GPU; marked as faulty".into());
+        Some(mode)
     }
 
     /// Tests only: pretend this computer has a GPU whose answers are right or wrong.
@@ -628,23 +648,26 @@ fn gpu_check_key(acc: &Accelerator, model_id: &str) -> Option<String> {
     ))
 }
 
+/// The sequence is long (about 900 tokens) on purpose: a faulty GPU seen in testing
+/// answered short prompts correctly and only went wrong past a few hundred tokens,
+/// which every essay grading prompt reaches.
 pub fn gpu_check_prompt() -> String {
-    let numbers: Vec<String> = (1..=60).map(|n| n.to_string()).collect();
+    let numbers: Vec<String> = (1..=200).map(|n| n.to_string()).collect();
     format!(
-        "Continue this sequence with the next ten numbers. Reply with the numbers only, \
+        "Continue this sequence with the next five numbers. Reply with the numbers only, \
          separated by commas.\n\n{},",
         numbers.join(", ")
     )
 }
 
-/// True if the answer contains 61, 62, 63, 64, 65 in a row: easy for any working model,
-/// and garbage output (e.g. "GGGG…") never matches.
+/// True if the answer contains 201 to 205 in a row: easy for any working model, and
+/// garbage output (e.g. "GGGG…") never matches.
 pub fn gpu_check_passes(answer: &str) -> bool {
     let numbers: Vec<u32> = answer
         .split(|c: char| !c.is_ascii_digit())
         .filter_map(|t| t.parse().ok())
         .collect();
-    numbers.windows(5).any(|w| w == [61, 62, 63, 64, 65])
+    numbers.windows(5).any(|w| w == [201, 202, 203, 204, 205])
 }
 
 /// Parses `llama-server --list-devices`, e.g.
@@ -783,14 +806,14 @@ mod tests {
 
     #[test]
     fn gpu_check_answers() {
-        assert!(gpu_check_passes("61, 62, 63, 64, 65, 66, 67, 68, 69, 70"));
-        assert!(gpu_check_passes("61,62,63,64,65"));
-        assert!(gpu_check_passes("Here you go: 61, 62, 63, 64, 65, 66"));
+        assert!(gpu_check_passes("201, 202, 203, 204, 205"));
+        assert!(gpu_check_passes("201,202,203,204,205,206"));
+        assert!(gpu_check_passes("Here you go: 201, 202, 203, 204, 205"));
         assert!(!gpu_check_passes("GGGGGGGGGGGGGGGGGGGGGGGG"));
-        assert!(!gpu_check_passes("61, 62, 6GGGGGGGGGGGGG"));
-        assert!(!gpu_check_passes("61, 63, 62, 64, 65"));
+        assert!(!gpu_check_passes("201, 202, 2GGGGGGGGGGGGG"));
+        assert!(!gpu_check_passes("201, 203, 202, 204, 205"));
         assert!(!gpu_check_passes(""));
-        assert!(gpu_check_prompt().ends_with("59, 60,"));
+        assert!(gpu_check_prompt().ends_with("199, 200,"));
     }
 
     #[test]

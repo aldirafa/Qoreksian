@@ -149,7 +149,9 @@
     "cancelled": "Dibatalkan.",
     "busy": "Masih ada proses download/salin yang berjalan.",
     "engine": "Mesin AI bermasalah.",
-    "generic": "Terjadi kesalahan."
+    "generic": "Terjadi kesalahan.",
+    "gpu_faulty_switched": "GPU memberi jawaban kacau, jadi hasil ini dibuang. App sudah pindah ke CPU dan akan mengingatnya untuk laptop ini. Silakan ulangi.",
+    "gpu_faulty": "GPU memberi jawaban kacau, jadi hasil ini dibuang. Pilih \"Otomatis\" atau \"CPU saja\" di halaman Model AI, lalu nyalakan ulang."
   },
   "feedback": {
     "title": "Gaya feedback",

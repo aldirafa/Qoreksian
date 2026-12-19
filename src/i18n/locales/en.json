@@ -149,7 +149,9 @@
     "cancelled": "Cancelled.",
     "busy": "A download or copy is still running.",
     "engine": "The AI engine ran into a problem.",
-    "generic": "Something went wrong."
+    "generic": "Something went wrong.",
+    "gpu_faulty_switched": "The GPU gave garbled answers, so this result was discarded. The app has switched to the CPU and will remember that for this computer. Please try again.",
+    "gpu_faulty": "The GPU gave garbled answers, so this result was discarded. Choose \"Automatic\" or \"CPU only\" on the AI model page, then start again."
   },
   "feedback": {
     "title": "Feedback style",
