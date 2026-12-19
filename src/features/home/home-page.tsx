@@ -1,4 +1,4 @@
-import { ShieldCheck, Sparkles } from "lucide-react";
+import { ClipboardCheck, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,13 @@ import { EngineStateBadge } from "@/features/models/engine-card";
 import { useAppState } from "@/lib/app-state";
 import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
 
-export function HomePage({ onGoToModels }: { onGoToModels: () => void }) {
+export function HomePage({
+  onGoToModels,
+  onGoToGrading,
+}: {
+  onGoToModels: () => void;
+  onGoToGrading: () => void;
+}) {
   const { t } = useTranslation();
   const { models, engine } = useAppState();
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -35,6 +41,21 @@ export function HomePage({ onGoToModels }: { onGoToModels: () => void }) {
           </CardHeader>
           <CardContent>
             <Button onClick={onGoToModels}>{t("home.setupAction")}</Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {desktop && !needsModel && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ClipboardCheck className="size-5" aria-hidden />
+              {t("home.gradeTitle")}
+            </CardTitle>
+            <CardDescription>{t("home.gradeDesc")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button onClick={onGoToGrading}>{t("home.gradeAction")}</Button>
           </CardContent>
         </Card>
       )}

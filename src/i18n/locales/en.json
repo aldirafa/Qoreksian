@@ -6,7 +6,9 @@
   "nav": {
     "home": "Home",
     "models": "AI model",
-    "benchmark": "Speed test"
+    "benchmark": "Speed test",
+    "grading": "Grade an answer",
+    "rubrics": "Saved rubrics"
   },
   "settings": {
     "language": "Display language",
@@ -19,11 +21,13 @@
     "retry": "Retry",
     "copy": "Copy",
     "copied": "Copied",
-    "desktopOnly": "This feature is only available in the desktop app."
+    "desktopOnly": "This feature is only available in the desktop app.",
+    "optional": "optional",
+    "stop": "Stop"
   },
   "home": {
     "status_title": "App status",
-    "status_desc": "Early build (Phase 1). Grading features are under construction.",
+    "status_desc": "Early version (Phase 2): grade one essay answer against a rubric.",
     "version": "Version",
     "platform": "System",
     "runtime": "Mode",
@@ -33,7 +37,10 @@
     "setupTitle": "Install an AI model first",
     "setupDesc": "Qoreksian needs an AI model on this laptop. Download it once (~3 GB) or copy it from a USB stick.",
     "setupAction": "Install model",
-    "engine": "AI engine"
+    "engine": "AI engine",
+    "gradeTitle": "Grade an essay answer",
+    "gradeDesc": "Enter the question, rubric and the student's answer. The AI suggests a level, score, reasoning and feedback; you decide.",
+    "gradeAction": "Start grading"
   },
   "hardware": {
     "title": "This laptop",
@@ -151,7 +158,11 @@
     "engine": "The AI engine ran into a problem.",
     "generic": "Something went wrong.",
     "gpu_faulty_switched": "The GPU gave garbled answers, so this result was discarded. The app has switched to the CPU and will remember that for this computer. Please try again.",
-    "gpu_faulty": "The GPU gave garbled answers, so this result was discarded. Choose \"Automatic\" or \"CPU only\" on the AI model page, then start again."
+    "gpu_faulty": "The GPU gave garbled answers, so this result was discarded. Choose \"Automatic\" or \"CPU only\" on the AI model page, then start again.",
+    "badAnswer": "The AI gave an unusable answer (cut off or badly formatted). Try again; if it keeps happening, use Short feedback.",
+    "document_unsupported": "This file type is not supported yet. Use Word (.docx), Excel or PDF. Old Word files (.doc) need to be saved again as .docx.",
+    "document_empty": "No readable text in this file. If it is a scanned image, type or paste the rubric instead.",
+    "document_corrupt": "The file could not be opened. It may be damaged or password-protected."
   },
   "feedback": {
     "title": "Feedback style",
@@ -170,5 +181,194 @@
       "benefits": "Easier to check why the AI gave a grade. Suggestions can be shared with students directly.",
       "risks": "About 2–3× slower; on a slow computer it can take over a minute per criterion. Longer text is also more likely to contain an inaccurate sentence, so it still needs reading."
     }
+  },
+  "grading": {
+    "title": "Grade an answer",
+    "desc": "One question, one rubric, one answer. The AI suggests; the grade stays your decision.",
+    "run": "Grade answer",
+    "runFeedback": "Get feedback",
+    "needEngine": "Start the AI engine first.",
+    "needRubric": "Complete the rubric first (step 2).",
+    "needAnswer": "Paste the student's answer first (step 3).",
+    "engineOff": "The AI engine is off. Start the {{model}} model to begin grading."
+  },
+  "question": {
+    "title": "Question",
+    "desc": "The question the student answered. It helps the AI understand the answer.",
+    "label": "Question",
+    "placeholder": "E.g. Explain the effects of illegal logging on the environment and society.",
+    "essayLanguage": "Language of the answer"
+  },
+  "rubric": {
+    "title": "Rubric",
+    "desc": "Your rubric file, read by the AI and then checked by you. Or write one yourself.",
+    "pickSaved": "Use a saved rubric…",
+    "untitled": "Untitled rubric",
+    "upload": "Upload a rubric file",
+    "uploadDesc": "Word, Excel or PDF. Tables in Word/Excel read best; tables in PDFs can come out jumbled.",
+    "fileTypes": "Rubric documents",
+    "paste": "Paste rubric text",
+    "pasteDesc": "Copy the rubric from a document or the web and paste it here.",
+    "pastePlaceholder": "Paste the rubric text here…",
+    "read": "Read rubric with AI",
+    "manual": "Write it yourself",
+    "manualDesc": "Enter criteria, levels and scores by hand, without AI.",
+    "needsEngine": "Reading a rubric from a file or text needs the AI engine running.",
+    "checkNotice": "Check this rubric before using it, especially if the AI read or drafted it: criterion names, level descriptions and scores. Everything can be edited. Save it to reuse it.",
+    "name": "Rubric name",
+    "summary_one": "{{count}} criterion · max score {{max}}",
+    "summary_other": "{{count}} criteria · max score {{max}}",
+    "save": "Save rubric",
+    "saved": "Saved",
+    "change": "Change rubric",
+    "criterion": "Criterion",
+    "criterionName": "Criterion name",
+    "criterionDesc": "Criterion description (optional)",
+    "addCriterion": "Add criterion",
+    "removeCriterion": "Remove criterion",
+    "levelName": "Level name",
+    "levelDesc": "Description",
+    "levelScore": "Score (from–to)",
+    "minScore": "Lowest score",
+    "maxScore": "Highest score",
+    "addLevel": "Add level",
+    "removeLevel": "Remove level",
+    "maxOnly": "No levels, maximum score:",
+    "useLevels": "Use levels",
+    "problems": {
+      "noCriteria": "The rubric has no criteria yet.",
+      "unnamedCriterion": "A criterion has no name.",
+      "noScore": "A criterion has neither levels nor a maximum score.",
+      "emptyLevel": "A level is still empty.",
+      "badRange": "A level's lowest score is above its highest score."
+    }
+  },
+  "noRubric": {
+    "title": "No rubric",
+    "desc": "Have the AI draft a rubric, or get feedback without a score.",
+    "recommended": "recommended",
+    "draft": {
+      "name": "Draft a rubric from the question",
+      "summary": "The AI writes a rubric from the question (and an answer key, if you have one). You must check and edit it before use.",
+      "benefits": "Grading keeps a clear basis and gets scores. The rubric can be saved and reused for other students, so grading stays consistent.",
+      "risks": "The AI's draft may not match what the question intends or your standards; unchecked, the grading will be off too.",
+      "notes": "Answer key or notes for the AI (optional)",
+      "needQuestion": "Fill in the question in step 1 first.",
+      "action": "Draft a rubric"
+    },
+    "feedbackOnly": {
+      "name": "Feedback only, no score",
+      "summary": "The AI only lists strengths, weaknesses and a suggestion. No level or number.",
+      "benefits": "Quick, with no rubric to prepare. Good for practice or ungraded work.",
+      "risks": "Without a rubric, feedback for different students can be inconsistent, and there is no score to use for grades.",
+      "action": "Use feedback-only mode",
+      "active": "Feedback-only mode: the AI gives no score, only strengths, weaknesses and a suggestion."
+    },
+    "backToRubric": "Use a rubric"
+  },
+  "answer": {
+    "title": "Student's answer",
+    "desc": "Paste or type one student's answer.",
+    "name": "Student name",
+    "label": "Answer",
+    "placeholder": "Paste the student's answer here…",
+    "words_one": "{{count}} word",
+    "words_other": "{{count}} words"
+  },
+  "options": {
+    "title": "Grading settings",
+    "address": "Addressing the student",
+    "addressDesc": "The word the AI uses when writing the suggestion for the student. The reasoning is always written for you.",
+    "addresses": {
+      "nama": "Student's name",
+      "kamu": "kamu",
+      "anda": "Anda",
+      "custom": "Other"
+    },
+    "customAddress": "Other form of address",
+    "customAddressPlaceholder": "e.g. Sampeyan, Akang, Ananda",
+    "addressPreview": "The suggestion will address the student as “{{word}}”.",
+    "noNameYet": "(No student name yet, so “kamu” is used.)",
+    "feedbackLanguage": "Language of reasoning and suggestions",
+    "keywords": "Keywords",
+    "keywordsDesc": "Words or phrases searched for in the answer by plain search (not AI). You can add several. Results are shown separately and do not change the score.",
+    "keywordsRisk": "Matched exactly, word for word. Only upper/lower case is ignored. Synonyms, word forms (“flood” vs “flooding”) or implied meaning will not count.",
+    "keywordPlaceholder": "e.g. erosion, flood",
+    "keywordAdd": "Add",
+    "keywordRemove": "Remove keyword {{keyword}}",
+    "consistency": "Consistency check",
+    "consistencyDesc": "Each criterion is graded twice in different ways. If the results differ, the criterion is flagged for you to check.",
+    "consistencyRisk": "Grading takes about 2× as long."
+  },
+  "job": {
+    "readFile": "Reading the file…",
+    "extract": "The AI is reading the rubric…",
+    "draft": "The AI is drafting a rubric…",
+    "feedback": "The AI is reading the answer…",
+    "grade": "Grading criterion {{index}} of {{total}}…",
+    "gradeSecond": "Consistency check, criterion {{index}} of {{total}}…",
+    "elapsed": "{{seconds}} s",
+    "chars_one": "{{count}} character written",
+    "chars_other": "{{count}} characters written"
+  },
+  "result": {
+    "title": "Grading result",
+    "desc": "The AI's suggestions. Check them, change what you need, then copy or export. The final decision is yours.",
+    "answerOf": "{{name}}'s answer",
+    "student": "Student",
+    "legendEvidence": "quoted evidence",
+    "legendKeyword": "keyword",
+    "keywords": "Keywords",
+    "keyword": "Keyword",
+    "keywordFound": "found",
+    "keywordMissing": "not found",
+    "keywordCount_one": "{{count}}×",
+    "keywordCount_other": "{{count}}×",
+    "keywordNote": "Matched exactly. Synonyms or implied meaning do not count, so “not found” does not necessarily mean the student did not cover it.",
+    "level": "Level",
+    "score": "Score",
+    "scoreShort": "score",
+    "maxScore": "Max",
+    "aiSaid": "AI suggested: {{level}}score {{score}}",
+    "inconsistent": "The second grading differed ({{other}}). Check this criterion carefully.",
+    "reason": "Reasoning",
+    "reasonForTeacher": "Reasoning (for the teacher)",
+    "evidence": "Evidence from the answer",
+    "suggestion": "Suggestion",
+    "suggestionForStudent": "Suggestion (for the student)",
+    "quoteFound": "Quote is in the answer",
+    "quoteMissing": "Check this: the quote was not found word for word in the answer.",
+    "waiting": "waiting…",
+    "notGraded": "not graded",
+    "criterionFailed": "The AI did not give a usable answer for this criterion. Grade it yourself, or grade again.",
+    "scoreSum": "Sum of criterion scores",
+    "scoreSumNote": "rubric scores added up, not the final grade",
+    "incomplete": "Grading was stopped before all criteria were done.",
+    "finalScore": "Final grade",
+    "finalScorePlaceholder": "set by teacher",
+    "finalScoreNote": "Work it out by your own rules; the app does not fill it in.",
+    "teacherNote": "Teacher's note",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses",
+    "noScore": "Feedback-only mode: no score.",
+    "copy": "Copy result",
+    "export": "Export to Excel",
+    "exported": "Saved to {{path}}",
+    "next": "Grade the next answer"
+  },
+  "export": {
+    "defaultName": "grading-result",
+    "gradesSheet": "Grades",
+    "feedbackSheet": "Feedback",
+    "infoSheet": "Info"
+  },
+  "rubrics": {
+    "title": "Saved rubrics",
+    "desc": "Rubrics you have saved. Use them again to grade other answers.",
+    "empty": "No saved rubrics yet. Save a rubric from the Grade an answer page.",
+    "use": "Use",
+    "delete": "Delete",
+    "deleteConfirm": "Delete the rubric “{{name}}”?",
+    "savedAt": "saved {{date}}"
   }
 }

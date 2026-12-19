@@ -147,4 +147,17 @@ export const api = {
       onEvent: channel<{ event: "delta"; text: string }>((e) => onDelta?.(e.text)),
     }),
   chatCancel: () => invoke<void>("llm_cancel"),
+
+  documentText: (path: string) => invoke<string>("document_text", { path }),
+  rubricsList: <T>() => invoke<T[]>("rubrics_list"),
+  rubricSave: <T>(rubric: T) => invoke<T>("rubric_save", { rubric }),
+  rubricDelete: (id: string) => invoke<void>("rubric_delete", { id }),
+  exportXlsx: (path: string, sheets: ExportSheet[]) =>
+    invoke<void>("export_xlsx", { path, sheets }),
+};
+
+export type ExportSheet = {
+  name: string;
+  columns: { header: string; width?: number }[];
+  rows: (string | number | null)[][];
 };

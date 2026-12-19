@@ -11,6 +11,9 @@ const KNOWN = new Set([
   "engine",
   "gpu_faulty",
   "gpu_faulty_switched",
+  "document_unsupported",
+  "document_empty",
+  "document_corrupt",
 ]);
 
 /** A translated, teacher-friendly message plus the technical detail for support. */
@@ -19,7 +22,10 @@ export function describeError(t: TFunction, e: unknown): { message: string; deta
     const key = KNOWN.has(e.kind) ? e.kind : "generic";
     return {
       message: t(`errors.${key}`),
-      detail: e.kind === "cancelled" || e.kind.startsWith("gpu_faulty") ? undefined : e.message,
+      detail:
+        e.kind === "cancelled" || e.kind.startsWith("gpu_faulty") || e.kind.startsWith("document_")
+          ? undefined
+          : e.message,
     };
   }
   return { message: t("errors.generic"), detail: String(e) };

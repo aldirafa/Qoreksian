@@ -1,19 +1,23 @@
-import { Gauge, GraduationCap, Home, Sparkles } from "lucide-react";
+import { ClipboardCheck, Gauge, GraduationCap, Home, ListChecks, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageSelect } from "@/components/language-select";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { BenchmarkPage } from "@/features/benchmark/benchmark-page";
+import { GradingPage } from "@/features/grading/grading-page";
+import { RubricsPage } from "@/features/grading/rubrics-page";
 import { HomePage } from "@/features/home/home-page";
 import { ModelsPage } from "@/features/models/models-page";
 import { inDesktop } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 
-export type Page = "home" | "models" | "benchmark";
+export type Page = "home" | "grading" | "rubrics" | "models" | "benchmark";
 
 const NAV: { page: Page; icon: typeof Home }[] = [
   { page: "home", icon: Home },
+  { page: "grading", icon: ClipboardCheck },
+  { page: "rubrics", icon: ListChecks },
   { page: "models", icon: Sparkles },
   { page: "benchmark", icon: Gauge },
 ];
@@ -62,7 +66,14 @@ export default function App() {
                 <AlertDescription>{t("common.desktopOnly")}</AlertDescription>
               </Alert>
             ) : page === "home" ? (
-              <HomePage onGoToModels={() => setPage("models")} />
+              <HomePage
+                onGoToModels={() => setPage("models")}
+                onGoToGrading={() => setPage("grading")}
+              />
+            ) : page === "grading" ? (
+              <GradingPage onGoToModels={() => setPage("models")} />
+            ) : page === "rubrics" ? (
+              <RubricsPage onUse={() => setPage("grading")} />
             ) : page === "models" ? (
               <ModelsPage />
             ) : (

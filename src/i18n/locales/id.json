@@ -6,7 +6,9 @@
   "nav": {
     "home": "Beranda",
     "models": "Model AI",
-    "benchmark": "Tes kecepatan"
+    "benchmark": "Tes kecepatan",
+    "grading": "Periksa jawaban",
+    "rubrics": "Rubrik tersimpan"
   },
   "settings": {
     "language": "Bahasa tampilan",
@@ -19,11 +21,13 @@
     "retry": "Coba lagi",
     "copy": "Salin",
     "copied": "Tersalin",
-    "desktopOnly": "Fitur ini hanya tersedia di aplikasi desktop."
+    "desktopOnly": "Fitur ini hanya tersedia di aplikasi desktop.",
+    "optional": "opsional",
+    "stop": "Hentikan"
   },
   "home": {
     "status_title": "Status aplikasi",
-    "status_desc": "Versi awal (Fase 1). Fitur penilaian sedang dibangun.",
+    "status_desc": "Versi awal (Fase 2): periksa satu jawaban esai dengan rubrik.",
     "version": "Versi",
     "platform": "Sistem",
     "runtime": "Mode",
@@ -33,7 +37,10 @@
     "setupTitle": "Pasang model AI dulu",
     "setupDesc": "Qoreksian butuh model AI di laptop ini. Download sekali (±3 GB) atau salin dari flashdisk.",
     "setupAction": "Pasang model",
-    "engine": "Mesin AI"
+    "engine": "Mesin AI",
+    "gradeTitle": "Periksa jawaban esai",
+    "gradeDesc": "Masukkan soal, rubrik, dan jawaban siswa. AI memberi usulan level, skor, alasan, dan saran; Anda yang memutuskan.",
+    "gradeAction": "Mulai periksa"
   },
   "hardware": {
     "title": "Laptop ini",
@@ -151,7 +158,11 @@
     "engine": "Mesin AI bermasalah.",
     "generic": "Terjadi kesalahan.",
     "gpu_faulty_switched": "GPU memberi jawaban kacau, jadi hasil ini dibuang. App sudah pindah ke CPU dan akan mengingatnya untuk laptop ini. Silakan ulangi.",
-    "gpu_faulty": "GPU memberi jawaban kacau, jadi hasil ini dibuang. Pilih \"Otomatis\" atau \"CPU saja\" di halaman Model AI, lalu nyalakan ulang."
+    "gpu_faulty": "GPU memberi jawaban kacau, jadi hasil ini dibuang. Pilih \"Otomatis\" atau \"CPU saja\" di halaman Model AI, lalu nyalakan ulang.",
+    "badAnswer": "AI memberi jawaban yang tidak bisa dipakai (terpotong atau formatnya salah). Coba lagi; kalau terus terjadi, pakai gaya feedback Ringkas.",
+    "document_unsupported": "Jenis file ini belum didukung. Pakai Word (.docx), Excel, atau PDF. File Word lama (.doc) perlu disimpan ulang sebagai .docx.",
+    "document_empty": "Tidak ada teks yang bisa dibaca di file ini. Kalau isinya gambar hasil scan, ketik atau tempel rubriknya.",
+    "document_corrupt": "File tidak bisa dibuka. Mungkin rusak atau dilindungi kata sandi."
   },
   "feedback": {
     "title": "Gaya feedback",
@@ -170,5 +181,194 @@
       "benefits": "Lebih mudah memeriksa kenapa AI memberi nilai itu. Saran bisa langsung dibagikan ke siswa.",
       "risks": "Kira-kira 2–3× lebih lama; di laptop lambat bisa lebih dari 1 menit per kriteria. Tulisan yang panjang juga lebih mungkin memuat kalimat yang kurang tepat, jadi tetap perlu dibaca."
     }
+  },
+  "grading": {
+    "title": "Periksa jawaban",
+    "desc": "Satu soal, satu rubrik, satu jawaban. AI memberi usulan; keputusan nilai tetap di tangan Anda.",
+    "run": "Periksa jawaban",
+    "runFeedback": "Minta masukan",
+    "needEngine": "Nyalakan mesin AI dulu.",
+    "needRubric": "Lengkapi rubrik dulu (langkah 2).",
+    "needAnswer": "Tempel jawaban siswa dulu (langkah 3).",
+    "engineOff": "Mesin AI belum menyala. Nyalakan model {{model}} untuk mulai memeriksa."
+  },
+  "question": {
+    "title": "Soal",
+    "desc": "Soal yang dijawab siswa. Membantu AI memahami maksud jawaban.",
+    "label": "Soal",
+    "placeholder": "Contoh: Jelaskan dampak penebangan hutan secara liar bagi lingkungan dan masyarakat!",
+    "essayLanguage": "Bahasa jawaban siswa"
+  },
+  "rubric": {
+    "title": "Rubrik",
+    "desc": "Rubrik dari file Anda, dibaca AI lalu Anda cek. Atau tulis sendiri.",
+    "pickSaved": "Pakai rubrik tersimpan…",
+    "untitled": "Rubrik tanpa nama",
+    "upload": "Upload file rubrik",
+    "uploadDesc": "Word, Excel, atau PDF. Tabel di Word/Excel paling rapi terbaca; tabel di PDF kadang berantakan.",
+    "fileTypes": "Dokumen rubrik",
+    "paste": "Tempel teks rubrik",
+    "pasteDesc": "Salin rubrik dari dokumen atau internet, lalu tempel di sini.",
+    "pastePlaceholder": "Tempel teks rubrik di sini…",
+    "read": "Baca rubrik dengan AI",
+    "manual": "Tulis sendiri",
+    "manualDesc": "Isi kriteria, level, dan skor secara manual tanpa AI.",
+    "needsEngine": "Membaca rubrik dari file atau teks butuh mesin AI yang menyala.",
+    "checkNotice": "Cek dulu rubrik ini sebelum dipakai, terutama kalau dibaca atau dibuat AI: nama kriteria, deskripsi level, dan skornya. Semua bisa diubah. Simpan supaya bisa dipakai lagi.",
+    "name": "Nama rubrik",
+    "summary_one": "{{count}} kriteria · skor maksimal {{max}}",
+    "summary_other": "{{count}} kriteria · skor maksimal {{max}}",
+    "save": "Simpan rubrik",
+    "saved": "Tersimpan",
+    "change": "Ganti rubrik",
+    "criterion": "Kriteria",
+    "criterionName": "Nama kriteria",
+    "criterionDesc": "Penjelasan kriteria (opsional)",
+    "addCriterion": "Tambah kriteria",
+    "removeCriterion": "Hapus kriteria",
+    "levelName": "Nama level",
+    "levelDesc": "Deskripsi",
+    "levelScore": "Skor (dari–sampai)",
+    "minScore": "Skor terendah",
+    "maxScore": "Skor tertinggi",
+    "addLevel": "Tambah level",
+    "removeLevel": "Hapus level",
+    "maxOnly": "Tanpa level, skor maksimal:",
+    "useLevels": "Pakai level",
+    "problems": {
+      "noCriteria": "Rubrik belum punya kriteria.",
+      "unnamedCriterion": "Ada kriteria yang belum diberi nama.",
+      "noScore": "Ada kriteria tanpa level dan tanpa skor maksimal.",
+      "emptyLevel": "Ada level yang masih kosong.",
+      "badRange": "Ada level yang skor terendahnya lebih besar dari skor tertinggi."
+    }
+  },
+  "noRubric": {
+    "title": "Tidak punya rubrik",
+    "desc": "Minta AI membuatkan draf rubrik, atau minta masukan tanpa skor.",
+    "recommended": "disarankan",
+    "draft": {
+      "name": "Buatkan draf rubrik dari soal",
+      "summary": "AI menyusun rubrik dari soal (dan kunci jawaban kalau ada). Anda wajib mengecek dan mengeditnya sebelum dipakai.",
+      "benefits": "Penilaian tetap punya dasar yang jelas dan ada skornya. Rubrik bisa disimpan dan dipakai lagi untuk siswa lain, jadi penilaiannya konsisten.",
+      "risks": "Draf AI bisa kurang pas dengan maksud soal atau standar Anda; kalau tidak dicek, penilaiannya ikut meleset.",
+      "notes": "Kunci jawaban atau catatan untuk AI (opsional)",
+      "needQuestion": "Isi soal di langkah 1 dulu.",
+      "action": "Buatkan draf rubrik"
+    },
+    "feedbackOnly": {
+      "name": "Masukan saja, tanpa skor",
+      "summary": "AI hanya menyebutkan kekuatan, kekurangan, dan saran. Tidak ada level atau angka.",
+      "benefits": "Cepat, tanpa perlu menyiapkan rubrik. Cocok untuk latihan atau tugas yang tidak dinilai.",
+      "risks": "Tanpa rubrik, masukan untuk siswa yang berbeda bisa tidak konsisten, dan tidak ada skor yang bisa dipakai untuk nilai.",
+      "action": "Pakai mode masukan saja",
+      "active": "Mode masukan saja: AI tidak memberi skor, hanya kekuatan, kekurangan, dan saran."
+    },
+    "backToRubric": "Pakai rubrik"
+  },
+  "answer": {
+    "title": "Jawaban siswa",
+    "desc": "Tempel atau ketik jawaban satu siswa.",
+    "name": "Nama siswa",
+    "label": "Jawaban",
+    "placeholder": "Tempel jawaban siswa di sini…",
+    "words_one": "{{count}} kata",
+    "words_other": "{{count}} kata"
+  },
+  "options": {
+    "title": "Pengaturan penilaian",
+    "address": "Sapaan untuk siswa",
+    "addressDesc": "Kata yang dipakai AI saat menulis saran untuk siswa. Alasan penilaian selalu ditujukan kepada Anda.",
+    "addresses": {
+      "nama": "Nama siswa",
+      "kamu": "kamu",
+      "anda": "Anda",
+      "custom": "Sapaan lain"
+    },
+    "customAddress": "Sapaan lain",
+    "customAddressPlaceholder": "mis. Sampeyan, Akang, Ananda",
+    "addressPreview": "Saran akan menyapa siswa dengan “{{word}}”.",
+    "noNameYet": "(Nama siswa belum diisi, jadi dipakai “kamu”.)",
+    "feedbackLanguage": "Bahasa alasan dan saran",
+    "keywords": "Kata kunci",
+    "keywordsDesc": "Kata atau frasa yang dicari di jawaban, dengan pencarian biasa (bukan AI). Bisa lebih dari satu. Hasilnya ditampilkan terpisah dan tidak mengubah skor.",
+    "keywordsRisk": "Dicari sama persis, plek ketiplek. Hanya huruf besar/kecil yang diabaikan. Sinonim, kata berimbuhan (“banjir” vs “kebanjiran”), atau maksud yang tersirat tidak akan terhitung.",
+    "keywordPlaceholder": "mis. erosi, banjir",
+    "keywordAdd": "Tambah",
+    "keywordRemove": "Hapus kata kunci {{keyword}}",
+    "consistency": "Cek konsistensi",
+    "consistencyDesc": "Setiap kriteria dinilai dua kali dengan cara berbeda. Kalau hasilnya beda, kriteria itu ditandai supaya Anda cek.",
+    "consistencyRisk": "Waktu penilaian jadi sekitar 2× lebih lama."
+  },
+  "job": {
+    "readFile": "Membaca file…",
+    "extract": "AI sedang membaca rubrik…",
+    "draft": "AI sedang menyusun draf rubrik…",
+    "feedback": "AI sedang membaca jawaban…",
+    "grade": "Menilai kriteria {{index}} dari {{total}}…",
+    "gradeSecond": "Cek konsistensi kriteria {{index}} dari {{total}}…",
+    "elapsed": "{{seconds}} detik",
+    "chars_one": "{{count}} huruf ditulis",
+    "chars_other": "{{count}} huruf ditulis"
+  },
+  "result": {
+    "title": "Hasil penilaian",
+    "desc": "Usulan AI. Periksa, ubah bila perlu, lalu salin atau ekspor. Keputusan akhir ada di tangan Anda.",
+    "answerOf": "Jawaban {{name}}",
+    "student": "siswa",
+    "legendEvidence": "kutipan bukti",
+    "legendKeyword": "kata kunci",
+    "keywords": "Kata kunci",
+    "keyword": "Kata kunci",
+    "keywordFound": "ada",
+    "keywordMissing": "tidak ditemukan",
+    "keywordCount_one": "{{count}}×",
+    "keywordCount_other": "{{count}}×",
+    "keywordNote": "Dicari sama persis. Sinonim atau maksud yang tersirat tidak terhitung, jadi “tidak ditemukan” belum tentu berarti siswa tidak menjawabnya.",
+    "level": "Level",
+    "score": "Skor",
+    "scoreShort": "skor",
+    "maxScore": "Maks",
+    "aiSaid": "Usulan AI: {{level}}skor {{score}}",
+    "inconsistent": "Penilaian kedua berbeda ({{other}}). Cek kriteria ini dengan teliti.",
+    "reason": "Alasan",
+    "reasonForTeacher": "Alasan (untuk guru)",
+    "evidence": "Bukti dari jawaban",
+    "suggestion": "Saran",
+    "suggestionForStudent": "Saran (untuk siswa)",
+    "quoteFound": "Kutipan ada di jawaban",
+    "quoteMissing": "Perlu dicek: kutipan ini tidak ditemukan persis di jawaban.",
+    "waiting": "menunggu…",
+    "notGraded": "belum dinilai",
+    "criterionFailed": "AI gagal memberi jawaban yang bisa dipakai untuk kriteria ini. Nilai kriteria ini sendiri, atau periksa ulang.",
+    "scoreSum": "Jumlah skor kriteria",
+    "scoreSumNote": "penjumlahan skor rubrik, bukan nilai akhir",
+    "incomplete": "Penilaian dihentikan sebelum semua kriteria selesai.",
+    "finalScore": "Nilai akhir",
+    "finalScorePlaceholder": "diisi guru",
+    "finalScoreNote": "Hitung sesuai aturan Anda; app tidak mengisinya.",
+    "teacherNote": "Catatan guru",
+    "strengths": "Kekuatan",
+    "weaknesses": "Kekurangan",
+    "noScore": "Mode masukan saja: tanpa skor.",
+    "copy": "Salin hasil",
+    "export": "Ekspor ke Excel",
+    "exported": "Tersimpan di {{path}}",
+    "next": "Periksa jawaban berikutnya"
+  },
+  "export": {
+    "defaultName": "hasil-penilaian",
+    "gradesSheet": "Penilaian",
+    "feedbackSheet": "Masukan",
+    "infoSheet": "Info"
+  },
+  "rubrics": {
+    "title": "Rubrik tersimpan",
+    "desc": "Rubrik yang pernah Anda simpan. Pakai lagi untuk memeriksa jawaban lain.",
+    "empty": "Belum ada rubrik tersimpan. Simpan rubrik dari halaman Periksa jawaban.",
+    "use": "Pakai",
+    "delete": "Hapus",
+    "deleteConfirm": "Hapus rubrik “{{name}}”?",
+    "savedAt": "disimpan {{date}}"
   }
 }

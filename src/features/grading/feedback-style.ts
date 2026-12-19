@@ -26,7 +26,7 @@ const STYLES: Record<FeedbackStyle, StyleConfig> = {
       "Tulis singkat: alasan maksimal 2 kalimat, bukti maksimal 2 kutipan pendek, saran 1 kalimat.",
     maxEvidence: 2,
     maxReasonChars: 300,
-    maxEvidenceChars: 160,
+    maxEvidenceChars: 240,
     maxSuggestionChars: 200,
     maxTokens: 350,
   },
