@@ -80,7 +80,16 @@ Kandidat lain yang dilihat: Gemma 4 E4B (5,2 GB dengan mmproj, terlalu besar unt
 
 Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai. Memori di CPU: Ringan ±3,9 GB privat (+3 GB cache file yang bisa dilepas OS); Standar ±13 GB RSS, karena llama.cpp menyalin bobot ke format khusus CPU. `--no-repack` menurunkannya ke 7,8 GB tapi 40% lebih lambat. Keputusan ditunda sampai ada angka dari laptop asli dengan GPU.
 
-**Berikutnya:** jalankan "Tes kecepatan" di laptop Windows (iGPU) dan MacBook Air, lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
+### Hasil laptop asli
+
+| Perangkat                        | Model               | Muat  | Nilai 1 kriteria | Baca prompt   | Tulis      | Baca gambar | Konsisten        |
+| -------------------------------- | ------------------- | ----- | ---------------- | ------------- | ---------- | ----------- | ---------------- |
+| MacBook Air M1, RAM 8 GB (Metal) | Ringan (Qwen3.5 4B) | 6,4 s | ±24 s            | 139–181 tok/s | 16,5 tok/s | 4,3 s       | ya (level 4, 2×) |
+| Windows 11 (iGPU, Vulkan)        | Ringan              | –     | –                | –             | –          | –           | –                |
+
+Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Angka ini perlu dihitung ulang di Fase 2 supaya tidak menyesatkan.
+
+**Berikutnya:** jalankan "Tes kecepatan" di laptop Windows (iGPU), lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
 
 ## 5. Sumber jawaban siswa
 
