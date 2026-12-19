@@ -1,0 +1,38 @@
+# Tanya jawab
+
+**Apakah jawaban siswa dikirim ke internet?**
+Tidak. Model AI berjalan di laptop Anda. Internet hanya dipakai saat download model (sekali). Mesin AI hanya bisa diakses dari laptop itu sendiri dan berjalan dalam mode offline.
+
+**Apakah skor dari AI bisa langsung dipakai?**
+Anggap sebagai **usulan**. Baca alasan dan buktinya, terutama untuk jawaban yang meragukan. Model kecil bisa keliru, misalnya salah menghitung jumlah poin yang disebut siswa. Nilai akhir tetap diisi guru.
+
+**Kenapa ada kutipan yang ditandai "perlu dicek"?**
+App mencocokkan setiap kutipan dengan jawaban asli. Kalau tidak ditemukan persis, bisa jadi AI meringkas atau salah mengutip. Cek bagian jawaban itu sendiri.
+
+**Kata kunci saya "tidak ditemukan", padahal siswa menjawabnya.**
+Kata kunci dicari sama persis. "Banjir" tidak cocok dengan "kebanjiran", dan sinonim tidak terhitung. Hasil kata kunci tidak mengubah skor.
+
+**Pemeriksaannya lambat.**
+
+- Pakai gaya **Ringkas** (2–3× lebih cepat dari Lengkap).
+- Matikan **Cek konsistensi** (membuat waktu 2×).
+- Pakai model **Ringan**.
+- Tutup app lain yang berat, terutama browser dengan banyak tab.
+- Jalankan **Tes kecepatan** dan kirim laporannya ke pengembang.
+
+**Hasilnya kacau, misalnya "GGGG…".**
+Beberapa GPU lama menghitung salah. Di mode **Otomatis**, app mendeteksinya dan pindah ke CPU. Kalau masih terjadi, buka **Model AI** → **Diproses dengan** → **CPU saja**.
+
+**Mac bilang Qoreksian "rusak" (_damaged_).**
+Jalankan `xattr -cr "/Applications/Qoreksian.app"` di Terminal. Lihat [Memasang Qoreksian](Memasang-Qoreksian).
+
+**File rubrik saya tidak bisa dibaca.**
+
+- `.doc` (Word lama): simpan ulang sebagai `.docx`.
+- PDF hasil scan atau foto: ketik atau tempel rubriknya, atau tulis di editor.
+
+**Bisakah menilai satu kelas sekaligus?**
+Belum. Fitur ini sedang dirancang (Fase 3): impor jawaban dari Excel/CSV (misalnya hasil Google Form), antrian penilaian, rekap, dan ekspor ke format e-Rapor.
+
+**Bagaimana melaporkan masalah?**
+Buat _issue_ di [GitHub](https://github.com/aldirafa/qoreksian/issues), sertakan laporan dari **Tes kecepatan** kalau masalahnya soal kecepatan. Jangan sertakan jawaban siswa yang asli.
