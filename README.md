@@ -1,32 +1,73 @@
-A simple [Next.js](https://nextjs.org) chatbot app to demonstrate the use of the Vercel AI Gateway with the [AI SDK](https://sdk.vercel.ai).
+# Exam Essay Helper
 
-## Getting Started
+Aplikasi desktop untuk membantu guru **menilai jawaban esai berdasarkan rubrik**, dengan AI yang berjalan **offline** di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
-### One-time setup
+> **Status:** awal pengembangan (Fase 0: fondasi). Fitur penilaian belum tersedia. Lihat [rencana pengembangan](docs/PLAN.md).
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fai-sdk-gateway-demo)
+_A desktop app that helps teachers grade essay answers against a rubric, using an AI model that runs fully offline. Early development; see [docs/PLAN.md](docs/PLAN.md) (Indonesian)._
 
-1. Clone this repository with the Deploy button above
-1. Install the [Vercel CLI](https://vercel.com/docs/cli) if you don't already have it
-1. Clone the repository you created above: `git clone <repo-url>`
-1. Link it to a Vercel project: `vc link` or `vc deploy`
+## Platform
 
-### Usage
-1. Install packages with `pnpm i` (or `npm i` or `yarn i`) and run the development server with `vc dev`
-1. Open http://localhost:3000 to try the chatbot
+| OS                                | Format installer            |
+| --------------------------------- | --------------------------- |
+| Windows 10/11                     | `.exe` (NSIS), `.msi`       |
+| macOS 11+ (Apple Silicon & Intel) | `.dmg`                      |
+| Linux                             | `.AppImage`, `.deb`, `.rpm` |
 
-### FAQ
+### Membuka app yang belum di-sign
 
-1. If you prefer running your local development server directly rather than using `vc dev`, you'll need to run `vc env pull` to fetch the project's OIDC authentication token locally
-   1. the token expires every 12h, so you'll need to re-run this command periodically.
-   1. if you use `vc dev` it will auto-refresh the token for you, so you don't need to fetch it manually
-1. If you're linking to an existing, older project, you may need to enable the OIDC token feature in your project settings.
-   1. visit the project settings page (rightmost tab in your project's dashboard)
-   1. search for 'OIDC' in settings
-   1. toggle the button under "Secure Backend Access with OIDC Federation" to Enabled and click the "Save" button
+Installer belum memakai code signing, jadi sistem operasi akan memberi peringatan:
 
-## Authors
+- **Windows:** saat muncul layar SmartScreen, klik **More info** → **Run anyway**.
+- **macOS:** setelah app dipindah ke folder Applications, buka **Terminal** dan jalankan:
 
-This repository is maintained by the [Vercel](https://vercel.com) team and community contributors. 
+  ```sh
+  xattr -cr "/Applications/Exam Essay Helper.app"
+  ```
 
-Contributions are welcome! Feel free to open issues or submit pull requests to enhance functionality or fix bugs.
+  Tanpa langkah ini macOS akan bilang app "rusak" (_damaged_). Ini hanya menghapus tanda "diunduh dari internet"; lakukan hanya untuk installer dari halaman rilis resmi repo ini.
+
+## Pengembangan
+
+### Prasyarat
+
+- [bun](https://bun.sh) 1.3+
+- [Rust](https://rustup.rs) 1.92+ (stable)
+- Library sistem untuk Tauri: lihat [prasyarat Tauri](https://tauri.app/start/prerequisites/). Di Ubuntu/Debian:
+
+  ```sh
+  sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev build-essential
+  ```
+
+### Perintah
+
+```sh
+bun install          # pasang dependency
+bun run app:dev      # jalankan app desktop (hot reload)
+bun run dev          # pratinjau UI saja di browser (http://localhost:1420), tanpa fitur desktop
+bun run check        # lint + typecheck + test
+bun run format       # rapikan kode (Biome)
+bun run app:build    # buat installer untuk OS saat ini
+```
+
+Untuk Rust: `cd src-tauri && cargo fmt && cargo clippy --all-targets -- -D warnings`.
+
+### Struktur
+
+```
+src/                React + TypeScript (Vite)
+  components/ui/    komponen shadcn/ui
+  i18n/             terjemahan UI (id, en)
+  lib/              utilitas, tema, jembatan ke Tauri
+src-tauri/          backend Rust (Tauri 2)
+docs/PLAN.md        rencana & arsitektur
+```
+
+### CI
+
+- **CI** (`.github/workflows/ci.yml`): lint, typecheck, test, build frontend; `fmt`, `clippy`, dan `test` untuk Rust.
+- **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release.
+
+## Lisensi
+
+Apache-2.0. Lihat [LICENSE](LICENSE). Proyek ini awalnya berasal dari template demo Vercel AI SDK.
