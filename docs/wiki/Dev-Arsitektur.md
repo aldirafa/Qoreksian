@@ -17,30 +17,30 @@ Frontend **tidak pernah** bicara langsung ke llama-server. Semua lewat command R
 
 ## Frontend (`src/`)
 
-| Folder | Isi |
-| --- | --- |
-| `features/home` | Beranda |
-| `features/models` | Halaman Model AI dan kartu mesin AI |
-| `features/benchmark` | Tes kecepatan |
-| `features/grading` | Periksa jawaban: `rubric.ts` (tipe dan validasi rubrik), `prompts.ts` (prompt dan JSON schema), `grade.ts` (alur penilaian), `text-match.ts` (cek kutipan dan kata kunci), `session.tsx` (state halaman), `export.ts` (salin dan Excel), komponen UI |
-| `lib` | `api.ts` (pembungkus command), `preferences.ts` (pengaturan di localStorage), `app-state.tsx`, `errors.ts`, `theme.tsx` |
-| `i18n/locales` | Teks UI `id.json` dan `en.json` |
-| `components/ui` | Komponen shadcn/ui |
+| Folder               | Isi                                                                                                                                                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `features/home`      | Beranda                                                                                                                                                                                                                                              |
+| `features/models`    | Halaman Model AI dan kartu mesin AI                                                                                                                                                                                                                  |
+| `features/benchmark` | Tes kecepatan                                                                                                                                                                                                                                        |
+| `features/grading`   | Periksa jawaban: `rubric.ts` (tipe dan validasi rubrik), `prompts.ts` (prompt dan JSON schema), `grade.ts` (alur penilaian), `text-match.ts` (cek kutipan dan kata kunci), `session.tsx` (state halaman), `export.ts` (salin dan Excel), komponen UI |
+| `lib`                | `api.ts` (pembungkus command), `preferences.ts` (pengaturan di localStorage), `app-state.tsx`, `errors.ts`, `theme.tsx`                                                                                                                              |
+| `i18n/locales`       | Teks UI `id.json` dan `en.json`                                                                                                                                                                                                                      |
+| `components/ui`      | Komponen shadcn/ui                                                                                                                                                                                                                                   |
 
 ## Backend (`src-tauri/src/`)
 
-| File | Isi |
-| --- | --- |
-| `catalog.rs` | Daftar model: URL Hugging Face, revisi, ukuran, SHA-256 |
-| `models.rs` | Download (bisa dilanjutkan), import dari flashdisk, verifikasi |
-| `hardware.rs` | Deteksi RAM, CPU, GPU, dan rekomendasi model |
-| `engine.rs` | Menjalankan dan menghentikan llama-server, cek GPU, memori |
-| `llm.rs` | Meneruskan chat ke llama-server (streaming, JSON schema, batal) |
-| `documents.rs` | Mengambil teks dari docx, xlsx/xls/ods, pdf, txt |
-| `rubrics.rs` | Menyimpan rubrik sebagai JSON |
-| `export.rs` | Menulis file Excel |
-| `error.rs` | Jenis error yang dikirim ke frontend |
-| `lib.rs` | Daftar command dan inisialisasi |
+| File           | Isi                                                             |
+| -------------- | --------------------------------------------------------------- |
+| `catalog.rs`   | Daftar model: URL Hugging Face, revisi, ukuran, SHA-256         |
+| `models.rs`    | Download (bisa dilanjutkan), import dari flashdisk, verifikasi  |
+| `hardware.rs`  | Deteksi RAM, CPU, GPU, dan rekomendasi model                    |
+| `engine.rs`    | Menjalankan dan menghentikan llama-server, cek GPU, memori      |
+| `llm.rs`       | Meneruskan chat ke llama-server (streaming, JSON schema, batal) |
+| `documents.rs` | Mengambil teks dari docx, xlsx/xls/ods, pdf, txt                |
+| `rubrics.rs`   | Menyimpan rubrik sebagai JSON                                   |
+| `export.rs`    | Menulis file Excel                                              |
+| `error.rs`     | Jenis error yang dikirim ke frontend                            |
+| `lib.rs`       | Daftar command dan inisialisasi                                 |
 
 Command yang tersedia: `app_info`, `hardware_info`, `models_list`, `models_dir`, `model_download`, `model_import`, `transfer_cancel`, `model_delete`, `engine_start`, `engine_stop`, `engine_status`, `engine_log`, `engine_available`, `llm_chat`, `llm_cancel`, `document_text`, `rubrics_list`, `rubric_save`, `rubric_delete`, `export_xlsx`.
 

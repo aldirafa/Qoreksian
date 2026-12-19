@@ -51,10 +51,10 @@ Bukti ditulis dulu, baru level diputuskan. Skor dibatasi ke rentang min–maks r
 
 **Gaya feedback** (`feedback-style.ts`) mengatur instruksi panjang dan batas di schema:
 
-| Gaya | Alasan | Bukti | Saran | maxTokens |
-| --- | --- | --- | --- | --- |
-| Ringkas | ≤ 300 karakter | ≤ 2 kutipan, ≤ 240 karakter | ≤ 200 karakter | 350 |
-| Lengkap | bebas | ≤ 4 kutipan, ≤ 300 karakter | bebas | 900 |
+| Gaya    | Alasan         | Bukti                       | Saran          | maxTokens |
+| ------- | -------------- | --------------------------- | -------------- | --------- |
+| Ringkas | ≤ 300 karakter | ≤ 2 kutipan, ≤ 240 karakter | ≤ 200 karakter | 350       |
+| Lengkap | bebas          | ≤ 4 kutipan, ≤ 300 karakter | bebas          | 900       |
 
 ## Setelah jawaban AI diterima (`grade.ts`)
 

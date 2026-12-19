@@ -6,9 +6,9 @@ Buka menu **Model AI**. App menampilkan RAM laptop dan memberi rekomendasi.
 
 ## Pilih Ringan atau Standar
 
-| Pilihan | Model | Ukuran | Cocok untuk |
-| --- | --- | --- | --- |
-| **Ringan** | Qwen3.5 4B | 3,2 GB | Laptop RAM 8 GB. Lebih cepat, penilaian cukup baik. |
+| Pilihan     | Model       | Ukuran | Cocok untuk                                              |
+| ----------- | ----------- | ------ | -------------------------------------------------------- |
+| **Ringan**  | Qwen3.5 4B  | 3,2 GB | Laptop RAM 8 GB. Lebih cepat, penilaian cukup baik.      |
 | **Standar** | Gemma 4 12B | 6,9 GB | Laptop RAM 16 GB atau lebih. Lebih teliti, lebih lambat. |
 
 App merekomendasikan **Standar** kalau RAM laptop sekitar 16 GB atau lebih, selain itu **Ringan**. Boleh memasang keduanya dan memilih salah satu saat dipakai.
@@ -49,11 +49,11 @@ Di bagian **Mesin AI**, pilih model lalu klik **Nyalakan**. Halaman **Periksa ja
 
 Gunakan menu **Tes kecepatan** untuk mengukur laptop Anda. Angka yang sudah kami ukur (menilai satu kriteria, gaya Ringkas):
 
-| Perangkat | Model | Waktu |
-| --- | --- | --- |
-| MacBook Air M1, RAM 8 GB | Ringan | ±24 detik |
-| Windows 11, i7-8700T, RAM 12 GB (CPU) | Ringan | ±36 detik |
-| Server tanpa GPU (4 vCPU) | Ringan | ±17–40 detik |
-| Server tanpa GPU (4 vCPU) | Standar | ±75 detik |
+| Perangkat                             | Model   | Waktu        |
+| ------------------------------------- | ------- | ------------ |
+| MacBook Air M1, RAM 8 GB              | Ringan  | ±24 detik    |
+| Windows 11, i7-8700T, RAM 12 GB (CPU) | Ringan  | ±36 detik    |
+| Server tanpa GPU (4 vCPU)             | Ringan  | ±17–40 detik |
+| Server tanpa GPU (4 vCPU)             | Standar | ±75 detik    |
 
 Jawaban dengan rubrik 3 kriteria berarti kira-kira 3× angka di atas.

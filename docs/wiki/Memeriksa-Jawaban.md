@@ -24,13 +24,13 @@ Isi **Nama siswa** (opsional) dan tempel **Jawaban**-nya.
 
 ## 4. Pengaturan penilaian
 
-| Pengaturan | Penjelasan |
-| --- | --- |
-| **Gaya feedback** | **Ringkas** (default): alasan singkat, 2–3× lebih cepat. **Lengkap**: alasan 3–5 kalimat, lebih lama. |
-| **Sapaan untuk siswa** | Kata yang dipakai di **saran**: nama siswa (kalau nama kosong, dipakai "kamu"), "kamu", "Anda", atau sapaan lain, misalnya "Ananda" atau "Sampeyan". **Alasan** selalu ditujukan ke guru. |
-| **Bahasa alasan dan saran** | Bahasa yang dipakai AI untuk menulis. |
-| **Kata kunci** (opsional) | Kata atau frasa yang dicari di jawaban, bisa lebih dari satu. Lihat catatan di bawah. |
-| **Cek konsistensi** (opsional) | Setiap kriteria dinilai dua kali dengan cara berbeda. Kalau hasilnya beda, kriteria itu ditandai. Waktunya jadi sekitar 2×. |
+| Pengaturan                     | Penjelasan                                                                                                                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Gaya feedback**              | **Ringkas** (default): alasan singkat, 2–3× lebih cepat. **Lengkap**: alasan 3–5 kalimat, lebih lama.                                                                                     |
+| **Sapaan untuk siswa**         | Kata yang dipakai di **saran**: nama siswa (kalau nama kosong, dipakai "kamu"), "kamu", "Anda", atau sapaan lain, misalnya "Ananda" atau "Sampeyan". **Alasan** selalu ditujukan ke guru. |
+| **Bahasa alasan dan saran**    | Bahasa yang dipakai AI untuk menulis.                                                                                                                                                     |
+| **Kata kunci** (opsional)      | Kata atau frasa yang dicari di jawaban, bisa lebih dari satu. Lihat catatan di bawah.                                                                                                     |
+| **Cek konsistensi** (opsional) | Setiap kriteria dinilai dua kali dengan cara berbeda. Kalau hasilnya beda, kriteria itu ditandai. Waktunya jadi sekitar 2×.                                                               |
 
 ### Tentang kata kunci
 

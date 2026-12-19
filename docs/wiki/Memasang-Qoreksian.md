@@ -2,11 +2,11 @@
 
 ## Laptop yang didukung
 
-| Sistem | Minimal | Installer |
-| --- | --- | --- |
-| Windows | Windows 10/11, RAM 8 GB | `.exe` (disarankan) atau `.msi` |
-| Mac | macOS 13.3+, **Apple Silicon** (M1 atau lebih baru), RAM 8 GB | `.dmg` |
-| Linux | RAM 8 GB | `.AppImage`, `.deb`, atau `.rpm` |
+| Sistem  | Minimal                                                       | Installer                        |
+| ------- | ------------------------------------------------------------- | -------------------------------- |
+| Windows | Windows 10/11, RAM 8 GB                                       | `.exe` (disarankan) atau `.msi`  |
+| Mac     | macOS 13.3+, **Apple Silicon** (M1 atau lebih baru), RAM 8 GB | `.dmg`                           |
+| Linux   | RAM 8 GB                                                      | `.AppImage`, `.deb`, atau `.rpm` |
 
 Mac dengan prosesor Intel **tidak didukung**, karena mesin AI yang dipakai (llama.cpp) tidak menyediakan versi untuk Mac Intel.
 

@@ -12,12 +12,12 @@ Rubrik terdiri dari beberapa **kriteria**. Tiap kriteria bisa punya:
 
 ## Upload file rubrik
 
-| Format | Catatan |
-| --- | --- |
-| Word (`.docx`) | Tabel paling rapi terbaca. |
-| Excel (`.xlsx`, `.xls`, `.ods`) | Sel yang digabung (_merge_) didukung. |
-| PDF | Hanya PDF berisi teks. Tabel di PDF kadang berantakan; PDF hasil scan tidak bisa dibaca. |
-| Teks (`.txt`, `.md`, `.csv`) | |
+| Format                          | Catatan                                                                                  |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| Word (`.docx`)                  | Tabel paling rapi terbaca.                                                               |
+| Excel (`.xlsx`, `.xls`, `.ods`) | Sel yang digabung (_merge_) didukung.                                                    |
+| PDF                             | Hanya PDF berisi teks. Tabel di PDF kadang berantakan; PDF hasil scan tidak bisa dibaca. |
+| Teks (`.txt`, `.md`, `.csv`)    |                                                                                          |
 
 File Word lama (`.doc`) belum didukung. Buka di Word lalu **Save As** `.docx`.
 
@@ -33,10 +33,10 @@ Klik **Tulis sendiri** untuk mengisi kriteria, level, dan skor secara manual tan
 
 ## Tidak punya rubrik
 
-| Pilihan | Kelebihan | Risiko |
-| --- | --- | --- |
+| Pilihan                                        | Kelebihan                                                                                    | Risiko                                                                  |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **Buatkan draf rubrik dari soal** (disarankan) | Penilaian tetap punya dasar dan skor. Rubrik bisa disimpan dan dipakai lagi, jadi konsisten. | Draf AI bisa kurang pas dengan maksud soal. **Wajib dicek dan diedit.** |
-| **Masukan saja, tanpa skor** | Cepat, tanpa menyiapkan rubrik. | Masukan untuk siswa berbeda bisa tidak konsisten, dan tidak ada skor. |
+| **Masukan saja, tanpa skor**                   | Cepat, tanpa menyiapkan rubrik.                                                              | Masukan untuk siswa berbeda bisa tidak konsisten, dan tidak ada skor.   |
 
 Untuk draf rubrik, Anda bisa menambahkan kunci jawaban atau catatan untuk AI.
 
@@ -46,8 +46,8 @@ Klik **Simpan rubrik** setelah dicek. Rubrik tersimpan muncul di menu **Rubrik t
 
 Rubrik disimpan di laptop sebagai file JSON, di folder data app:
 
-| Sistem | Lokasi |
-| --- | --- |
-| Windows | `%APPDATA%\id.qoreksian.app\rubrics` |
-| Mac | `~/Library/Application Support/id.qoreksian.app/rubrics` |
-| Linux | `~/.local/share/id.qoreksian.app/rubrics` |
+| Sistem  | Lokasi                                                   |
+| ------- | -------------------------------------------------------- |
+| Windows | `%APPDATA%\id.qoreksian.app\rubrics`                     |
+| Mac     | `~/Library/Application Support/id.qoreksian.app/rubrics` |
+| Linux   | `~/.local/share/id.qoreksian.app/rubrics`                |

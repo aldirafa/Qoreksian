@@ -44,11 +44,11 @@ Variabel lingkungan `QOREKSIAN_LLAMA_DIR` memaksa app memakai `llama-server` dar
 
 Cara termudah: jalankan app dan download model Ringan dari menu **Model AI**. Model tersimpan di folder data app (`models/<id>/`):
 
-| Sistem | Folder data |
-| --- | --- |
-| Windows | `%APPDATA%\id.qoreksian.app` |
-| Mac | `~/Library/Application Support/id.qoreksian.app` |
-| Linux | `~/.local/share/id.qoreksian.app` |
+| Sistem  | Folder data                                      |
+| ------- | ------------------------------------------------ |
+| Windows | `%APPDATA%\id.qoreksian.app`                     |
+| Mac     | `~/Library/Application Support/id.qoreksian.app` |
+| Linux   | `~/.local/share/id.qoreksian.app`                |
 
 ## Test end-to-end dengan model asli
 

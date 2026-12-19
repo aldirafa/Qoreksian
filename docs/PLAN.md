@@ -214,10 +214,10 @@ Form nama + jawaban dengan tombol **Tambah dan lanjut**; daftar siswa ada di sam
 
 Perkiraan waktu untuk 35 siswa × 3 kriteria, gaya Ringkas, model Ringan:
 
-| Perangkat | Per kriteria | Satu kelas |
-| --- | --- | --- |
-| MacBook Air M1 8 GB | ±24 s | ±40–45 menit |
-| Windows i7-8700T (CPU) | ±36 s | ±60–65 menit |
+| Perangkat              | Per kriteria | Satu kelas   |
+| ---------------------- | ------------ | ------------ |
+| MacBook Air M1 8 GB    | ±24 s        | ±40–45 menit |
+| Windows i7-8700T (CPU) | ±36 s        | ±60–65 menit |
 
 Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **ditinggal**: mulai, kerjakan hal lain, kembali saat selesai.
 
@@ -227,10 +227,10 @@ Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **dit
 
 - **Tabel rekap:** satu baris per siswa: nama, NIS, skor tiap kriteria, jumlah skor, nilai akhir, dan status.
 - **Status:**
-  - *belum dinilai*
-  - *selesai*
-  - *perlu dicek*: ada kutipan yang tidak ditemukan, penilaian kedua berbeda, atau satu kriteria gagal
-  - *sudah dicek guru*
+  - _belum dinilai_
+  - _selesai_
+  - _perlu dicek_: ada kutipan yang tidak ditemukan, penilaian kedua berbeda, atau satu kriteria gagal
+  - _sudah dicek guru_
 - Filter "perlu dicek" supaya guru mulai dari yang paling berisiko.
 - Klik satu siswa untuk membuka tampilan hasil yang sudah ada (highlight bukti, edit level/skor/alasan/saran). Ada tombol sebelumnya/berikutnya dan tombol **Tandai sudah dicek**.
 - **Nilai akhir** tetap diisi guru. Untuk satu kelas, guru bisa menekan **Isi nilai akhir dengan rumus** dan memilih aturannya sendiri, misalnya `jumlah skor ÷ skor maksimal × 100`, dibulatkan. Hasilnya tetap bisa diubah per siswa, dan app tidak pernah mengisinya tanpa diminta (lihat pertanyaan 1).
@@ -305,7 +305,7 @@ qoreksian/
 | **0. Fondasi**         | Bersihkan template; setup Tauri 2 + Vite + React + Tailwind + bun; lint/format/test; CI GitHub Actions build Windows & macOS | App kosong yang bisa dibuka di Win/Mac                |
 | **1. Inference lokal** | Sidecar llama-server, deteksi hardware, download/import model, benchmark kandidat model                                      | Model terpasang & jalan offline + layar tes kecepatan |
 | **2. Inti penilaian**  | Baca/draf/tulis rubrik, input teks, mesin penilaian per kriteria, layar review, salin & ekspor Excel                         | **MVP:** periksa satu jawaban berdasarkan rubrik      |
-| **3. Satu kelas**      | Tugas, impor Excel/CSV (Google Form), tempel satu per satu, antrian, rekap & review, ekspor Excel dan e-Rapor (§8)          | Nilai satu kelas sekaligus                            |
+| **3. Satu kelas**      | Tugas, impor Excel/CSV (Google Form), tempel satu per satu, antrian, rekap & review, ekspor Excel dan e-Rapor (§8)           | Nilai satu kelas sekaligus                            |
 | **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi; banyak file Word/PDF per siswa                                                        | Nilai dari foto dan file                              |
 | **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                       |
 | **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                            |

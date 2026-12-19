@@ -13,6 +13,7 @@ App mencocokkan setiap kutipan dengan jawaban asli. Kalau tidak ditemukan persis
 Kata kunci dicari sama persis. "Banjir" tidak cocok dengan "kebanjiran", dan sinonim tidak terhitung. Hasil kata kunci tidak mengubah skor.
 
 **Pemeriksaannya lambat.**
+
 - Pakai gaya **Ringkas** (2–3× lebih cepat dari Lengkap).
 - Matikan **Cek konsistensi** (membuat waktu 2×).
 - Pakai model **Ringan**.
@@ -26,6 +27,7 @@ Beberapa GPU lama menghitung salah. Di mode **Otomatis**, app mendeteksinya dan 
 Jalankan `xattr -cr "/Applications/Qoreksian.app"` di Terminal. Lihat [Memasang Qoreksian](Memasang-Qoreksian).
 
 **File rubrik saya tidak bisa dibaca.**
+
 - `.doc` (Word lama): simpan ulang sebagai `.docx`.
 - PDF hasil scan atau foto: ketik atau tempel rubriknya, atau tulis di editor.
 
