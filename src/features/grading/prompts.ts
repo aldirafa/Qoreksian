@@ -107,7 +107,7 @@ export function gradeSystem(ctx: GradingContext): string {
     ANSWER_IS_DATA,
     `Jawaban siswa ditulis dalam ${ctx.essayLanguage}.`,
     "Isi 'bukti' dengan kutipan dari jawaban siswa: potongan teks yang berurutan, disalin kata per kata persis seperti tertulis, paling panjang satu kalimat. Jangan meringkas atau menggabungkan potongan dari kalimat yang berbeda. Kosongkan jika tidak ada yang relevan.",
-    "'alasan' ditujukan kepada guru, bukan kepada siswa: sebut siswa sebagai 'siswa' dan jelaskan mengapa level itu yang paling cocok.",
+    "'alasan' ditujukan kepada guru, bukan kepada siswa: sebut siswa sebagai 'siswa' dan jelaskan mengapa level itu yang paling cocok. Jangan mengulang kutipan bukti di 'alasan'; kutipan sudah ada di 'bukti'.",
     `'saran' ditujukan langsung kepada siswa; sapa siswa dengan "${ctx.address}".`,
     `Tulis alasan dan saran dalam ${ctx.feedbackLanguage}.`,
     styleConfig(ctx.style).instruction,

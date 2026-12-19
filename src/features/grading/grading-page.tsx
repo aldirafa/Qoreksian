@@ -1,5 +1,5 @@
 import { Loader2, Play, Power } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,6 +31,29 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
   const gradingJob = job?.kind === "grade" || job?.kind === "feedback" ? job : null;
   // Question and answer stay editable while the AI reads a rubric.
   const grading = gradingJob !== null;
+
+  // The run button sits below a long form: bring the progress, then the result, into view.
+  const statusRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const wasGrading = useRef(false);
+  useEffect(() => {
+    if (grading && !wasGrading.current) {
+      statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (!grading && wasGrading.current) {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    wasGrading.current = grading;
+  }, [grading]);
+
+  // "Next answer" clears the result: go back up to the empty answer box.
+  const answerRef = useRef<HTMLDivElement>(null);
+  const hadResult = useRef(false);
+  useEffect(() => {
+    if (!result && hadResult.current && !busy) {
+      answerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    hadResult.current = result !== null;
+  }, [result, busy]);
 
   const rubricOk =
     settings.mode === "feedbackOnly" ||
@@ -79,7 +102,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
         <RubricSection engineReady={ready} />
       </Step>
 
-      <Step n={3} title={t("answer.title")} desc={t("answer.desc")}>
+      <Step ref={answerRef} n={3} title={t("answer.title")} desc={t("answer.desc")}>
         <fieldset className="flex flex-col gap-3" disabled={grading}>
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">
@@ -112,7 +135,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
         <OptionsSection />
       </Step>
 
-      <div className="flex flex-col gap-3">
+      <div ref={statusRef} className="flex flex-col gap-3">
         {gradingJob ? (
           <JobStatus job={gradingJob} />
         ) : (
@@ -136,7 +159,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
       </div>
 
       {result && (
-        <Card>
+        <Card ref={resultRef} className="scroll-mt-4">
           <CardHeader>
             <CardTitle>{t("result.title")}</CardTitle>
             <CardDescription>{t("result.desc")}</CardDescription>
@@ -155,14 +178,16 @@ function Step({
   title,
   desc,
   children,
+  ref,
 }: {
   n: number;
   title: string;
   desc?: string;
   children: React.ReactNode;
+  ref?: React.Ref<HTMLDivElement>;
 }) {
   return (
-    <Card>
+    <Card ref={ref} className="scroll-mt-4">
       <CardHeader>
         <CardTitle className="flex items-center gap-3">
           <span className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm">

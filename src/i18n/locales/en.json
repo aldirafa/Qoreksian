@@ -360,7 +360,9 @@
     "defaultName": "grading-result",
     "gradesSheet": "Grades",
     "feedbackSheet": "Feedback",
-    "infoSheet": "Info"
+    "infoSheet": "Info",
+    "item": "Item",
+    "value": "Details"
   },
   "rubrics": {
     "title": "Saved rubrics",

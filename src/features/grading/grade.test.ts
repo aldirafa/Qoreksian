@@ -24,7 +24,7 @@ vi.mock("@/lib/api", () => ({
   },
 }));
 
-const { checkEvidence, gradeAnswer } = await import("./grade");
+const { checkEvidence, gradeAnswer, wholeSentences } = await import("./grade");
 const { gradePrompt, gradeSchema } = await import("./prompts");
 
 const ANSWER = "Hutan ditebang sehingga terjadi banjir. Hewan kehilangan rumah di Kalimantan.";
@@ -154,5 +154,17 @@ describe("gradeAnswer", () => {
     });
     expect(out.criteria[0]).toEqual({ criterionId: "isi", error: "invalid JSON" });
     expect(out.criteria[1]).toMatchObject({ score: 4 });
+  });
+});
+
+describe("wholeSentences", () => {
+  it("drops a sentence cut off at the length limit", () => {
+    expect(wholeSentences("Satu. Dua yang terpo", 20)).toBe("Satu.");
+    expect(wholeSentences("Tanpa titik sama seka", 21)).toBe("Tanpa titik sama seka…");
+  });
+  it("leaves text that is shorter than the limit or finished", () => {
+    expect(wholeSentences(" Jelas dan runtut ", 300)).toBe("Jelas dan runtut");
+    expect(wholeSentences("Satu. Dua.", 10)).toBe("Satu. Dua.");
+    expect(wholeSentences("Tanpa batas")).toBe("Tanpa batas");
   });
 });

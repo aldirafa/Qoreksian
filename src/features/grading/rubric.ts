@@ -115,10 +115,12 @@ export function rubricFromDraft(d: RubricDraft, name: string): Rubric {
     criteria: d.kriteria.map((k) => ({
       id: newId(),
       name: k.nama.trim(),
-      // Small models sometimes repeat the top level's description here.
-      description: k.level.some((l) => l.deskripsi.trim() === k.deskripsi.trim())
-        ? ""
-        : k.deskripsi.trim(),
+      // Small models sometimes repeat the name or a level's description here.
+      description:
+        k.deskripsi.trim().toLowerCase() === k.nama.trim().toLowerCase() ||
+        k.level.some((l) => l.deskripsi.trim() === k.deskripsi.trim())
+          ? ""
+          : k.deskripsi.trim(),
       maxScore: Math.max(0, num(k.skorMaks)),
       levels: k.level.map((l) => {
         const [a, b] = [num(l.skorMin), num(l.skorMaks)];

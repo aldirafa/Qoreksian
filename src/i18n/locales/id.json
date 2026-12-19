@@ -360,7 +360,9 @@
     "defaultName": "hasil-penilaian",
     "gradesSheet": "Penilaian",
     "feedbackSheet": "Masukan",
-    "infoSheet": "Info"
+    "infoSheet": "Info",
+    "item": "Keterangan",
+    "value": "Isi"
   },
   "rubrics": {
     "title": "Rubrik tersimpan",

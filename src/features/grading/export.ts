@@ -82,8 +82,8 @@ export function resultSheets(t: TFunction, r: Result): ExportSheet[] {
   const info: ExportSheet = {
     name: t("export.infoSheet"),
     columns: [
-      { header: "", width: 22 },
-      { header: "", width: 90 },
+      { header: t("export.item"), width: 22 },
+      { header: t("export.value"), width: 90 },
     ],
     rows: [
       [t("answer.name"), r.studentName.trim() || null],
@@ -100,8 +100,8 @@ export function resultSheets(t: TFunction, r: Result): ExportSheet[] {
       {
         name: t("export.feedbackSheet"),
         columns: [
-          { header: "", width: 22 },
-          { header: "", width: 90 },
+          { header: t("export.item"), width: 22 },
+          { header: t("export.value"), width: 90 },
         ],
         rows: [
           ...r.strengths.map((s) => [t("result.strengths"), s]),
