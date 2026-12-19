@@ -1,13 +1,13 @@
 # Qoreksian: Rencana Pengembangan
 
-> Status: **Fase 1 selesai** (AI lokal: model, engine, tes kecepatan). Berikutnya: benchmark di laptop asli, lalu Fase 2.
+> Status: **Fase 2 selesai** (periksa satu jawaban dengan rubrik). Berikutnya: tes Fase 2 di Windows dan Mac, lalu **Fase 3: penilaian satu kelas** (rancangan di §8).
 >
 > Keputusan yang sudah diambil:
 > - Dua cara memasang model: **download dari Hugging Face** atau **import dari flashdisk**; dan dua pilihan model: **Ringan** dan **Standar** (§4). Model tidak ditaruh di GitHub Releases.
 > - Foto tulisan tangan: transkripsi → verifikasi guru → penilaian (§5).
 > - Platform: **Windows, macOS (Apple Silicon saja), dan Linux**. llama.cpp tidak menerbitkan build macOS Intel.
 > - Installer **tanpa code signing** untuk saat ini; pengguna Mac menjalankan `xattr` (lihat README).
-> - Nama app: **Qoreksian** (§13).
+> - Nama app: **Qoreksian** (§14).
 
 ## 1. Tujuan
 
@@ -89,7 +89,7 @@ Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai
 | Windows 11, i7-8700T, RAM 12 GB (CPU saja, Ringkas)          | Ringan              | 15,9 s | ±36 s                        | 32–33 tok/s   | 5,5–5,9 tok/s | 17,7 s      | ya (level 4, 2×) |
 | Windows 11, i7-8700T, RAM 12 GB (CPU saja, Lengkap)          | Ringan              | 15,9 s | ±69 s                        | 33 tok/s      | 5,6 tok/s     | 29,3 s      | ya (level 4, 2×) |
 
-Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Angka ini perlu dihitung ulang di Fase 2 supaya tidak menyesatkan.
+Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Sejak Fase 2 angkanya minimal sebesar file model.
 
 Catatan Windows: GPU AMD lama (driver Vulkan legacy) menjalankan model tapi hasil hitungannya salah, jadi model menulis "GGGG…". GPU itu juga lebih lambat daripada CPU-nya sendiri. Perbaikannya:
 
@@ -97,7 +97,7 @@ Catatan Windows: GPU AMD lama (driver Vulkan legacy) menjalankan model tapi hasi
 - **Jaring pengaman saat dipakai:** kalau jawaban model berisi huruf/angka yang sama ≥ 12 kali berturut-turut ("GGGG…"), atau llama-server melapor error di tengah streaming, saat berjalan di GPU, jawabannya dibuang, GPU dicatat rusak, dan mode Otomatis memuat ulang model di CPU.
 - **Pilihan manual:** Otomatis / GPU / CPU saja. Mode CPU memakai `--device none --no-mmproj-offload`.
 - **Gaya feedback:** Ringkas (default) atau Lengkap, dengan kelebihan dan risikonya dijelaskan di app. Diukur di CPU: Ringkas 2,6× lebih cepat untuk Ringan (17,9 s vs 46,9 s) dan 1,9× untuk Standar (36,6 s vs 67,9 s).
-- **Memori** kini ditampilkan sebagai perkiraan: memori proses, minimal sebesar file model. Di Linux/Windows dengan CPU angkanya bisa terlalu tinggi karena halaman file yang di-mmap ikut terhitung; perlu diperbaiki per OS nanti.
+- **Memori** ditampilkan sebagai perkiraan: memori yang benar-benar dipegang model (Linux `RssAnon`, Windows `PrivateUsage`, Mac RSS), minimal sebesar file model. Halaman file yang di-mmap tidak lagi ikut terhitung (diperbaiki di Fase 2).
 
 **Berikutnya:** tes ulang di Windows (Otomatis harus pindah ke CPU), lalu tentukan batas rekomendasi RAM, ukuran konteks, dan apakah penilaian per-kriteria cukup cepat (target: ≤ 1 menit per kriteria di laptop 8 GB).
 
@@ -148,7 +148,7 @@ Diputuskan di Fase 2:
 6. **Cek konsistensi** (opsi, default mati): tiap kriteria dinilai sekali lagi dengan sampling berbeda (temperature 0,7). Kalau level berbeda, kriteria ditandai. Konsekuensinya waktu jadi sekitar 2×.
 7. **Tahan prompt injection:** jawaban dibungkus `<jawaban>…</jawaban>` dan AI diberi tahu itu data, bukan perintah.
 8. **Sapaan:** "alasan" ditujukan ke guru. "saran" ditujukan ke siswa, dengan sapaan pilihan: nama siswa (kalau kosong, pakai "kamu"), "kamu", "Anda", atau kata bebas, misalnya sapaan daerah.
-9. Antrian batch untuk satu kelas: Fase 3.
+9. Antrian batch untuk satu kelas: Fase 3 (§8).
 
 ### Uji prompt (Ringan, CPU server 4 vCPU)
 
@@ -160,12 +160,118 @@ Diputuskan di Fase 2:
 | Draf rubrik dari soal            | 4 kriteria, deskripsi konkret; dipersingkat agar lebih cepat            | ~200 s → lebih pendek |
 | Nilai 1 kriteria (Ringkas)       | level masuk akal, kutipan valid, saran menyapa nama                     | ~17–33 s              |
 
-## 8. Kualitas & evaluasi
+## 8. Penilaian satu kelas (Fase 3, rancangan)
+
+> **Status: rancangan, belum dikerjakan.** Ditulis untuk direview dulu. Pertanyaan yang perlu dijawab ada di bagian akhir.
+
+Yang sudah diputuskan:
+
+- **Jawaban masuk dari Excel/CSV** (misalnya ekspor Google Form) atau **ditempel satu per satu**. Banyak file Word per siswa dan foto belum masuk Fase 3.
+- **Skala:** satu kelas, ±30–40 siswa per soal.
+- **Hasil:** rekap Excel dan nilai yang siap dimasukkan ke **e-Rapor**.
+
+### 8.1 Tugas
+
+Fase 3 menambah konsep **Tugas**: satu soal + satu rubrik + pengaturan penilaian + daftar siswa beserta jawabannya.
+
+- Halaman baru **Tugas** (daftar tugas) dan **halaman tugas** (siswa, antrian, rekap).
+- Rubrik dan pengaturan memakai komponen yang sudah ada di halaman Periksa jawaban. Halaman Periksa jawaban tetap ada untuk memeriksa satu jawaban cepat.
+- Tugas **disimpan di laptop** (`tasks/<id>.json` di folder data app) supaya penilaian bisa dilanjutkan setelah app ditutup atau laptop mati. Hasil disimpan per siswa begitu selesai.
+- Rubrik **disalin** ke dalam tugas, supaya mengedit rubrik tersimpan tidak mengubah tugas yang sudah dinilai.
+- Tugas bisa dihapus. Isinya data siswa, jadi tidak pernah keluar dari laptop.
+
+### 8.2 Memasukkan jawaban
+
+**A. Impor Excel/CSV** (`.xlsx`, `.xls`, `.ods`, `.csv`)
+
+1. Guru memilih file. Kalau ada lebih dari satu sheet, guru memilih sheet-nya.
+2. App menampilkan pratinjau beberapa baris, lalu guru memetakan kolom:
+   - **Nama siswa** (wajib). App menebak kolom yang judulnya mengandung "nama".
+   - **NIS/NISN atau no. absen** (opsional, untuk mencocokkan ke e-Rapor).
+   - **Jawaban** (wajib). App menebak kolom dengan teks terpanjang.
+   - Kolom lain (timestamp, email Google Form) diabaikan.
+3. Pratinjau hasil: jumlah siswa, jawaban kosong, nama ganda, dan jawaban yang sangat panjang ditandai dulu.
+
+Kalau Google Form berisi beberapa soal esai (satu kolom per soal), satu tugas menilai **satu kolom**. Untuk soal berikutnya, guru membuat tugas baru dari file yang sama; pemetaan nama dan NIS dipakai lagi.
+
+Detail teknis:
+
+- File dibaca di Rust: `calamine` untuk spreadsheet (sudah dipakai), crate `csv` untuk CSV. Command baru `sheet_rows(path)` mengembalikan sel per baris, bukan teks yang dirapikan.
+- CSV: deteksi pemisah `,` atau `;` (Excel berbahasa Indonesia sering memakai `;`), buang BOM UTF-8, dan dukung sel berisi baris baru (jawaban panjang Google Form).
+
+**B. Tempel satu per satu**
+
+Form nama + jawaban dengan tombol **Tambah dan lanjut**; daftar siswa ada di samping. Bisa dicampur dengan impor, misalnya untuk siswa susulan.
+
+### 8.3 Antrian penilaian
+
+- Tombol **Nilai semua** (atau hanya yang belum dinilai). Sebelum mulai, app menampilkan **perkiraan waktu** dari kecepatan yang terukur di laptop itu.
+- Satu jawaban dinilai pada satu waktu (`--parallel 1`, supaya laptop 8 GB tetap kuat). Hasil muncul per siswa.
+- **Jeda**, **lanjutkan**, dan **hentikan**. Kalau app ditutup, sisa antrian bisa dilanjutkan saat dibuka lagi.
+- **Laptop tidak tidur** selama antrian berjalan: Windows `SetThreadExecutionState`, macOS IOKit power assertion (setara `caffeinate -i`), Linux `systemd-inhibit` kalau tersedia. Layar tetap boleh mati.
+- Satu siswa yang gagal (misalnya jawaban kosong atau AI gagal untuk satu kriteria) tidak menghentikan antrian; siswa itu ditandai.
+- Jawaban kosong tidak dikirim ke AI. Jawaban yang terlalu panjang untuk konteks 8192 token ditandai sebelum mulai.
+
+Perkiraan waktu untuk 35 siswa × 3 kriteria, gaya Ringkas, model Ringan:
+
+| Perangkat | Per kriteria | Satu kelas |
+| --- | --- | --- |
+| MacBook Air M1 8 GB | ±24 s | ±40–45 menit |
+| Windows i7-8700T (CPU) | ±36 s | ±60–65 menit |
+
+Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **ditinggal**: mulai, kerjakan hal lain, kembali saat selesai.
+
+**Yang akan diukur di awal Fase 3:** urutan penilaian. llama-server memakai ulang awalan prompt yang sama (system prompt + kriteria) dari pemanggilan sebelumnya. Menilai per kriteria (semua siswa untuk kriteria 1, lalu kriteria 2) bisa lebih cepat, tapi hasil per siswa baru lengkap di akhir. Menilai per siswa lebih enak dilihat. Kalau selisihnya kecil, pilih per siswa.
+
+### 8.4 Rekap dan review
+
+- **Tabel rekap:** satu baris per siswa: nama, NIS, skor tiap kriteria, jumlah skor, nilai akhir, dan status.
+- **Status:**
+  - *belum dinilai*
+  - *selesai*
+  - *perlu dicek*: ada kutipan yang tidak ditemukan, penilaian kedua berbeda, atau satu kriteria gagal
+  - *sudah dicek guru*
+- Filter "perlu dicek" supaya guru mulai dari yang paling berisiko.
+- Klik satu siswa untuk membuka tampilan hasil yang sudah ada (highlight bukti, edit level/skor/alasan/saran). Ada tombol sebelumnya/berikutnya dan tombol **Tandai sudah dicek**.
+- **Nilai akhir** tetap diisi guru. Untuk satu kelas, guru bisa menekan **Isi nilai akhir dengan rumus** dan memilih aturannya sendiri, misalnya `jumlah skor ÷ skor maksimal × 100`, dibulatkan. Hasilnya tetap bisa diubah per siswa, dan app tidak pernah mengisinya tanpa diminta (lihat pertanyaan 1).
+
+### 8.5 Ekspor
+
+- **Excel rekap**, dengan sheet:
+  - **Rekap**: satu baris per siswa: no, nama, NIS, skor per kriteria, jumlah, nilai akhir, status.
+  - **Detail**: satu baris per siswa per kriteria: level, skor, alasan, saran, bukti.
+  - **Info**: soal, rubrik, model, dan pengaturan penilaian.
+- **Saran untuk siswa:** salin semua saran per siswa sebagai teks, siap dibagikan.
+- **e-Rapor:** format impor e-Rapor berbeda menurut jenjang dan versi aplikasinya, jadi app tidak menebak formatnya. Rencananya:
+  1. Guru mengunduh **template impor nilai** dari e-Rapor sekolahnya (file Excel).
+  2. Di Qoreksian guru memilih template itu, lalu menunjuk kolom pencocok (NISN/NIS atau nama) dan kolom tempat nilai diisi. App menebak kolom ini dari judulnya.
+  3. App mengisi nilai akhir ke salinan template dan menyimpannya sebagai file baru. Siswa yang tidak cocok ditampilkan, bukan dilewati diam-diam.
+
+  Cara ini butuh **satu contoh template asli** untuk diuji (lihat pertanyaan 2). Selama belum ada, cadangannya adalah kolom NIS + nama + nilai akhir di sheet Rekap yang bisa disalin-tempel ke template.
+
+### 8.6 Urutan pengerjaan
+
+1. Model data Tugas + simpan/muat + halaman daftar tugas.
+2. Tempel satu per satu + antrian (jeda, lanjutkan setelah app dibuka lagi, laptop tidak tidur).
+3. Impor Excel/CSV + pemetaan kolom.
+4. Rekap + review per siswa + status.
+5. Ekspor rekap Excel dan saran.
+6. Isi template e-Rapor (setelah ada contoh template).
+7. Ukur waktu satu kelas di Mac dan Windows.
+
+### 8.7 Pertanyaan untuk diputuskan
+
+1. **Rumus nilai akhir:** apakah boleh ada tombol "isi dengan rumus" yang dipilih guru (8.4)? Atau nilai akhir tetap diketik manual satu per satu?
+2. **Template e-Rapor:** bisa minta satu contoh file template impor nilai e-Rapor (boleh dikosongkan datanya)? Jenjang apa (SD/SMP/SMA/SMK)? Nilainya per mata pelajaran saja, atau per tujuan pembelajaran / sumatif?
+3. **Penyimpanan tugas:** tugas disimpan sampai guru menghapusnya. Perlu pengingat atau hapus otomatis setelah sekian waktu, mengingat isinya data siswa?
+4. **Kelas:** perlu daftar siswa per kelas yang disimpan (supaya nama dan NIS tidak diimpor ulang tiap tugas), atau cukup dari file jawaban?
+
+## 9. Kualitas & evaluasi
 
 - Kumpulan **esai contoh berlabel** (dinilai guru sungguhan) dalam beberapa bahasa → skrip benchmark untuk membandingkan model/prompt: selisih rata-rata dengan nilai guru, konsistensi antar-run, kecepatan per perangkat.
 - Butuh bantuan kamu / guru yang kamu kenal untuk mengumpulkan contoh ini (anonim).
 
-## 9. Alur UI (garis besar)
+## 10. Alur UI (garis besar)
 
 1. **Onboarding:** pilih bahasa UI → cek RAM → download/import model.
 2. **Kelas & Tugas:** buat tugas → soal + rubrik + bahasa.
@@ -175,7 +281,7 @@ Diputuskan di Fase 2:
 6. **Review:** tabel siswa × kriteria; klik satu siswa → esai dengan bukti yang di-highlight, alasan, saran; guru bisa ubah level/komentar.
 7. **Export:** XLSX rekap nilai, PDF/teks feedback per siswa.
 
-## 10. Struktur repo yang direncanakan
+## 11. Struktur repo yang direncanakan
 
 ```
 qoreksian/
@@ -192,19 +298,19 @@ qoreksian/
 
 **Yang dihapus dari template lama:** Next.js, Vercel AI Gateway (`@ai-sdk/gateway`, `/api/chat`, `/api/models`, model selector, README Vercel), aset `public/*.svg` Vercel, `pnpm-lock.yaml`. Komponen UI (button, card, input, select, alert, theme toggle) dan util `cn` dipakai ulang. Semua dependency diperbarui ke versi terbaru yang stabil.
 
-## 11. Tahapan
+## 12. Tahapan
 
 | Fase                   | Isi                                                                                                                          | Hasil yang bisa dicoba                                |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | **0. Fondasi**         | Bersihkan template; setup Tauri 2 + Vite + React + Tailwind + bun; lint/format/test; CI GitHub Actions build Windows & macOS | App kosong yang bisa dibuka di Win/Mac                |
 | **1. Inference lokal** | Sidecar llama-server, deteksi hardware, download/import model, benchmark kandidat model                                      | Model terpasang & jalan offline + layar tes kecepatan |
 | **2. Inti penilaian**  | Baca/draf/tulis rubrik, input teks, mesin penilaian per kriteria, layar review, salin & ekspor Excel                         | **MVP:** periksa satu jawaban berdasarkan rubrik      |
-| **3. Input lengkap**   | DOCX/PDF, import CSV/XLSX Google Forms, batch queue                                                                          | Nilai satu kelas sekaligus                            |
-| **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi                                                                                        | Nilai dari foto                                       |
+| **3. Satu kelas**      | Tugas, impor Excel/CSV (Google Form), tempel satu per satu, antrian, rekap & review, ekspor Excel dan e-Rapor (§8)          | Nilai satu kelas sekaligus                            |
+| **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi; banyak file Word/PDF per siswa                                                        | Nilai dari foto dan file                              |
 | **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                       |
 | **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                            |
 
-## 12. Risiko & hal yang perlu diputuskan
+## 13. Risiko & hal yang perlu diputuskan
 
 - **Code signing (diputuskan: tidak dulu):** Windows menampilkan peringatan SmartScreen ("More info" → "Run anyway"); macOS menganggap app "rusak" sampai pengguna menjalankan `xattr -cr`. Build macOS memakai ad-hoc signing (`signingIdentity: "-"`) supaya jalan di Apple Silicon. Bisa ditinjau ulang kalau app dipakai lebih luas.
 - **Akurasi model kecil** di laptop 8 GB terbatas; mitigasinya per-kriteria + JSON schema + review guru + benchmark.
@@ -212,6 +318,6 @@ qoreksian/
 - **Lisensi model** (Gemma/Qwen) harus dicek untuk distribusi ulang.
 - **Etika:** app diposisikan sebagai _asisten_, bukan pengganti penilaian guru; tidak ada data yang dikirim ke internet (tanpa telemetry).
 
-## 13. Nama aplikasi
+## 14. Nama aplikasi
 
 **Qoreksian** (dari "koreksian", tumpukan kerjaan koreksi guru; huruf Q supaya unik). Identifier bundle: `id.qoreksian.app`; jangan diubah lagi setelah rilis, karena menentukan lokasi data & model di laptop guru.

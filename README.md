@@ -2,9 +2,11 @@
 
 Aplikasi desktop untuk membantu guru **menilai jawaban esai berdasarkan rubrik**, dengan AI yang berjalan **offline** di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
-> **Status:** awal pengembangan (Fase 1: AI lokal). Model AI sudah bisa dipasang dan dijalankan offline, ada tes kecepatan; fitur penilaian belum tersedia. Lihat [rencana pengembangan](docs/PLAN.md).
+> **Status:** uji coba (Fase 2). App bisa memeriksa **satu jawaban** esai dengan rubrik guru: baca rubrik dari Word/Excel/PDF, usulan level, skor, alasan, dan saran per kriteria, lalu salin atau ekspor ke Excel. Penilaian satu kelas sedang dirancang (Fase 3). Lihat [rencana pengembangan](docs/PLAN.md).
+>
+> **Panduan guru dan pengembang:** [wiki](https://github.com/aldirafa/qoreksian/wiki). Sumbernya ada di [`docs/wiki/`](docs/wiki) dan disalin ke wiki otomatis saat `main` berubah.
 
-_A desktop app that helps teachers grade essay answers against a rubric, using an AI model that runs fully offline. Early development; see [docs/PLAN.md](docs/PLAN.md) (Indonesian)._
+_A desktop app that helps teachers grade essay answers against a rubric, using an AI model that runs fully offline. In testing; see [docs/PLAN.md](docs/PLAN.md) and the [wiki](https://github.com/aldirafa/qoreksian/wiki) (Indonesian)._
 
 ## Platform
 
@@ -81,22 +83,27 @@ Untuk Rust: `cd src-tauri && cargo fmt && cargo clippy --all-targets -- -D warni
 src/                React + TypeScript (Vite)
   components/ui/    komponen shadcn/ui
   i18n/             terjemahan UI (id, en)
-  features/         halaman: home, models (model & mesin AI), benchmark
+  features/         halaman: home, grading (periksa jawaban, rubrik), models (model & mesin AI), benchmark
   lib/              API ke Rust, state, format, tema
 src-tauri/          backend Rust (Tauri 2)
   src/catalog.rs    daftar model (URL, ukuran, SHA-256)
   src/models.rs     download (resume), import flashdisk, verifikasi
   src/engine.rs     menjalankan llama-server
   src/llm.rs        meneruskan chat (streaming, JSON schema)
+  src/documents.rs  teks dari docx/xlsx/pdf (untuk rubrik)
+  src/rubrics.rs    menyimpan rubrik
+  src/export.rs     ekspor Excel
   llama/            llama-server (diunduh saat build)
 scripts/            fetch-llama.ts
 docs/PLAN.md        rencana & arsitektur
+docs/wiki/          sumber wiki (panduan guru & pengembang)
 ```
 
 ### CI
 
 - **CI** (`.github/workflows/ci.yml`): lint, typecheck, test, build frontend; `fmt`, `clippy`, dan `test` untuk Rust.
 - **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release.
+- **Sync wiki** (`.github/workflows/wiki.yml`): menyalin `docs/wiki/` ke wiki GitHub setiap kali `main` mengubahnya.
 
 ## Lisensi
 

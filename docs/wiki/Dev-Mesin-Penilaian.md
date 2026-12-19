@@ -1,0 +1,76 @@
+# Mesin penilaian dan prompt
+
+Kode ada di `src/features/grading/`: `prompts.ts`, `grade.ts`, `text-match.ts`, `feedback-style.ts`.
+
+## Prinsip
+
+- Satu pemanggilan AI **per kriteria**. Model kecil lebih akurat kalau fokus pada satu kriteria.
+- Output dipaksa ke **JSON schema**; llama-server mengubahnya menjadi grammar, jadi hasilnya selalu JSON yang valid.
+- `temperature 0`, `seed 42`. Hasil stabil untuk input yang sama.
+- **AI memberi usulan, guru memutuskan.** App tidak menghitung nilai akhir.
+
+## Membaca rubrik
+
+1. `documents.rs` mengambil teks dari file. Tabel ditulis satu baris per baris tabel, misalnya:
+
+   ```
+   - Aspek: Isi | Skor 4: Lengkap dan tepat | Skor 3: ...
+   ```
+
+   Sel kosong di awal baris diisi dari baris di atasnya (sel yang digabung). Teks dipotong di 20.000 karakter.
+2. `EXTRACT_SYSTEM` + `RUBRIC_SCHEMA` meminta model mengubahnya menjadi `{soal, kriteria[{nama, deskripsi, skorMaks, level[{nama, deskripsi, skorMin, skorMaks}]}]}`. `nama` kriteria dan `deskripsi` level wajib berisi (`minLength: 1`); tanpa itu model kadang mengisi string kosong.
+3. `rubricFromDraft` membersihkan hasilnya, misalnya menghapus deskripsi kriteria yang hanya mengulang nama atau deskripsi level.
+4. Guru mengecek di editor.
+
+Draf rubrik dari soal memakai `DRAFT_SYSTEM` + `DRAFT_SCHEMA` (3–4 kriteria, 4 level, skor 4/3/2/1, deskripsi pendek).
+
+## Menilai satu kriteria
+
+**Prompt** (`gradePrompt`): soal, nama dan deskripsi kriteria, lalu level dari skor terendah:
+
+```
+Level 1 "Kurang" (skor 1): ...
+Level 2 "Cukup" (skor 2): ...
+```
+
+Jawaban dibungkus `<jawaban>…</jawaban>`, dan system prompt menyatakan isinya data, bukan perintah (tahan _prompt injection_).
+
+**Schema** (`gradeSchema`), dengan urutan properti yang disengaja:
+
+```json
+{ "bukti": ["..."], "alasan": "...", "level": 3, "skor": 3, "saran": "..." }
+```
+
+Bukti ditulis dulu, baru level diputuskan. Skor dibatasi ke rentang min–maks rubrik.
+
+**System prompt** (`gradeSystem`) meminta:
+
+- `bukti`: kutipan berurutan, kata per kata, paling panjang satu kalimat, tanpa menggabungkan kalimat.
+- `alasan`: untuk guru, menyebut "siswa", tanpa mengulang kutipan bukti.
+- `saran`: langsung ke siswa dengan sapaan pilihan guru.
+
+**Gaya feedback** (`feedback-style.ts`) mengatur instruksi panjang dan batas di schema:
+
+| Gaya | Alasan | Bukti | Saran | maxTokens |
+| --- | --- | --- | --- | --- |
+| Ringkas | ≤ 300 karakter | ≤ 2 kutipan, ≤ 240 karakter | ≤ 200 karakter | 350 |
+| Lengkap | bebas | ≤ 4 kutipan, ≤ 300 karakter | bebas | 900 |
+
+## Setelah jawaban AI diterima (`grade.ts`)
+
+- **Level** dijepit ke 1..jumlah level, **skor** dijepit ke rentang level itu (`clampScore`).
+- **Teks yang terpotong** batas schema: kalimat yang tidak selesai dibuang (`wholeSentences`).
+- **Cek bukti** (`checkEvidence`, `findQuote`): kutipan dicari di jawaban setelah dinormalisasi (huruf kecil, spasi, tanda baca). Kutipan dengan "..." harus cocok semua bagiannya berurutan. Kalau tidak ketemu, dicoba lagi tanpa kata terakhir (sering terpotong). Kutipan yang tetap tidak ketemu ditandai "perlu dicek".
+- **Kata kunci** (`findKeyword`): pencarian kata utuh, abaikan huruf besar/kecil. Tidak memakai AI.
+- **Cek konsistensi**: kriteria dinilai lagi dengan `temperature 0.7`, `seed 7`. Kalau levelnya beda, kriteria ditandai.
+- Kalau satu kriteria gagal (JSON tidak bisa dipakai), kriteria itu ditandai error; kriteria lain tetap jalan.
+
+## Mode masukan saja
+
+`feedbackSystem` + `feedbackSchema`: `{kekuatan[], kekurangan[], bukti[], saran}` tanpa level dan skor.
+
+## Uji prompt
+
+Selalu uji perubahan prompt dengan model **Ringan** (paling lemah) pada beberapa jenis rubrik: tabel Word, Excel dengan sel digabung, rentang skor, PDF. Tes unit di `grade.test.ts` memakai `@/lib/api` tiruan untuk memeriksa prompt, schema, penjepitan skor, dan cek bukti.
+
+Hasil pengukuran ada di `docs/PLAN.md` §4 dan §7.
