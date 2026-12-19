@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./i18n";
 import "./index.css";
 import App from "./App";
+import { GradingProvider } from "./features/grading/session";
 import { AppStateProvider } from "./lib/app-state";
 import { ThemeProvider } from "./lib/theme";
 
@@ -13,7 +14,9 @@ createRoot(root).render(
   <StrictMode>
     <ThemeProvider>
       <AppStateProvider>
-        <App />
+        <GradingProvider>
+          <App />
+        </GradingProvider>
       </AppStateProvider>
     </ThemeProvider>
   </StrictMode>,

@@ -26,7 +26,7 @@ const STYLES: Record<FeedbackStyle, StyleConfig> = {
       "Tulis singkat: alasan maksimal 2 kalimat, bukti maksimal 2 kutipan pendek, saran 1 kalimat.",
     maxEvidence: 2,
     maxReasonChars: 300,
-    maxEvidenceChars: 160,
+    maxEvidenceChars: 240,
     maxSuggestionChars: 200,
     maxTokens: 350,
   },
@@ -35,6 +35,8 @@ const STYLES: Record<FeedbackStyle, StyleConfig> = {
       "Tulis alasan yang jelas (3-5 kalimat) yang menghubungkan bukti dengan deskripsi level, " +
       "dan saran konkret yang bisa langsung dibaca siswa.",
     maxEvidence: 4,
+    // Quotes stay short even here; whole paragraphs only slow the AI down.
+    maxEvidenceChars: 300,
     maxTokens: 900,
   },
 };

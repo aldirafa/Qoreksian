@@ -1,9 +1,12 @@
 mod catalog;
+mod documents;
 mod engine;
 mod error;
+mod export;
 mod hardware;
 mod llm;
 mod models;
+mod rubrics;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -18,6 +21,7 @@ use crate::error::{AppError, Result};
 use crate::hardware::HardwareInfo;
 use crate::llm::{ChatEvent, ChatRequest, ChatResult};
 use crate::models::{ImportedFile, ModelEntry, ModelStore, TransferEvent};
+use crate::rubrics::RubricStore;
 
 #[derive(Debug, Serialize)]
 pub struct AppInfo {
@@ -214,6 +218,43 @@ fn llm_cancel(cancel: State<'_, ChatCancel>) {
     cancel.0.store(true, Ordering::SeqCst);
 }
 
+// ---------------------------------------------------------------- documents
+
+/// Text of a rubric file (Word, Excel, PDF or plain text).
+#[tauri::command]
+async fn document_text(path: String) -> Result<String> {
+    tauri::async_runtime::spawn_blocking(move || documents::read_text(std::path::Path::new(&path)))
+        .await
+        .map_err(|e| AppError::Engine(e.to_string()))?
+}
+
+#[tauri::command]
+fn rubrics_list(store: State<'_, RubricStore>) -> Vec<serde_json::Value> {
+    store.list()
+}
+
+#[tauri::command]
+fn rubric_save(
+    rubric: serde_json::Value,
+    store: State<'_, RubricStore>,
+) -> Result<serde_json::Value> {
+    store.save(rubric)
+}
+
+#[tauri::command]
+fn rubric_delete(id: String, store: State<'_, RubricStore>) -> Result<()> {
+    store.delete(&id)
+}
+
+#[tauri::command]
+async fn export_xlsx(path: String, sheets: Vec<export::Sheet>) -> Result<()> {
+    tauri::async_runtime::spawn_blocking(move || {
+        export::write_xlsx(std::path::Path::new(&path), &sheets)
+    })
+    .await
+    .map_err(|e| AppError::Engine(e.to_string()))?
+}
+
 // ---------------------------------------------------------------------- app
 
 /// Where to look for llama-server: an explicit override, the bundled copy, then the
@@ -247,6 +288,7 @@ pub fn run() {
                 data.join("gpu-checks.json"),
             ));
             app.manage(ChatCancel::default());
+            app.manage(RubricStore::new(data.join("rubrics")));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -265,6 +307,11 @@ pub fn run() {
             engine_available,
             llm_chat,
             llm_cancel,
+            document_text,
+            rubrics_list,
+            rubric_save,
+            rubric_delete,
+            export_xlsx,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Qoreksian")
