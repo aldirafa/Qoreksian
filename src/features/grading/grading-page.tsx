@@ -29,6 +29,8 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
   const ready = engine?.state === "ready";
   const busy = job !== null;
   const gradingJob = job?.kind === "grade" || job?.kind === "feedback" ? job : null;
+  // Question and answer stay editable while the AI reads a rubric.
+  const grading = gradingJob !== null;
 
   const rubricOk =
     settings.mode === "feedbackOnly" ||
@@ -57,7 +59,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
       {!ready && <EngineNeeded onGoToModels={onGoToModels} />}
 
       <Step n={1} title={t("question.title")} desc={t("question.desc")}>
-        <fieldset className="flex flex-col gap-3" disabled={busy}>
+        <fieldset className="flex flex-col gap-3" disabled={grading}>
           <Textarea
             aria-label={t("question.label")}
             placeholder={t("question.placeholder")}
@@ -78,7 +80,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
       </Step>
 
       <Step n={3} title={t("answer.title")} desc={t("answer.desc")}>
-        <fieldset className="flex flex-col gap-3" disabled={busy}>
+        <fieldset className="flex flex-col gap-3" disabled={grading}>
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">
               {t("answer.name")}{" "}

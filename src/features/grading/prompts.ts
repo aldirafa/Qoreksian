@@ -62,7 +62,7 @@ export const DRAFT_SCHEMA = rubricSchema({ levelDesc: 180, criterionDesc: 120, c
 export const EXTRACT_SYSTEM = [
   "Kamu membantu guru mengubah teks rubrik penilaian menjadi data terstruktur.",
   "Masukkan SEMUA kriteria yang ada di teks, dari awal sampai akhir; kriteria sering bernomor atau berupa baris tabel. Jangan menambah, menggabung, atau mengarang kriteria, level, maupun skor.",
-  "Baris tabel ditulis dalam satu baris dengan pemisah ' | '; baris pertama tabel biasanya judul kolom (misalnya nama level dan skornya). Baris yang kolom kriterianya kosong adalah level tambahan dari kriteria di atasnya.",
+  "Tabel ditulis satu baris per baris tabel, diawali '- ', dengan setiap sel didahului judul kolomnya ('Judul kolom: isi sel') dan dipisah ' | '. Judul kolom bisa berisi nama level dan skornya, misalnya 'Baik (3): <deskripsi level>'. Beberapa baris dengan kriteria yang sama adalah level-level dari kriteria itu.",
   "Salin deskripsi level persis. Isi nama level hanya jika teks menyebutkannya (misalnya 'Sangat Baik'); jika tidak, isi kosong.",
   "Jika level punya satu skor (misalnya 'Baik (3)'), isi skorMin dan skorMaks dengan angka yang sama. Jika rentang (misalnya '16-20'), isi skorMin 16 dan skorMaks 20.",
   "Jika kriteria hanya punya skor maksimal tanpa level, kosongkan daftar level dan isi skorMaks kriteria. Jika kriteria punya level, isi skorMaks kriteria 0.",

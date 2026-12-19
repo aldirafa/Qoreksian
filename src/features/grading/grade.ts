@@ -53,6 +53,9 @@ async function ask<T>(
   sampling?: { temperature: number; seed: number },
 ): Promise<T> {
   let chars = 0;
+  // Report progress a few times a second, not on every token: each report re-renders
+  // the page, which on a slow laptop takes CPU away from the AI itself.
+  let reported = 0;
   const result = await api.chat(
     {
       messages: [
@@ -65,7 +68,11 @@ async function ask<T>(
     },
     (delta) => {
       chars += delta.length;
-      onText?.(chars);
+      const now = Date.now();
+      if (now - reported >= 500) {
+        reported = now;
+        onText?.(chars);
+      }
     },
   );
   return parse<T>(result);

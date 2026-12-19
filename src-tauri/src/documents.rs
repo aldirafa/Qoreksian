@@ -57,6 +57,7 @@ pub fn docx_xml_text(xml: &str) -> String {
     let mut table_depth = 0usize;
     let mut cell = String::new();
     let mut row: Vec<String> = Vec::new();
+    let mut rows: Vec<Vec<String>> = Vec::new();
     let mut in_text = false;
 
     let push = |s: &str, table_depth: usize, cell: &mut String, out: &mut String| {
@@ -98,19 +99,18 @@ pub fn docx_xml_text(xml: &str) -> String {
                 ),
                 "tc" => row.push(cell.split_whitespace().collect::<Vec<_>>().join(" ")),
                 "tr" => {
-                    let line = row.join(" | ");
-                    row.clear();
                     if table_depth > 1 {
-                        cell.push_str(&line);
+                        cell.push_str(&row.join(" | "));
                         cell.push(' ');
+                        row.clear();
                     } else {
-                        out.push_str(&line);
-                        out.push('\n');
+                        rows.push(std::mem::take(&mut row));
                     }
                 }
                 "tbl" => {
                     table_depth = table_depth.saturating_sub(1);
                     if table_depth == 0 {
+                        out.push_str(&render_table(std::mem::take(&mut rows)));
                         out.push('\n');
                     }
                 }
@@ -152,7 +152,7 @@ fn sheet_text(path: &Path) -> Result<String> {
         let Ok(range) = book.worksheet_range(&name) else {
             continue;
         };
-        let rows: Vec<String> = range
+        let rows: Vec<Vec<String>> = range
             .rows()
             .map(|r| {
                 r.iter()
@@ -168,19 +168,59 @@ fn sheet_text(path: &Path) -> Result<String> {
                     .collect::<Vec<_>>()
             })
             .filter(|cells| cells.iter().any(|c| !c.is_empty()))
-            .map(|cells| trim_trailing_empty(cells).join(" | "))
+            .map(trim_trailing_empty)
             .collect();
         if rows.is_empty() {
             continue;
         }
         out.push_str(&format!("[{name}]\n"));
-        for r in rows {
-            out.push_str(&r);
-            out.push('\n');
-        }
+        out.push_str(&render_table(rows));
         out.push('\n');
     }
     Ok(out)
+}
+
+/// Writes a table one row per line. When the first row looks like column headings, each
+/// cell is written after its heading ("Baik (3): ...") and empty cells at the start of a
+/// row repeat the cell above (merged cells in a rubric usually mean "same criterion"),
+/// so every line can be understood on its own: small models misread bare grids.
+pub fn render_table(rows: Vec<Vec<String>>) -> String {
+    let headed = rows.len() >= 2
+        && rows[0].len() >= 2
+        && rows[0].iter().all(|c| !c.is_empty())
+        && rows[1..].iter().all(|r| r.len() <= rows[0].len());
+    let mut out = String::new();
+    if !headed {
+        for r in &rows {
+            out.push_str(&r.join(" | "));
+            out.push('\n');
+        }
+        return out;
+    }
+    let header = &rows[0];
+    let mut above: Vec<String> = vec![String::new(); header.len()];
+    for r in &rows[1..] {
+        let mut cells = r.clone();
+        cells.resize(header.len(), String::new());
+        // Fill down the leading empty cells only; an empty cell after content is just empty.
+        for (i, c) in cells.iter_mut().enumerate() {
+            if !c.is_empty() {
+                break;
+            }
+            c.clone_from(&above[i]);
+        }
+        let line: Vec<String> = header
+            .iter()
+            .zip(&cells)
+            .filter(|(_, c)| !c.is_empty())
+            .map(|(h, c)| format!("{h}: {c}"))
+            .collect();
+        out.push_str("- ");
+        out.push_str(&line.join(" | "));
+        out.push('\n');
+        above = cells;
+    }
+    out
 }
 
 fn trim_trailing_empty(mut cells: Vec<String>) -> Vec<String> {
@@ -242,7 +282,33 @@ mod tests {
         let text = tidy(&docx_xml_text(DOCX));
         assert_eq!(
             text,
-            "Rubrik Penilaian & Skor – Esai\nAspek | Skor 4\nIsi | Lengkap dan tepat\n\nNilai = skor/16"
+            "Rubrik Penilaian & Skor – Esai\n- Aspek: Isi | Skor 4: Lengkap dan tepat\n\nNilai = skor/16"
+        );
+    }
+
+    #[test]
+    fn writes_cells_after_their_headings() {
+        let rows = |v: &[&[&str]]| -> Vec<Vec<String>> {
+            v.iter()
+                .map(|r| r.iter().map(|c| c.to_string()).collect())
+                .collect()
+        };
+        let text = render_table(rows(&[
+            &["No", "Kriteria", "Deskriptor", "Skor"],
+            &["1", "Isi", "4 dampak", "4"],
+            &["", "", "3 dampak", "3"],
+            &["2", "Bahasa", "", "2"],
+        ]));
+        assert_eq!(
+            text,
+            "- No: 1 | Kriteria: Isi | Deskriptor: 4 dampak | Skor: 4\n\
+             - No: 1 | Kriteria: Isi | Deskriptor: 3 dampak | Skor: 3\n\
+             - No: 2 | Kriteria: Bahasa | Skor: 2\n"
+        );
+        // Without a full heading row, rows stay as they are.
+        assert_eq!(
+            render_table(rows(&[&["a", ""], &["b", "c"]])),
+            "a | \nb | c\n"
         );
     }
 
@@ -270,7 +336,7 @@ mod tests {
         book.save(&path).unwrap();
         assert_eq!(
             read_text(&path).unwrap(),
-            "[Rubrik]\nKriteria | Skor\nIsi lengkap | 4"
+            "[Rubrik]\n- Kriteria: Isi lengkap | Skor: 4"
         );
     }
 }

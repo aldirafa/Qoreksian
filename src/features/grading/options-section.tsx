@@ -62,9 +62,9 @@ const ADDRESS: AddressChoice[] = ["nama", "kamu", "anda", "custom"];
 export function OptionsSection() {
   const { t } = useTranslation();
   const { settings, update, job } = useGrading();
-  const busy = job !== null;
+  const grading = job?.kind === "grade" || job?.kind === "feedback";
   return (
-    <fieldset className="flex flex-col gap-6" disabled={busy}>
+    <fieldset className="flex flex-col gap-6" disabled={grading}>
       <FeedbackStylePicker value={settings.style} onChange={(style) => update({ style })} />
 
       <div className="flex flex-col gap-2">

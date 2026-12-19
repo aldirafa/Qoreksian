@@ -89,6 +89,9 @@ mod tests {
         .unwrap();
         write_xlsx(&path, &sheets).unwrap();
         let text = crate::documents::read_text(&path).unwrap();
-        assert_eq!(text, "[Hasil EsaiIPA]\nKriteria | Skor\nIsi | 4\nBahasa");
+        assert_eq!(
+            text,
+            "[Hasil EsaiIPA]\n- Kriteria: Isi | Skor: 4\n- Kriteria: Bahasa"
+        );
     }
 }
