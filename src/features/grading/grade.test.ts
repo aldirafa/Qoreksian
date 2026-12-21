@@ -24,7 +24,7 @@ vi.mock("@/lib/api", () => ({
   },
 }));
 
-const { checkEvidence, gradeAnswer, wholeSentences } = await import("./grade");
+const { checkEvidence, dropUnfinished, gradeAnswer, wholeSentences } = await import("./grade");
 const { gradePrompt, gradeSchema } = await import("./prompts");
 
 const ANSWER = "Hutan ditebang sehingga terjadi banjir. Hewan kehilangan rumah di Kalimantan.";
@@ -166,5 +166,15 @@ describe("wholeSentences", () => {
     expect(wholeSentences(" Jelas dan runtut ", 300)).toBe("Jelas dan runtut");
     expect(wholeSentences("Satu. Dua.", 10)).toBe("Satu. Dua.");
     expect(wholeSentences("Tanpa batas")).toBe("Tanpa batas");
+  });
+});
+
+describe("dropUnfinished", () => {
+  it("drops the tail a stray double quote cut off", () => {
+    expect(dropUnfinished("Strukturnya jelas. Meskipun begitu, penggunaan frasa")).toBe(
+      "Strukturnya jelas.",
+    );
+    expect(dropUnfinished("Jelas dan runtut.")).toBe("Jelas dan runtut.");
+    expect(dropUnfinished("Tanpa titik")).toBe("Tanpa titik…");
   });
 });

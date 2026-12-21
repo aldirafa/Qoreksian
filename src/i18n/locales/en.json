@@ -309,7 +309,14 @@
     "gradeSecond": "Consistency check, criterion {{index}} of {{total}}…",
     "elapsed": "{{seconds}} s",
     "chars_one": "{{count}} character written",
-    "chars_other": "{{count}} characters written"
+    "chars_other": "{{count}} characters written",
+    "minutesSeconds": "{{minutes}} min {{seconds}} s",
+    "seconds": "{{seconds}} s",
+    "done": {
+      "read": "Read by AI in {{time}}",
+      "draft": "Drafted by AI in {{time}}",
+      "grade": "Done in {{time}}"
+    }
   },
   "result": {
     "title": "Grading result",

@@ -156,23 +156,24 @@ export function checkEvidence(answer: string, quotes: string[]): Evidence[] {
 }
 
 /**
- * Text cut off by the grammar's length limit ends mid-sentence. Drop the unfinished
- * sentence, or mark the cut with an ellipsis when there is no whole sentence to keep.
+ * Drops an unfinished last sentence: text cut off by the grammar's length limit, or by a
+ * stray double quote the model meant as a quotation mark (which ends a JSON string). Marks
+ * the cut with an ellipsis when there is no whole sentence to keep.
  */
-export function wholeSentences(text: string, maxChars?: number): string {
+export function dropUnfinished(text: string): string {
   const t = text.trim();
-  if (!maxChars || text.length < maxChars - 3 || /[.!?…"'”’)]$/.test(t)) return t;
-  const ends = [...t.matchAll(/[.!?…](?=\s)/g)];
-  const last = ends.at(-1);
+  if (!t || /[.!?…"'”’)]$/.test(t)) return t;
+  const last = [...t.matchAll(/[.!?…](?=\s)/g)].at(-1);
   return last?.index != null ? t.slice(0, last.index + 1) : `${t}…`;
 }
 
-function toGrade(
-  c: RubricCriterion,
-  raw: RawGrade,
-  answer: string,
-  limits: { maxReasonChars?: number; maxSuggestionChars?: number },
-): CriterionGrade {
+/** For short phrases that need not be sentences: only trims when the limit cut them. */
+export function wholeSentences(text: string, maxChars?: number): string {
+  if (!maxChars || text.length < maxChars - 3) return text.trim();
+  return dropUnfinished(text);
+}
+
+function toGrade(c: RubricCriterion, raw: RawGrade, answer: string): CriterionGrade {
   const levels = levelsAscending(c);
   const level =
     levels.length && raw.level != null ? Math.min(levels.length, Math.max(1, raw.level)) : null;
@@ -181,8 +182,8 @@ function toGrade(
     criterionId: c.id,
     level,
     score,
-    reason: wholeSentences(raw.alasan, limits.maxReasonChars),
-    suggestion: wholeSentences(raw.saran, limits.maxSuggestionChars),
+    reason: dropUnfinished(raw.alasan),
+    suggestion: dropUnfinished(raw.saran),
     evidence: checkEvidence(answer, raw.bukti),
     ai: { level, score },
   };
@@ -202,8 +203,7 @@ export async function gradeAnswer(opts: {
   isCancelled: () => boolean;
 }): Promise<GradeOutcome> {
   const { ctx, rubric, answer } = opts;
-  const limits = styleConfig(ctx.style);
-  const maxTokens = limits.maxTokens;
+  const maxTokens = styleConfig(ctx.style).maxTokens;
   const system = gradeSystem(ctx);
   const criteria: GradeOutcome["criteria"] = [];
   const total = rubric.criteria.length;
@@ -223,10 +223,10 @@ export async function gradeAnswer(opts: {
     opts.onProgress({ index, total, pass: 1, chars: 0 });
     let item: GradeOutcome["criteria"][number];
     try {
-      const grade = toGrade(c, await run(1), answer, limits);
+      const grade = toGrade(c, await run(1), answer);
       if (opts.consistency && !opts.isCancelled()) {
         opts.onProgress({ index, total, pass: 2, chars: 0 });
-        const second = toGrade(c, await run(2), answer, limits);
+        const second = toGrade(c, await run(2), answer);
         const differs =
           grade.level != null ? second.level !== grade.level : second.score !== grade.score;
         if (differs) grade.secondOpinion = { level: second.level, score: second.score };
@@ -282,7 +282,7 @@ export async function feedbackOnly(opts: {
     strengths: raw.kekuatan.map((s) => wholeSentences(s, limits.maxReasonChars)).filter(Boolean),
     weaknesses: raw.kekurangan.map((s) => wholeSentences(s, limits.maxReasonChars)).filter(Boolean),
     evidence: checkEvidence(answer, raw.bukti),
-    suggestion: wholeSentences(raw.saran, limits.maxSuggestionChars),
+    suggestion: dropUnfinished(raw.saran),
     keywords: opts.keywords.map((keyword) => ({ keyword, spans: findKeyword(answer, keyword) })),
   };
 }

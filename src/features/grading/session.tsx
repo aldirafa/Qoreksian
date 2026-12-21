@@ -12,6 +12,7 @@ import {
   useState,
 } from "react";
 import { api } from "@/lib/api";
+import { useAppState } from "@/lib/app-state";
 import { type AddressChoice, type FeedbackStyle, preferences } from "@/lib/preferences";
 import {
   type CriterionGrade,
@@ -35,6 +36,8 @@ export type Settings = {
   rubric: Rubric | null;
   /** The rubric was changed since it was last saved (or never saved). */
   rubricUnsaved: boolean;
+  /** How the AI made the current rubric, shown until another rubric replaces it. */
+  rubricRun: RubricRun | null;
   studentName: string;
   answer: string;
   style: FeedbackStyle;
@@ -46,6 +49,11 @@ export type Settings = {
 
 type Snapshot = { question: string; answer: string; studentName: string };
 
+/** How long the AI took and with which model; shown after the work is done. */
+export type RunInfo = { ms: number; modelId: string | null };
+export type RubricRun = RunInfo & { by: "read" | "draft" };
+export type GradeRun = RunInfo & { style: FeedbackStyle; consistency: boolean };
+
 export type GradeResult = Snapshot & {
   kind: "rubric";
   rubric: Rubric;
@@ -55,9 +63,10 @@ export type GradeResult = Snapshot & {
   complete: boolean;
   finalScore: string;
   teacherNote: string;
+  run?: GradeRun;
 };
 
-export type FeedbackResult = Snapshot & { kind: "feedbackOnly" } & FeedbackOutcome;
+export type FeedbackResult = Snapshot & { kind: "feedbackOnly"; run?: GradeRun } & FeedbackOutcome;
 
 export type Result = GradeResult | FeedbackResult;
 
@@ -65,6 +74,10 @@ export type Job =
   | { kind: "readFile" }
   | { kind: "extract" | "draft" | "feedback"; chars: number }
   | ({ kind: "grade" } & GradeProgress);
+
+function rubricRun(by: RubricRun["by"], started: number, modelId: string | null): RubricRun {
+  return { by, ms: Date.now() - started, modelId };
+}
 
 /** The word the AI uses to address the student. */
 export function addressFor(s: Pick<Settings, "address" | "customAddress" | "studentName">) {
@@ -87,7 +100,7 @@ function context(s: Settings): GradingContext {
 type Grading = {
   settings: Settings;
   update: (patch: Partial<Settings>) => void;
-  setRubric: (rubric: Rubric | null, saved?: boolean) => void;
+  setRubric: (rubric: Rubric | null, saved?: boolean, run?: RubricRun) => void;
   job: Job | null;
   result: Result | null;
   setResult: (r: Result | null) => void;
@@ -110,6 +123,7 @@ function initialSettings(): Settings {
     mode: "rubric",
     rubric: null,
     rubricUnsaved: false,
+    rubricRun: null,
     studentName: "",
     answer: "",
     style: preferences.feedbackStyle(),
@@ -135,6 +149,9 @@ export function GradingProvider({ children }: { children: ReactNode }) {
   const [job, setJob] = useState<Job | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const cancelled = useRef(false);
+  const { engine } = useAppState();
+  const modelId = useRef<string | null>(null);
+  modelId.current = engine?.modelId ?? null;
   // The latest settings, for async work started from an older render.
   const latest = useRef(settings);
   latest.current = settings;
@@ -149,11 +166,12 @@ export function GradingProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const setRubric = useCallback((rubric: Rubric | null, saved = false) => {
+  const setRubric = useCallback((rubric: Rubric | null, saved = false, run?: RubricRun) => {
     setSettings((s) => ({
       ...s,
       rubric,
       rubricUnsaved: rubric != null && !saved,
+      rubricRun: run ?? null,
       // A rubric written for a question brings the question along.
       question: s.question.trim() || !rubric?.question ? s.question : rubric.question,
     }));
@@ -172,10 +190,12 @@ export function GradingProvider({ children }: { children: ReactNode }) {
   const importRubricText = useCallback(
     (text: string, name: string) =>
       guard({ kind: "extract", chars: 0 }, async () => {
+        const started = Date.now();
         const rubric = await extractRubric(text, name, (chars) =>
           setJob({ kind: "extract", chars }),
         );
-        if (!cancelled.current) setRubric(rubric);
+        if (!cancelled.current)
+          setRubric(rubric, false, rubricRun("read", started, modelId.current));
       }),
     [guard, setRubric],
   );
@@ -183,13 +203,15 @@ export function GradingProvider({ children }: { children: ReactNode }) {
   const importRubricFile = useCallback(
     (path: string, name: string) =>
       guard({ kind: "readFile" }, async () => {
+        const started = Date.now();
         const text = await api.documentText(path);
         if (cancelled.current) return;
         setJob({ kind: "extract", chars: 0 });
         const rubric = await extractRubric(text, name, (chars) =>
           setJob({ kind: "extract", chars }),
         );
-        if (!cancelled.current) setRubric(rubric);
+        if (!cancelled.current)
+          setRubric(rubric, false, rubricRun("read", started, modelId.current));
       }),
     [guard, setRubric],
   );
@@ -198,6 +220,7 @@ export function GradingProvider({ children }: { children: ReactNode }) {
     (notes: string, name: string) =>
       guard({ kind: "draft", chars: 0 }, async () => {
         const s = latest.current;
+        const started = Date.now();
         const rubric = await draftRubric(
           s.question,
           notes,
@@ -205,7 +228,8 @@ export function GradingProvider({ children }: { children: ReactNode }) {
           name,
           (chars) => setJob({ kind: "draft", chars }),
         );
-        if (!cancelled.current) setRubric(rubric);
+        if (!cancelled.current)
+          setRubric(rubric, false, rubricRun("draft", started, modelId.current));
       }),
     [guard, setRubric],
   );
@@ -214,6 +238,13 @@ export function GradingProvider({ children }: { children: ReactNode }) {
     const s = latest.current;
     const snapshot = { question: s.question, answer: s.answer, studentName: s.studentName };
     const keywords = s.keywords.filter((k) => k.trim());
+    const started = Date.now();
+    const runInfo = (): GradeRun => ({
+      ms: Date.now() - started,
+      modelId: modelId.current,
+      style: s.style,
+      consistency: s.mode === "rubric" && s.consistency,
+    });
     if (s.mode === "feedbackOnly") {
       setResult(null);
       await guard({ kind: "feedback", chars: 0 }, async () => {
@@ -223,7 +254,7 @@ export function GradingProvider({ children }: { children: ReactNode }) {
           keywords,
           onText: (chars) => setJob({ kind: "feedback", chars }),
         });
-        setResult({ kind: "feedbackOnly", ...snapshot, ...outcome });
+        setResult({ kind: "feedbackOnly", ...snapshot, ...outcome, run: runInfo() });
       });
       return;
     }
@@ -260,6 +291,7 @@ export function GradingProvider({ children }: { children: ReactNode }) {
                 ...r,
                 keywords: outcome.keywords,
                 complete: outcome.criteria.length === rubric.criteria.length,
+                run: runInfo(),
               }
             : r,
         );

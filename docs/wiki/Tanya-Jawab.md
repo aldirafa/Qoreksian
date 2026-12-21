@@ -17,8 +17,12 @@ Kata kunci dicari sama persis. "Banjir" tidak cocok dengan "kebanjiran", dan sin
 - Pakai gaya **Ringkas** (2–3× lebih cepat dari Lengkap).
 - Matikan **Cek konsistensi** (membuat waktu 2×).
 - Pakai model **Ringan**.
-- Tutup app lain yang berat, terutama browser dengan banyak tab.
+- Tutup app lain yang berat, terutama browser dengan banyak tab. Di Mac RAM 8 GB, kalau **Activity Monitor → Memory → Memory Pressure** kuning atau merah, penilaian bisa melambat sampai 3×.
+- MacBook Air tidak punya kipas; setelah beberapa menit kerja berat kecepatannya bisa turun.
 - Jalankan **Tes kecepatan** dan kirim laporannya ke pengembang.
+
+**Kenapa skor bisa beda antara Ringkas dan Lengkap, atau antara dua laptop?**
+Untuk jawaban yang berada di perbatasan dua level, model kecil bisa jatuh ke level yang berbeda karena perbedaan kecil (gaya feedback, perangkat). Contoh: esai yang menyebut dampak keempat tapi penjelasannya tipis bisa dinilai level 3 atau 4. Nyalakan **Cek konsistensi** kalau ingin kriteria seperti ini ditandai, dan baca alasannya sebelum memutuskan.
 
 **Hasilnya kacau, misalnya "GGGG…".**
 Beberapa GPU lama menghitung salah. Di mode **Otomatis**, app mendeteksinya dan pindah ke CPU. Kalau masih terjadi, buka **Model AI** → **Diproses dengan** → **CPU saja**.

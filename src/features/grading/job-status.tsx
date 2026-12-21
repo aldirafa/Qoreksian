@@ -2,9 +2,10 @@ import { Loader2, Square } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { useAppState } from "@/lib/app-state";
 import { describeError } from "@/lib/errors";
 import { BadAnswerError } from "./grade";
-import { type Job, useGrading } from "./session";
+import { type GradeRun, type Job, type RubricRun, useGrading } from "./session";
 
 /** What the AI is doing right now, how long it has taken, and a way to stop it. */
 export function JobStatus({ job }: { job: Job }) {
@@ -49,4 +50,28 @@ export function JobStatus({ job }: { job: Job }) {
 export function describeGradingError(t: ReturnType<typeof useTranslation>["t"], e: unknown) {
   if (e instanceof BadAnswerError) return { message: t("errors.badAnswer"), detail: e.message };
   return describeError(t, e);
+}
+
+/** "1 menit 12 detik" or "45 detik". */
+export function formatDuration(t: ReturnType<typeof useTranslation>["t"], ms: number) {
+  const total = Math.max(1, Math.round(ms / 1000));
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return minutes ? t("job.minutesSeconds", { minutes, seconds }) : t("job.seconds", { seconds });
+}
+
+/** After the AI is done: how long it took and with which model, for the teacher's records. */
+export function RunNote({ run }: { run: RubricRun | GradeRun }) {
+  const { t } = useTranslation();
+  const { models } = useAppState();
+  const model = models.find((m) => m.spec.id === run.modelId)?.spec;
+  const parts = [
+    t("by" in run ? `job.done.${run.by}` : "job.done.grade", { time: formatDuration(t, run.ms) }),
+  ];
+  if (model) parts.push(`${t(`tier.${model.tier}`)} (${model.displayName})`);
+  if ("style" in run) {
+    parts.push(t(`feedback.${run.style}.name`));
+    if (run.consistency) parts.push(t("options.consistency"));
+  }
+  return <p className="text-muted-foreground text-sm">{parts.join(" · ")}</p>;
 }

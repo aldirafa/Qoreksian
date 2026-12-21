@@ -89,6 +89,21 @@ Kedua model memberi level yang sama dengan bukti kutipan yang persis ada di esai
 | Windows 11, i7-8700T, RAM 12 GB (CPU saja, Ringkas)          | Ringan              | 15,9 s | ±36 s                        | 32–33 tok/s   | 5,5–5,9 tok/s | 17,7 s      | ya (level 4, 2×) |
 | Windows 11, i7-8700T, RAM 12 GB (CPU saja, Lengkap)          | Ringan              | 15,9 s | ±69 s                        | 33 tok/s      | 5,6 tok/s     | 29,3 s      | ya (level 4, 2×) |
 
+**Uji Fase 2 (installer dari `main`, Desember 2026):**
+
+| Perangkat                                            | Gaya    | Nilai 1 kriteria (run 1 / run 2) | Tulis (run 1 / run 2) | Baca rubrik 3×4 | Periksa jawaban 3 kriteria | Skor Budi |
+| ---------------------------------------------------- | ------- | -------------------------------- | --------------------- | --------------- | -------------------------- | --------- |
+| MacBook Air M1 8 GB (Metal), sambil dicas            | Ringkas | 22,2 s / 33,6 s                  | 7,6 / 5,1 tok/s       | > 70 s          | –                          | 10/12     |
+|                                                      | Lengkap | 24,2 s / 72,4 s                  | 15,6 / 4,7 tok/s      |                 | –                          | 12/12     |
+| Windows i7-8700T 12 GB (CPU, GPU otomatis dimatikan) | Ringkas | 34,9 s / 36,0 s                  | 5,6 / 5,7 tok/s       | ±136 s          | ±128 s                     | 10/12     |
+|                                                      | Lengkap | 71,2 s / 71,4 s                  | 5,8 / 5,8 tok/s       |                 | –                          | 12/12     |
+
+Catatan:
+
+- **Mac melambat di run kedua** (menulis turun sampai 3×), sementara Windows stabil. _Memory pressure_ kuning selama tes, jadi dugaannya RAM 8 GB mepet (swap) dan/atau MacBook Air tanpa kipas menurunkan kecepatan saat panas. Penting untuk Fase 3, karena satu kelas berarti puluhan menit kerja berat.
+- **Mode Otomatis bekerja di Windows:** GPU AMD yang rusak dikenali (`knownBroken`) dan model langsung dimuat di CPU.
+- **Skor 10/12 vs 12/12** ternyata bukan karena gaya: lihat uji Ringkas di §7.
+
 Catatan Mac: "memori terpakai" tampil 1,1 GB karena bobot model di-mmap dan dipakai GPU (memori terpadu), jadi tidak terhitung sebagai memori proses. Pemakaian nyata ±4 GB. Sejak Fase 2 angkanya minimal sebesar file model.
 
 Catatan Windows: GPU AMD lama (driver Vulkan legacy) menjalankan model tapi hasil hitungannya salah, jadi model menulis "GGGG…". GPU itu juga lebih lambat daripada CPU-nya sendiri. Perbaikannya:
@@ -159,6 +174,27 @@ Diputuskan di Fase 2:
 | Baca rubrik Excel (sel digabung) | awalnya kriteria ke-2 terlewat; setelah prompt diperbaiki terbaca semua | ~55 s                 |
 | Draf rubrik dari soal            | 4 kriteria, deskripsi konkret; dipersingkat agar lebih cepat            | ~200 s → lebih pendek |
 | Nilai 1 kriteria (Ringkas)       | level masuk akal, kutipan valid, saran menyapa nama                     | ~17–33 s              |
+
+### Uji ketelitian gaya Ringkas
+
+Ringan di CPU server, 6 kasus dengan level yang benar sudah ditentukan: esai Budi (4 dampak) untuk 3 kriteria, plus esai dengan 3 dampak, 2 dampak, dan tidak relevan untuk kriteria "Ketepatan isi".
+
+| Varian                                           | Benar | Waktu total |
+| ------------------------------------------------ | ----- | ----------- |
+| Ringkas (sekarang)                               | 5/6   | 139 s       |
+| Ringkas + daftar "poin" siswa sebelum memutuskan | 4/6   | 216 s       |
+| Ringkas dengan alasan 3 kalimat                  | 4/6   | 145 s       |
+| Lengkap                                          | 4/6   | 216 s       |
+| Ringkas + aturan "pakai kutip tunggal"           | 5/6   | 134 s       |
+| Lengkap + aturan "pakai kutip tunggal"           | 3/6   | 209 s       |
+
+Kesimpulan:
+
+- Kesalahan yang paling sering: Budi diberi level 3 (atau 2) di "Ketepatan isi". Dampak keempat (masyarakat adat) hanya dijelaskan tipis, sementara rubrik meminta "disertai penjelasan sebab-akibat", jadi ini kasus perbatasan. Bahkan daftar "poin" yang benar berisi 4 dampak tetap berujung level 3.
+- **Tidak ada varian yang lebih baik dari Ringkas sekarang**, jadi prompt tidak diubah. Perbedaan 10/12 vs 12/12 di laptop uji adalah kasus perbatasan yang jatuh berbeda di tiap mesin, bukan kelemahan Ringkas.
+- Tambahan satu kalimat di prompt sudah cukup menggeser hasil kasus perbatasan. Setiap perubahan prompt harus diuji ulang dengan set ini.
+- Untuk jawaban perbatasan, **cek konsistensi** adalah alat yang tepat: kriteria yang hasilnya berubah-ubah akan ditandai.
+- Qwen kadang menulis karakter Cina nyasar di akhir alasan (misalnya "dengan阐"). Kalimat yang tidak selesai kini dibuang otomatis.
 
 ## 8. Penilaian satu kelas (Fase 3, rancangan)
 
