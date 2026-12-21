@@ -58,7 +58,9 @@ Klik **Periksa jawaban**. App menilai kriteria satu per satu dan menampilkan pro
 - **Jumlah skor kriteria** adalah penjumlahan skor rubrik, **bukan nilai akhir**.
 - **Nilai akhir** dan **Catatan guru** diisi guru sendiri, sesuai aturan masing-masing. App tidak menghitung nilai akhir.
 
-Lalu:
+Di bawah judul hasil tertulis berapa lama penilaiannya, model, dan gaya yang dipakai, misalnya "Selesai dalam 1 menit 49 detik · Ringan (Qwen3.5 4B) · Ringkas". Rubrik yang dibaca atau disusun AI juga menampilkan lamanya.
+
+Tombol-tombol berikut selalu terlihat di bagian bawah layar selama hasil ditampilkan:
 
 - **Salin hasil**: menyalin semuanya sebagai teks, siap ditempel di WhatsApp, dokumen, dll.
 - **Ekspor ke Excel**: file `.xlsx` berisi sheet **Penilaian** (per kriteria) dan **Info** (nama, soal, jawaban, kata kunci, jumlah skor, nilai akhir, catatan).

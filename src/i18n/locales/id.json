@@ -309,7 +309,14 @@
     "gradeSecond": "Cek konsistensi kriteria {{index}} dari {{total}}…",
     "elapsed": "{{seconds}} detik",
     "chars_one": "{{count}} huruf ditulis",
-    "chars_other": "{{count}} huruf ditulis"
+    "chars_other": "{{count}} huruf ditulis",
+    "minutesSeconds": "{{minutes}} menit {{seconds}} detik",
+    "seconds": "{{seconds}} detik",
+    "done": {
+      "read": "Dibaca AI dalam {{time}}",
+      "draft": "Disusun AI dalam {{time}}",
+      "grade": "Selesai dalam {{time}}"
+    }
   },
   "result": {
     "title": "Hasil penilaian",

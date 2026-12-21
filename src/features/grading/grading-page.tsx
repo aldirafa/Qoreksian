@@ -9,7 +9,7 @@ import { EngineStateBadge, GpuCheckNote } from "@/features/models/engine-card";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import { preferences } from "@/lib/preferences";
-import { describeGradingError, JobStatus } from "./job-status";
+import { describeGradingError, JobStatus, RunNote } from "./job-status";
 import { LanguageInput, OptionsSection } from "./options-section";
 import { ResultView } from "./result-view";
 import { rubricProblems } from "./rubric";
@@ -163,6 +163,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
           <CardHeader>
             <CardTitle>{t("result.title")}</CardTitle>
             <CardDescription>{t("result.desc")}</CardDescription>
+            {result.run && !grading && <RunNote run={result.run} />}
           </CardHeader>
           <CardContent>
             <ResultView result={result} running={gradingJob !== null} />

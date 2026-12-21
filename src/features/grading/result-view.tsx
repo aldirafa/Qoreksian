@@ -74,25 +74,30 @@ export function ResultView({ result, running }: { result: Result; running: boole
         <FeedbackOnlyResult result={result} />
       )}
       {!running && (
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => void copy()}>
-            {copied ? <Check /> : <ClipboardCopy />}
-            {copied ? t("common.copied") : t("result.copy")}
-          </Button>
-          <Button variant="outline" onClick={() => void exportExcel()}>
-            <FileSpreadsheet />
-            {t("result.export")}
-          </Button>
-          <Button variant="ghost" onClick={next}>
-            <RotateCcw />
-            {t("result.next")}
-          </Button>
+        // Stays at the bottom of the window while the teacher reads a long result.
+        <div className="sticky bottom-0 z-10 -mx-6 flex flex-col gap-2 border-t bg-card px-6 py-3">
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => void copy()}>
+              {copied ? <Check /> : <ClipboardCopy />}
+              {copied ? t("common.copied") : t("result.copy")}
+            </Button>
+            <Button variant="outline" onClick={() => void exportExcel()}>
+              <FileSpreadsheet />
+              {t("result.export")}
+            </Button>
+            <Button variant="ghost" onClick={next}>
+              <RotateCcw />
+              {t("result.next")}
+            </Button>
+          </div>
+          {exported && (
+            <p className="text-muted-foreground text-sm">
+              {t("result.exported", { path: exported })}
+            </p>
+          )}
+          <ErrorAlert error={error} />
         </div>
       )}
-      {exported && (
-        <p className="text-muted-foreground text-sm">{t("result.exported", { path: exported })}</p>
-      )}
-      <ErrorAlert error={error} />
     </div>
   );
 }

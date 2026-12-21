@@ -24,10 +24,10 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { describeGradingError, JobStatus } from "./job-status";
+import { describeGradingError, JobStatus, RunNote } from "./job-status";
 import { emptyRubric, type Rubric, rubricMax, rubricProblems } from "./rubric";
 import { RubricEditor } from "./rubric-editor";
-import { useGrading } from "./session";
+import { type RubricRun, useGrading } from "./session";
 
 type ErrorInfo = { message: string; detail?: string } | null;
 
@@ -81,9 +81,10 @@ export function RubricSection({ engineReady }: { engineReady: boolean }) {
       <LoadedRubric
         rubric={settings.rubric}
         unsaved={settings.rubricUnsaved}
+        run={settings.rubricRun}
         disabled={busy}
         onChange={(r) => update({ rubric: r })}
-        onSaved={(r) => setRubric(r, true)}
+        onSaved={(r) => setRubric(r, true, settings.rubricRun ?? undefined)}
         onClose={() => setRubric(null)}
       />
     );
@@ -353,6 +354,7 @@ function ChoiceCard({
 function LoadedRubric({
   rubric,
   unsaved,
+  run,
   disabled,
   onChange,
   onSaved,
@@ -360,6 +362,7 @@ function LoadedRubric({
 }: {
   rubric: Rubric;
   unsaved: boolean;
+  run: RubricRun | null;
   disabled: boolean;
   onChange: (r: Rubric) => void;
   onSaved: (r: Rubric) => void;
@@ -382,6 +385,7 @@ function LoadedRubric({
 
   return (
     <div className="flex flex-col gap-4">
+      {run && <RunNote run={run} />}
       {unsaved && (
         <Alert>
           <AlertDescription>{t("rubric.checkNotice")}</AlertDescription>
