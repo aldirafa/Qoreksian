@@ -8,7 +8,8 @@
     "models": "Model AI",
     "benchmark": "Tes kecepatan",
     "grading": "Periksa jawaban",
-    "rubrics": "Rubrik tersimpan"
+    "rubrics": "Rubrik tersimpan",
+    "tasks": "Tugas satu kelas"
   },
   "settings": {
     "language": "Bahasa tampilan",
@@ -27,7 +28,7 @@
   },
   "home": {
     "status_title": "Status aplikasi",
-    "status_desc": "Versi awal (Fase 2): periksa satu jawaban esai dengan rubrik.",
+    "status_desc": "Versi uji coba (Fase 3): periksa satu jawaban atau satu kelas dengan rubrik.",
     "version": "Versi",
     "platform": "Sistem",
     "runtime": "Mode",
@@ -40,7 +41,10 @@
     "engine": "Mesin AI",
     "gradeTitle": "Periksa jawaban esai",
     "gradeDesc": "Masukkan soal, rubrik, dan jawaban siswa. AI memberi usulan level, skor, alasan, dan saran; Anda yang memutuskan.",
-    "gradeAction": "Mulai periksa"
+    "gradeAction": "Mulai periksa",
+    "classTitle": "Nilai satu kelas",
+    "classDesc": "Impor jawaban satu kelas dari Excel/CSV, biarkan AI menilai satu per satu, lalu cek dan ekspor rekapnya.",
+    "classAction": "Buka tugas kelas"
   },
   "hardware": {
     "title": "Laptop ini",
@@ -190,7 +194,8 @@
     "needEngine": "Nyalakan mesin AI dulu.",
     "needRubric": "Lengkapi rubrik dulu (langkah 2).",
     "needAnswer": "Tempel jawaban siswa dulu (langkah 3).",
-    "engineOff": "Mesin AI belum menyala. Nyalakan model {{model}} untuk mulai memeriksa."
+    "engineOff": "Mesin AI belum menyala. Nyalakan model {{model}} untuk mulai memeriksa.",
+    "queueRunning": "Tunggu dulu: AI sedang menilai tugas satu kelas."
   },
   "question": {
     "title": "Soal",
@@ -241,7 +246,8 @@
       "noScore": "Ada kriteria tanpa level dan tanpa skor maksimal.",
       "emptyLevel": "Ada level yang masih kosong.",
       "badRange": "Ada level yang skor terendahnya lebih besar dari skor tertinggi."
-    }
+    },
+    "locked": "Rubrik dikunci karena sudah ada siswa yang dinilai dengan rubrik ini. Untuk rubrik lain, buat tugas baru."
   },
   "noRubric": {
     "title": "Tidak punya rubrik",
@@ -298,7 +304,8 @@
     "keywordRemove": "Hapus kata kunci {{keyword}}",
     "consistency": "Cek konsistensi",
     "consistencyDesc": "Setiap kriteria dinilai dua kali dengan cara berbeda. Kalau hasilnya beda, kriteria itu ditandai supaya Anda cek.",
-    "consistencyRisk": "Waktu penilaian jadi sekitar 2× lebih lama."
+    "consistencyRisk": "Waktu penilaian jadi sekitar 2× lebih lama.",
+    "addressEachName": "Saran akan menyapa setiap siswa dengan namanya."
   },
   "job": {
     "readFile": "Membaca file…",
@@ -379,5 +386,220 @@
     "delete": "Hapus",
     "deleteConfirm": "Hapus rubrik “{{name}}”?",
     "savedAt": "disimpan {{date}}"
+  },
+  "tasks": {
+    "title": "Tugas satu kelas",
+    "desc": "Satu soal dan satu rubrik untuk satu kelas. AI menilai jawaban siswa satu per satu, Anda tinggal mengecek hasilnya.",
+    "new": "Tugas baru",
+    "fromGrading": "Pakai soal, rubrik, dan pengaturan dari halaman Periksa jawaban ({{name}})",
+    "empty": "Belum ada tugas.",
+    "untitled": "Tugas tanpa nama",
+    "name": "Nama tugas",
+    "namePlaceholder": "Nama tugas, mis. Esai IPS VIII B",
+    "all": "Semua tugas",
+    "open": "Buka",
+    "delete": "Hapus",
+    "deleteConfirm": "Hapus tugas \"{{name}}\" beserta semua jawaban dan nilainya? Ekspor rekapnya dulu kalau masih perlu.",
+    "running": "sedang dinilai",
+    "paused": "dijeda",
+    "summary_one": "{{count}} siswa · {{graded}} sudah dinilai",
+    "summary_other": "{{count}} siswa · {{graded}} sudah dinilai",
+    "needsCheck_one": "{{count}} perlu dicek",
+    "needsCheck_other": "{{count}} perlu dicek",
+    "changed": "diubah {{date}}",
+    "tabs": {
+      "setup": "Soal & rubrik",
+      "students_one": "Siswa & nilai ({{count}})",
+      "students_other": "Siswa & nilai ({{count}})"
+    },
+    "questionDesc": "Soal yang dijawab siswa. AI membacanya untuk memahami jawaban.",
+    "optionsLater": "Perubahan pengaturan berlaku untuk siswa yang dinilai sesudahnya.",
+    "toStudents": "Lanjut ke siswa & nilai"
+  },
+  "students": {
+    "name": "Nama siswa",
+    "nis": "NIS/NISN",
+    "number": "No. absen",
+    "status": "Status",
+    "total": "Jumlah",
+    "actions": "Aksi",
+    "import": "Impor dari Excel/CSV",
+    "add": "Tempel jawaban",
+    "addTitle": "Tempel jawaban satu per satu",
+    "addNext": "Tambah dan lanjut",
+    "added": "{{name}} ditambahkan.",
+    "close": "Tutup",
+    "replaceAnswer": "{{name}} sudah punya jawaban. Jawaban itu (dan hasilnya) akan diganti.",
+    "delete": "Hapus {{name}}",
+    "deleteConfirm": "Hapus {{name}} dari tugas ini, beserta jawaban dan nilainya?",
+    "filters": {
+      "all_one": "Semua ({{count}})",
+      "all_other": "Semua ({{count}})",
+      "needsCheck_one": "Perlu dicek ({{count}})",
+      "needsCheck_other": "Perlu dicek ({{count}})",
+      "pending_one": "Belum dinilai ({{count}})",
+      "pending_other": "Belum dinilai ({{count}})"
+    },
+    "statuses": {
+      "empty": "jawaban kosong",
+      "tooLong": "terlalu panjang",
+      "pending": "belum dinilai",
+      "grading": "sedang dinilai",
+      "needsCheck": "perlu dicek",
+      "done": "selesai",
+      "checked": "sudah dicek guru"
+    }
+  },
+  "queue": {
+    "start_one": "Nilai {{count}} siswa yang belum dinilai",
+    "start_other": "Nilai {{count}} siswa yang belum dinilai",
+    "allDone": "Semua jawaban sudah dinilai.",
+    "estimate_one": "Perkiraan ±{{time}} untuk {{count}} kriteria, dari kecepatan laptop ini.",
+    "estimate_other": "Perkiraan ±{{time}} untuk {{count}} kriteria, dari kecepatan laptop ini.",
+    "estimateRough_one": "Perkiraan kasar ±{{time}} untuk {{count}} kriteria; jadi lebih tepat setelah siswa pertama.",
+    "estimateRough_other": "Perkiraan kasar ±{{time}} untuk {{count}} kriteria; jadi lebih tepat setelah siswa pertama.",
+    "leaveIt": "Bisa ditinggal; laptop dijaga supaya tidak tidur.",
+    "grading": "Menilai {{name}} ({{index}} dari {{total}})",
+    "progress": "Kemajuan penilaian kelas",
+    "elapsed": "Sudah {{time}}",
+    "left": "sisa ±{{time}}",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "stopping": {
+      "pause": "Menjeda…",
+      "stop": "Menghentikan…"
+    },
+    "paused_one": "Penilaian dijeda: {{count}} siswa lagi.",
+    "paused_other": "Penilaian dijeda: {{count}} siswa lagi.",
+    "pausedByError": "Penilaian berhenti karena ada masalah. Hasil yang sudah ada tetap tersimpan; tekan Lanjutkan untuk mencoba lagi.",
+    "needRubric": "Lengkapi rubrik dulu di tab Soal & rubrik.",
+    "aiBusy": "Tunggu dulu: AI sedang dipakai di halaman Periksa jawaban.",
+    "otherTask": "Tugas lain sedang dinilai: {{name}}. Satu tugas dinilai pada satu waktu.",
+    "openOther": "Buka tugas yang sedang dinilai",
+    "maySleep": "Laptop ini tidak bisa dijaga supaya tidak tidur. Atur supaya tidak tidur saat dicolok listrik, atau sesekali sentuh laptopnya.",
+    "noStudents": "Tambahkan jawaban siswa dulu: impor dari Excel/CSV atau tempel satu per satu.",
+    "finished_one": "Penilaian selesai: {{count}} siswa.",
+    "finished_other": "Penilaian selesai: {{count}} siswa."
+  },
+  "review": {
+    "back": "Kembali ke daftar",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "position": "{{index}} dari {{total}}",
+    "markChecked": "Tandai sudah dicek",
+    "checked": "Sudah dicek",
+    "editAnswer": "Ubah jawaban",
+    "saveAnswer": "Simpan jawaban",
+    "editClears": "Mengubah jawaban menghapus hasil penilaiannya; nilai ulang sesudahnya.",
+    "editConfirm": "Hasil penilaian siswa ini akan dihapus. Lanjutkan?",
+    "grade": "Nilai siswa ini",
+    "regrade": "Nilai ulang",
+    "regradeConfirm": "Hasil penilaian siswa ini, termasuk perubahan Anda, akan diganti hasil baru. Lanjutkan?",
+    "tooLong": "Jawaban ini terlalu panjang untuk dibaca AI sekaligus (lebih dari {{max}} karakter). Nilai sendiri, atau pendekkan jawabannya.",
+    "finalScoreNote": "Bisa diisi semua sekaligus lewat tombol Isi nilai akhir di daftar siswa."
+  },
+  "import": {
+    "title": "Impor jawaban dari Excel/CSV",
+    "desc": "Misalnya hasil unduhan Google Form (.xlsx atau .csv). Satu baris satu siswa; Anda memilih kolom nama dan kolom jawaban.",
+    "pick": "Pilih file",
+    "otherFile": "Pilih file lain",
+    "fileTypes": "Excel atau CSV",
+    "sheet": "Sheet",
+    "hasHeader": "Baris pertama berisi judul kolom",
+    "column": "Kolom",
+    "choose": "Pilih kolom…",
+    "none": "Tidak ada",
+    "fields": {
+      "name": "Nama siswa",
+      "nis": "NIS/NISN",
+      "number": "No. absen",
+      "answer": "Jawaban"
+    },
+    "moreRows_one": "… dan {{count}} baris lagi",
+    "moreRows_other": "… dan {{count}} baris lagi",
+    "summary": "{{added}} siswa baru, {{filled}} jawaban untuk siswa yang sudah ada di daftar.",
+    "empty": "Jawaban kosong (tidak akan dinilai): {{names}}",
+    "duplicates": "Nama muncul lebih dari sekali: {{names}}. Cek apakah siswa mengisi dua kali.",
+    "tooLong": "Jawaban terlalu panjang untuk AI: {{names}}",
+    "kept": "Sudah punya jawaban, tidak diubah: {{names}}",
+    "noName_one": "{{count}} baris tanpa nama dilewati.",
+    "noName_other": "{{count}} baris tanpa nama dilewati.",
+    "apply_one": "Masukkan {{count}} siswa",
+    "apply_other": "Masukkan {{count}} siswa",
+    "done_one": "{{count}} siswa dimasukkan.",
+    "done_other": "{{count}} siswa dimasukkan."
+  },
+  "classes": {
+    "title": "Daftar kelas",
+    "desc": "Nama dan NIS siswa satu kelas, untuk memulai tugas berikutnya. Jawaban tidak ikut disimpan.",
+    "empty": "Belum ada daftar kelas. Simpan dari tugas yang sudah berisi siswa.",
+    "count_one": "{{count}} siswa",
+    "count_other": "{{count}} siswa",
+    "name": "Nama kelas",
+    "namePlaceholder": "mis. VIII B",
+    "saveAs": "Simpan sebagai daftar kelas",
+    "saveNote": "Hanya nama dan NIS, bukan jawaban.",
+    "saved": "Daftar kelas {{name}} tersimpan.",
+    "startFrom": "Mulai dari daftar kelas",
+    "startFromDesc": "Siswa langsung masuk daftar; jawaban diisi lewat impor (dicocokkan dengan NIS atau nama) atau ditempel.",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "deleteConfirm": "Hapus daftar kelas {{name}}? Tugas yang sudah ada tidak berubah.",
+    "addStudent": "Tambah siswa",
+    "save": "Simpan"
+  },
+  "finalScore": {
+    "button": "Isi nilai akhir",
+    "title": "Rumus nilai akhir",
+    "desc": "Nilai akhir tetap keputusan Anda. Rumus ini hanya mengisinya untuk siswa yang semua kriterianya sudah dinilai, dan hasilnya tetap bisa diubah per siswa.",
+    "scale": "Nilai maksimal",
+    "roundingLabel": "Pembulatan",
+    "rounding": {
+      "round": "ke terdekat",
+      "floor": "ke bawah",
+      "ceil": "ke atas"
+    },
+    "decimalsLabel": "Desimal",
+    "decimals_zero": "tanpa desimal",
+    "decimals_one": "{{count}} angka desimal",
+    "decimals_other": "{{count}} angka desimal",
+    "formulaText": "jumlah skor ÷ skor maksimal × {{scale}}, dibulatkan {{rounding}}, {{decimals}}",
+    "overwrite_one": "Timpa juga {{count}} nilai yang sudah Anda ubah sendiri",
+    "overwrite_other": "Timpa juga {{count}} nilai yang sudah Anda ubah sendiri",
+    "nothing": "Belum ada siswa yang bisa diisi: semua kriteria harus sudah dinilai.",
+    "before": "Sekarang",
+    "after": "Jadi",
+    "apply_one": "Isi {{count}} nilai akhir",
+    "apply_other": "Isi {{count}} nilai akhir"
+  },
+  "taskExport": {
+    "button": "Ekspor rekap Excel",
+    "copySuggestions": "Salin semua saran",
+    "recapSheet": "Rekap",
+    "detailSheet": "Detail",
+    "no": "No",
+    "total": "Jumlah (maks {{max}})",
+    "students": "Jumlah siswa",
+    "models": "Model AI",
+    "on": "ya",
+    "off": "tidak",
+    "noFormula": "belum dipakai (nilai akhir diisi guru)",
+    "exportedAt": "Diekspor"
+  },
+  "cleanup": {
+    "title": "Hapus tugas lama",
+    "desc": "Tugas berisi jawaban dan nilai siswa, dan hanya disimpan di laptop ini.",
+    "manual": "Manual: tugas tetap ada sampai saya menghapusnya",
+    "after": "Otomatis: hapus tugas yang tidak dibuka selama {{days}} hari",
+    "note": "Tugas yang penilaiannya belum selesai tidak pernah dihapus otomatis. Sebelum menghapus, app selalu menampilkan daftarnya dulu.",
+    "dueTitle_one": "{{count}} tugas lama akan dihapus",
+    "dueTitle_other": "{{count}} tugas lama akan dihapus",
+    "dueDesc": "Tugas ini tidak dibuka selama lebih dari {{days}} hari. Simpan rekapnya dulu kalau masih perlu.",
+    "lastOpened": "terakhir dibuka {{date}}",
+    "saveFirst": "Simpan rekap dulu",
+    "savedRecap": "Rekap tersimpan",
+    "deleteNow_one": "Hapus {{count}} tugas",
+    "deleteNow_other": "Hapus {{count}} tugas",
+    "keep": "Batalkan, jangan hapus sekarang"
   }
 }

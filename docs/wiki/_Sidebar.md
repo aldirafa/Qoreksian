@@ -5,6 +5,7 @@
 - [Memasang Qoreksian](Memasang-Qoreksian)
 - [Memasang model AI](Memasang-Model-AI)
 - [Memeriksa jawaban](Memeriksa-Jawaban)
+- [Menilai satu kelas](Menilai-Satu-Kelas)
 - [Rubrik](Rubrik)
 - [Tanya jawab](Tanya-Jawab)
 

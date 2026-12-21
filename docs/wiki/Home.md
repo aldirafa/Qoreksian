@@ -4,7 +4,7 @@
 
 Prinsipnya: **AI memberi usulan, guru yang memutuskan.** Setiap usulan skor disertai alasan dan kutipan bukti dari jawaban siswa, dan semuanya bisa diubah guru.
 
-> **Status:** uji coba (Fase 2). Saat ini app bisa memeriksa **satu jawaban** dengan satu rubrik. Penilaian satu kelas sekaligus sedang dirancang (Fase 3).
+> **Status:** uji coba (Fase 3). App bisa memeriksa **satu jawaban** atau **satu kelas** sekaligus dengan satu rubrik. Pengisian template e-Rapor menyusul.
 
 ## Untuk guru
 

@@ -48,8 +48,20 @@ export function ErrorAlert({ error }: { error: ErrorInfo }) {
   );
 }
 
-/** Choose, read, draft or write the rubric, then check and edit it. */
-export function RubricSection({ engineReady }: { engineReady: boolean }) {
+/**
+ * Choose, read, draft or write the rubric, then check and edit it. `locked`: results
+ * were graded with this rubric, so it can no longer change. `forClass`: a class task,
+ * which always grades with a rubric.
+ */
+export function RubricSection({
+  engineReady,
+  locked,
+  forClass,
+}: {
+  engineReady: boolean;
+  locked?: boolean;
+  forClass?: boolean;
+}) {
   const { t } = useTranslation();
   const { settings, update, setRubric, job } = useGrading();
   const [error, setError] = useState<ErrorInfo>(null);
@@ -82,7 +94,8 @@ export function RubricSection({ engineReady }: { engineReady: boolean }) {
         rubric={settings.rubric}
         unsaved={settings.rubricUnsaved}
         run={settings.rubricRun}
-        disabled={busy}
+        disabled={busy || !!locked}
+        locked={!!locked}
         onChange={(r) => update({ rubric: r })}
         onSaved={(r) => setRubric(r, true, settings.rubricRun ?? undefined)}
         onClose={() => setRubric(null)}
@@ -94,7 +107,7 @@ export function RubricSection({ engineReady }: { engineReady: boolean }) {
       {rubricJob && <JobStatus job={rubricJob} />}
       {/* Stays mounted while the AI works, so pasted text survives a failed attempt. */}
       <div hidden={rubricJob !== null}>
-        <RubricSources engineReady={engineReady} onError={setError} />
+        <RubricSources engineReady={engineReady} onError={setError} forClass={forClass} />
       </div>
       <ErrorAlert error={error} />
     </div>
@@ -104,9 +117,11 @@ export function RubricSection({ engineReady }: { engineReady: boolean }) {
 function RubricSources({
   engineReady,
   onError,
+  forClass,
 }: {
   engineReady: boolean;
   onError: (e: ErrorInfo) => void;
+  forClass?: boolean;
 }) {
   const { t } = useTranslation();
   const { settings, update, setRubric, importRubricFile, importRubricText, draftRubric } =
@@ -196,8 +211,8 @@ function RubricSources({
         />
         <SourceButton
           icon={MessageSquareText}
-          title={t("noRubric.title")}
-          desc={t("noRubric.desc")}
+          title={t(forClass ? "noRubric.draft.name" : "noRubric.title")}
+          desc={t(forClass ? "noRubric.draft.summary" : "noRubric.desc")}
           active={panel === "none"}
           onClick={() => setPanel(panel === "none" ? null : "none")}
         />
@@ -255,16 +270,18 @@ function RubricSources({
               {t("noRubric.draft.action")}
             </Button>
           </ChoiceCard>
-          <ChoiceCard
-            name={t("noRubric.feedbackOnly.name")}
-            summary={t("noRubric.feedbackOnly.summary")}
-            benefits={t("noRubric.feedbackOnly.benefits")}
-            risks={t("noRubric.feedbackOnly.risks")}
-          >
-            <Button variant="outline" onClick={() => update({ mode: "feedbackOnly" })}>
-              {t("noRubric.feedbackOnly.action")}
-            </Button>
-          </ChoiceCard>
+          {!forClass && (
+            <ChoiceCard
+              name={t("noRubric.feedbackOnly.name")}
+              summary={t("noRubric.feedbackOnly.summary")}
+              benefits={t("noRubric.feedbackOnly.benefits")}
+              risks={t("noRubric.feedbackOnly.risks")}
+            >
+              <Button variant="outline" onClick={() => update({ mode: "feedbackOnly" })}>
+                {t("noRubric.feedbackOnly.action")}
+              </Button>
+            </ChoiceCard>
+          )}
         </div>
       )}
     </div>
@@ -356,6 +373,7 @@ function LoadedRubric({
   unsaved,
   run,
   disabled,
+  locked,
   onChange,
   onSaved,
   onClose,
@@ -364,6 +382,7 @@ function LoadedRubric({
   unsaved: boolean;
   run: RubricRun | null;
   disabled: boolean;
+  locked: boolean;
   onChange: (r: Rubric) => void;
   onSaved: (r: Rubric) => void;
   onClose: () => void;
@@ -386,7 +405,12 @@ function LoadedRubric({
   return (
     <div className="flex flex-col gap-4">
       {run && <RunNote run={run} />}
-      {unsaved && (
+      {locked && (
+        <Alert>
+          <AlertDescription>{t("rubric.locked")}</AlertDescription>
+        </Alert>
+      )}
+      {unsaved && !locked && (
         <Alert>
           <AlertDescription>{t("rubric.checkNotice")}</AlertDescription>
         </Alert>
@@ -404,7 +428,11 @@ function LoadedRubric({
           {t("rubric.summary", { count: rubric.criteria.length, max: rubricMax(rubric) })}
         </span>
         <div className="ml-auto flex gap-2">
-          <Button variant="outline" disabled={disabled || !unsaved} onClick={() => void save()}>
+          <Button
+            variant="outline"
+            disabled={(disabled && !locked) || !unsaved}
+            onClick={() => void save()}
+          >
             <Save />
             {unsaved ? t("rubric.save") : t("rubric.saved")}
           </Button>

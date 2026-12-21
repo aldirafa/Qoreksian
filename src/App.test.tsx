@@ -2,20 +2,14 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
-import { GradingProvider } from "./features/grading/session";
 import { setLanguage } from "./i18n";
-import { AppStateProvider } from "./lib/app-state";
-import { ThemeProvider } from "./lib/theme";
+import { AppProviders } from "./providers";
 
 function renderApp() {
   return render(
-    <ThemeProvider>
-      <AppStateProvider>
-        <GradingProvider>
-          <App />
-        </GradingProvider>
-      </AppStateProvider>
-    </ThemeProvider>,
+    <AppProviders>
+      <App />
+    </AppProviders>,
   );
 }
 

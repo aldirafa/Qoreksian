@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ClipboardCopy,
   FileSpreadsheet,
-  RotateCcw,
   SearchX,
 } from "lucide-react";
 import { useState } from "react";
@@ -26,12 +25,12 @@ import {
   type RubricCriterion,
 } from "./rubric";
 import { ErrorAlert } from "./rubric-section";
-import { type FeedbackResult, type GradeResult, type Result, useGrading } from "./session";
+import type { FeedbackResult, GradeResult, Result } from "./session";
 import { type Mark, segments } from "./text-match";
 
-export function ResultView({ result, running }: { result: Result; running: boolean }) {
+/** Copy the result as text, or save it as an Excel file. */
+export function CopyExportButtons({ result }: { result: Result }) {
   const { t } = useTranslation();
-  const { update, setResult } = useGrading();
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
   const [exported, setExported] = useState<string | null>(null);
@@ -46,7 +45,7 @@ export function ResultView({ result, running }: { result: Result; running: boole
     setError(null);
     const base = result.studentName.trim() || t("export.defaultName");
     const path = await saveDialog({
-      defaultPath: `${base.replace(/[\\/:*?"<>|]/g, "")}.xlsx`,
+      defaultPath: `${safeFileName(base)}.xlsx`,
       filters: [{ name: "Excel", extensions: ["xlsx"] }],
     });
     if (!path) return;
@@ -58,44 +57,68 @@ export function ResultView({ result, running }: { result: Result; running: boole
     }
   }
 
-  function next() {
-    setResult(null);
-    update({ answer: "", studentName: "" });
-    document.getElementById("answer")?.focus();
-  }
-
   return (
-    <div className="flex flex-col gap-6">
-      <AnswerWithMarks result={result} />
-      {result.keywords.length > 0 && <KeywordResults hits={result.keywords} />}
-      {result.kind === "rubric" ? (
-        <RubricResult result={result} running={running} />
-      ) : (
-        <FeedbackOnlyResult result={result} />
-      )}
-      {!running && (
-        // Stays at the bottom of the window while the teacher reads a long result.
-        <div className="sticky bottom-0 z-10 -mx-6 flex flex-col gap-2 border-t bg-card px-6 py-3">
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={() => void copy()}>
-              {copied ? <Check /> : <ClipboardCopy />}
-              {copied ? t("common.copied") : t("result.copy")}
-            </Button>
-            <Button variant="outline" onClick={() => void exportExcel()}>
-              <FileSpreadsheet />
-              {t("result.export")}
-            </Button>
-            <Button variant="ghost" onClick={next}>
-              <RotateCcw />
-              {t("result.next")}
-            </Button>
-          </div>
+    <>
+      <Button onClick={() => void copy()}>
+        {copied ? <Check /> : <ClipboardCopy />}
+        {copied ? t("common.copied") : t("result.copy")}
+      </Button>
+      <Button variant="outline" onClick={() => void exportExcel()}>
+        <FileSpreadsheet />
+        {t("result.export")}
+      </Button>
+      {(exported || error) && (
+        <div className="basis-full">
           {exported && (
             <p className="text-muted-foreground text-sm">
               {t("result.exported", { path: exported })}
             </p>
           )}
           <ErrorAlert error={error} />
+        </div>
+      )}
+    </>
+  );
+}
+
+export function safeFileName(name: string) {
+  return name.replace(/[\\/:*?"<>|]/g, "").trim() || "hasil";
+}
+
+/**
+ * A grading result the teacher can check and edit. `actions` stay at the bottom of the
+ * window while the teacher reads a long result.
+ */
+export function ResultView({
+  result,
+  running,
+  onChange,
+  actions,
+  finalScoreNote,
+}: {
+  result: Result;
+  running: boolean;
+  onChange: (r: Result) => void;
+  actions?: React.ReactNode;
+  finalScoreNote?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <AnswerWithMarks result={result} />
+      {result.keywords.length > 0 && <KeywordResults hits={result.keywords} />}
+      {result.kind === "rubric" ? (
+        <RubricResult
+          result={result}
+          running={running}
+          onChange={onChange}
+          finalScoreNote={finalScoreNote}
+        />
+      ) : (
+        <FeedbackOnlyResult result={result} onChange={onChange} />
+      )}
+      {!running && actions && (
+        <div className="sticky bottom-0 z-10 -mx-6 flex flex-wrap gap-2 border-t bg-card px-6 py-3">
+          {actions}
         </div>
       )}
     </div>
@@ -188,9 +211,18 @@ function KeywordResults({ hits }: { hits: KeywordHit[] }) {
   );
 }
 
-function RubricResult({ result, running }: { result: GradeResult; running: boolean }) {
+function RubricResult({
+  result,
+  running,
+  onChange,
+  finalScoreNote,
+}: {
+  result: GradeResult;
+  running: boolean;
+  onChange: (r: Result) => void;
+  finalScoreNote?: string;
+}) {
   const { t } = useTranslation();
-  const { setResult } = useGrading();
   const { total, max } = scoreSum(result);
   return (
     <div className="flex flex-col gap-4">
@@ -213,7 +245,21 @@ function RubricResult({ result, running }: { result: GradeResult; running: boole
               <p className="font-mono text-xs opacity-70">{g.error}</p>
             </div>
           );
-        return <CriterionCard key={c.id} criterion={c} grade={g} />;
+        return (
+          <CriterionCard
+            key={c.id}
+            criterion={c}
+            grade={g}
+            onChange={(patch) =>
+              onChange({
+                ...result,
+                criteria: result.criteria.map((x) =>
+                  x.criterionId === c.id && !("error" in x) ? { ...x, ...patch } : x,
+                ),
+              })
+            }
+          />
+        );
       })}
 
       {!running && (
@@ -231,15 +277,17 @@ function RubricResult({ result, running }: { result: GradeResult; running: boole
               className="w-28"
               value={result.finalScore}
               placeholder={t("result.finalScorePlaceholder")}
-              onChange={(e) => setResult({ ...result, finalScore: e.target.value })}
+              onChange={(e) => onChange({ ...result, finalScore: e.target.value })}
             />
-            <span className="text-muted-foreground text-xs">{t("result.finalScoreNote")}</span>
+            <span className="text-muted-foreground text-xs">
+              {finalScoreNote ?? t("result.finalScoreNote")}
+            </span>
           </label>
           <label className="flex flex-col gap-1">
             <span className="font-medium">{t("result.teacherNote")}</span>
             <Textarea
               value={result.teacherNote}
-              onChange={(e) => setResult({ ...result, teacherNote: e.target.value })}
+              onChange={(e) => onChange({ ...result, teacherNote: e.target.value })}
               className="bg-background"
             />
           </label>
@@ -252,15 +300,15 @@ function RubricResult({ result, running }: { result: GradeResult; running: boole
 function CriterionCard({
   criterion: c,
   grade: g,
+  onChange: set,
 }: {
   criterion: RubricCriterion;
   grade: CriterionGrade;
+  onChange: (patch: Partial<CriterionGrade>) => void;
 }) {
   const { t } = useTranslation();
-  const { updateGrade } = useGrading();
   const levels = levelsAscending(c);
   const edited = g.level !== g.ai.level || g.score !== g.ai.score;
-  const set = (patch: Partial<CriterionGrade>) => updateGrade(c.id, patch);
   const levelName = (n: number | null) => {
     if (n == null) return "";
     const l = levels[n - 1];
@@ -376,9 +424,14 @@ function EvidenceItem({ evidence: e }: { evidence: Evidence }) {
   );
 }
 
-function FeedbackOnlyResult({ result }: { result: FeedbackResult }) {
+function FeedbackOnlyResult({
+  result,
+  onChange,
+}: {
+  result: FeedbackResult;
+  onChange: (r: Result) => void;
+}) {
   const { t } = useTranslation();
-  const { setResult } = useGrading();
   return (
     <div className="flex flex-col gap-4 rounded-lg border p-4 text-sm">
       <p className="text-muted-foreground">{t("result.noScore")}</p>
@@ -398,7 +451,7 @@ function FeedbackOnlyResult({ result }: { result: FeedbackResult }) {
         <span className="font-medium">{t("result.suggestionForStudent")}</span>
         <Textarea
           value={result.suggestion}
-          onChange={(e) => setResult({ ...result, suggestion: e.target.value })}
+          onChange={(e) => onChange({ ...result, suggestion: e.target.value })}
         />
       </label>
     </div>

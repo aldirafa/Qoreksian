@@ -7,10 +7,12 @@ import {
   type ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { aiLock } from "@/lib/ai-lock";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import { type AddressChoice, type FeedbackStyle, preferences } from "@/lib/preferences";
@@ -26,6 +28,7 @@ import {
 } from "./grade";
 import type { GradingContext } from "./prompts";
 import type { Rubric } from "./rubric";
+import { recordCriterionTime, speedKey } from "./speed";
 
 export type Settings = {
   question: string;
@@ -115,7 +118,7 @@ type Grading = {
 
 const Ctx = createContext<Grading | null>(null);
 
-function initialSettings(): Settings {
+function initialSettings(init?: Partial<Settings>): Settings {
   return {
     question: "",
     essayLanguage: preferences.essayLanguage(),
@@ -131,6 +134,7 @@ function initialSettings(): Settings {
     customAddress: preferences.customAddress(),
     keywords: [],
     consistency: preferences.consistency(),
+    ...init,
   };
 }
 
@@ -144,8 +148,20 @@ function remember(patch: Partial<Settings>) {
   if (patch.consistency !== undefined) preferences.setConsistency(patch.consistency);
 }
 
-export function GradingProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<Settings>(initialSettings);
+/**
+ * `initial` and `onChange` let a class task reuse the question, rubric and options
+ * sections with its own settings.
+ */
+export function GradingProvider({
+  children,
+  initial,
+  onChange,
+}: {
+  children: ReactNode;
+  initial?: Partial<Settings>;
+  onChange?: (s: Settings) => void;
+}) {
+  const [settings, setSettings] = useState<Settings>(() => initialSettings(initial));
   const [job, setJob] = useState<Job | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const cancelled = useRef(false);
@@ -155,6 +171,13 @@ export function GradingProvider({ children }: { children: ReactNode }) {
   // The latest settings, for async work started from an older render.
   const latest = useRef(settings);
   latest.current = settings;
+  const changed = useRef(onChange);
+  changed.current = onChange;
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) first.current = false;
+    else changed.current?.(settings);
+  }, [settings]);
 
   const update = useCallback((patch: Partial<Settings>) => {
     remember(patch);
@@ -177,13 +200,16 @@ export function GradingProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  const guard = useCallback(async (first: Job, work: () => Promise<void>) => {
+  const guard = useCallback(async (firstJob: Job, work: () => Promise<void>) => {
+    // A class is being graded: the page says so and keeps its buttons off.
+    if (!aiLock.take("single")) return;
     cancelled.current = false;
-    setJob(first);
+    setJob(firstJob);
     try {
       await work();
     } finally {
       setJob(null);
+      aiLock.release("single");
     }
   }, []);
 
@@ -239,6 +265,8 @@ export function GradingProvider({ children }: { children: ReactNode }) {
     const snapshot = { question: s.question, answer: s.answer, studentName: s.studentName };
     const keywords = s.keywords.filter((k) => k.trim());
     const started = Date.now();
+    let last = started;
+    const key = speedKey(modelId.current, s.style, s.consistency);
     const runInfo = (): GradeRun => ({
       ms: Date.now() - started,
       modelId: modelId.current,
@@ -281,8 +309,12 @@ export function GradingProvider({ children }: { children: ReactNode }) {
           keywords,
           consistency: s.consistency,
           onProgress: (p) => setJob({ kind: "grade", ...p }),
-          onCriterion: (g) =>
-            setResult((r) => (r?.kind === "rubric" ? { ...r, criteria: [...r.criteria, g] } : r)),
+          onCriterion: (g) => {
+            const now = Date.now();
+            if (!("error" in g)) recordCriterionTime(key, now - last);
+            last = now;
+            setResult((r) => (r?.kind === "rubric" ? { ...r, criteria: [...r.criteria, g] } : r));
+          },
           isCancelled: () => cancelled.current,
         });
         setResult((r) =>

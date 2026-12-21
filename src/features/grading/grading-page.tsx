@@ -1,4 +1,4 @@
-import { Loader2, Play, Power } from "lucide-react";
+import { Loader2, Play, Power, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -6,12 +6,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { EngineStateBadge, GpuCheckNote } from "@/features/models/engine-card";
+import { useAiOwner } from "@/lib/ai-lock";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import { preferences } from "@/lib/preferences";
 import { describeGradingError, JobStatus, RunNote } from "./job-status";
 import { LanguageInput, OptionsSection } from "./options-section";
-import { ResultView } from "./result-view";
+import { CopyExportButtons, ResultView } from "./result-view";
 import { rubricProblems } from "./rubric";
 import { ErrorAlert, RubricSection } from "./rubric-section";
 import { useGrading } from "./session";
@@ -24,7 +25,9 @@ function wordCount(text: string) {
 export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
   const { t } = useTranslation();
   const { engine, refreshEngine } = useAppState();
-  const { settings, update, job, result, run } = useGrading();
+  const { settings, update, job, result, setResult, run } = useGrading();
+  const aiOwner = useAiOwner();
+  const queueRunning = aiOwner === "queue";
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
   const ready = engine?.state === "ready";
   const busy = job !== null;
@@ -58,7 +61,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
   const rubricOk =
     settings.mode === "feedbackOnly" ||
     (settings.rubric !== null && rubricProblems(settings.rubric).length === 0);
-  const canRun = ready && !busy && rubricOk && settings.answer.trim().length > 0;
+  const canRun = ready && !busy && !queueRunning && rubricOk && settings.answer.trim().length > 0;
 
   async function start() {
     setError(null);
@@ -99,7 +102,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
       </Step>
 
       <Step n={2} title={t("rubric.title")} desc={t("rubric.desc")}>
-        <RubricSection engineReady={ready} />
+        <RubricSection engineReady={ready && !queueRunning} />
       </Step>
 
       <Step ref={answerRef} n={3} title={t("answer.title")} desc={t("answer.desc")}>
@@ -148,9 +151,11 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
               <span className="text-muted-foreground text-sm">
                 {!ready
                   ? t("grading.needEngine")
-                  : !rubricOk
-                    ? t("grading.needRubric")
-                    : t("grading.needAnswer")}
+                  : queueRunning
+                    ? t("grading.queueRunning")
+                    : !rubricOk
+                      ? t("grading.needRubric")
+                      : t("grading.needAnswer")}
               </span>
             )}
           </div>
@@ -166,7 +171,27 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
             {result.run && !grading && <RunNote run={result.run} />}
           </CardHeader>
           <CardContent>
-            <ResultView result={result} running={gradingJob !== null} />
+            <ResultView
+              result={result}
+              running={gradingJob !== null}
+              onChange={setResult}
+              actions={
+                <>
+                  <CopyExportButtons result={result} />
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setResult(null);
+                      update({ answer: "", studentName: "" });
+                      document.getElementById("answer")?.focus();
+                    }}
+                  >
+                    <RotateCcw />
+                    {t("result.next")}
+                  </Button>
+                </>
+              }
+            />
           </CardContent>
         </Card>
       )}
@@ -174,7 +199,7 @@ export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
   );
 }
 
-function Step({
+export function Step({
   n,
   title,
   desc,
@@ -204,7 +229,7 @@ function Step({
 }
 
 /** Starts the AI engine from here, so the teacher need not visit the models page. */
-function EngineNeeded({ onGoToModels }: { onGoToModels: () => void }) {
+export function EngineNeeded({ onGoToModels }: { onGoToModels: () => void }) {
   const { t } = useTranslation();
   const { models, engine, hardware, setEngine, refreshEngine } = useAppState();
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
@@ -218,8 +243,21 @@ function EngineNeeded({ onGoToModels }: { onGoToModels: () => void }) {
   async function start() {
     if (!model) return;
     setError(null);
+    const mode = preferences.acceleratorMode();
+    // engine_start returns only once the model is loaded: show "starting" meanwhile.
+    setEngine({
+      state: "starting",
+      modelId: model.spec.id,
+      loadMs: null,
+      memoryBytes: null,
+      accelerator: { backend: null, device: null, memoryMib: null },
+      mode,
+      onGpu: false,
+      gpuCheck: null,
+      error: null,
+    });
     try {
-      setEngine(await api.engineStart(model.spec.id, preferences.acceleratorMode()));
+      setEngine(await api.engineStart(model.spec.id, mode));
     } catch (e) {
       setError(describeGradingError(t, e));
       await refreshEngine();
