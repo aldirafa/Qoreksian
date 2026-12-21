@@ -2,7 +2,7 @@
 
 Aplikasi desktop untuk membantu guru **menilai jawaban esai berdasarkan rubrik**, dengan AI yang berjalan **offline** di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
 
-> **Status:** uji coba (Fase 2). App bisa memeriksa **satu jawaban** esai dengan rubrik guru: baca rubrik dari Word/Excel/PDF, usulan level, skor, alasan, dan saran per kriteria, lalu salin atau ekspor ke Excel. Penilaian satu kelas sedang dirancang (Fase 3). Lihat [rencana pengembangan](docs/PLAN.md).
+> **Status:** uji coba (Fase 2). App bisa memeriksa **satu jawaban** esai dengan rubrik guru: baca rubrik dari Word/Excel/PDF, usulan level, skor, alasan, dan saran per kriteria, lalu salin atau ekspor ke Excel. Fase 3 menambah **penilaian satu kelas**: impor jawaban dari Excel/CSV, antrian yang bisa dijeda dan dilanjutkan, rekap, nilai akhir dengan rumus, dan ekspor rekap Excel. Pengisian template e-Rapor menyusul. Lihat [rencana pengembangan](docs/PLAN.md).
 >
 > **Panduan guru dan pengembang:** [wiki](https://github.com/aldirafa/qoreksian/wiki). Sumbernya ada di [`docs/wiki/`](docs/wiki) dan disalin ke wiki otomatis saat `main` berubah.
 

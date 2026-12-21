@@ -1,6 +1,6 @@
 # Memeriksa jawaban
 
-Buka menu **Periksa jawaban**. Saat ini app memeriksa **satu jawaban** dengan satu soal dan satu rubrik. Pastikan mesin AI sudah menyala (lihat [Memasang model AI](Memasang-Model-AI)).
+Buka menu **Periksa jawaban**. Halaman ini memeriksa **satu jawaban** dengan satu soal dan satu rubrik. Untuk satu kelas sekaligus, lihat [Menilai satu kelas](Menilai-Satu-Kelas). Pastikan mesin AI sudah menyala (lihat [Memasang model AI](Memasang-Model-AI)).
 
 ## 1. Soal
 

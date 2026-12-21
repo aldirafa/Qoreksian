@@ -1,4 +1,4 @@
-import { ClipboardCheck, ShieldCheck, Sparkles } from "lucide-react";
+import { ClipboardCheck, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,11 @@ import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
 export function HomePage({
   onGoToModels,
   onGoToGrading,
+  onGoToTasks,
 }: {
   onGoToModels: () => void;
   onGoToGrading: () => void;
+  onGoToTasks: () => void;
 }) {
   const { t } = useTranslation();
   const { models, engine } = useAppState();
@@ -56,6 +58,23 @@ export function HomePage({
           </CardHeader>
           <CardContent>
             <Button onClick={onGoToGrading}>{t("home.gradeAction")}</Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {desktop && !needsModel && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="size-5" aria-hidden />
+              {t("home.classTitle")}
+            </CardTitle>
+            <CardDescription>{t("home.classDesc")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="outline" onClick={onGoToTasks}>
+              {t("home.classAction")}
+            </Button>
           </CardContent>
         </Card>
       )}

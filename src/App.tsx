@@ -1,4 +1,12 @@
-import { ClipboardCheck, Gauge, GraduationCap, Home, ListChecks, Sparkles } from "lucide-react";
+import {
+  ClipboardCheck,
+  Gauge,
+  GraduationCap,
+  Home,
+  ListChecks,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageSelect } from "@/components/language-select";
@@ -9,14 +17,18 @@ import { GradingPage } from "@/features/grading/grading-page";
 import { RubricsPage } from "@/features/grading/rubrics-page";
 import { HomePage } from "@/features/home/home-page";
 import { ModelsPage } from "@/features/models/models-page";
+import { CleanupNotice } from "@/features/tasks/cleanup-notice";
+import { useQueue } from "@/features/tasks/queue";
+import { TasksPage } from "@/features/tasks/tasks-page";
 import { inDesktop } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 
-export type Page = "home" | "grading" | "rubrics" | "models" | "benchmark";
+export type Page = "home" | "grading" | "tasks" | "rubrics" | "models" | "benchmark";
 
 const NAV: { page: Page; icon: typeof Home }[] = [
   { page: "home", icon: Home },
   { page: "grading", icon: ClipboardCheck },
+  { page: "tasks", icon: Users },
   { page: "rubrics", icon: ListChecks },
   { page: "models", icon: Sparkles },
   { page: "benchmark", icon: Gauge },
@@ -26,6 +38,7 @@ export default function App() {
   const { t } = useTranslation();
   const [page, setPage] = useState<Page>("home");
   const desktop = inDesktop();
+  const { running } = useQueue();
 
   return (
     <div className="flex h-dvh flex-col">
@@ -55,12 +68,20 @@ export default function App() {
             >
               <Icon className="size-4" aria-hidden />
               {t(`nav.${p}`)}
+              {p === "tasks" && running && (
+                <span
+                  className="ml-auto size-2 animate-pulse rounded-full bg-primary"
+                  role="img"
+                  aria-label={t("tasks.running")}
+                />
+              )}
             </button>
           ))}
         </nav>
 
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
+            {desktop && <CleanupNotice />}
             {page !== "home" && !desktop ? (
               <Alert>
                 <AlertDescription>{t("common.desktopOnly")}</AlertDescription>
@@ -69,9 +90,12 @@ export default function App() {
               <HomePage
                 onGoToModels={() => setPage("models")}
                 onGoToGrading={() => setPage("grading")}
+                onGoToTasks={() => setPage("tasks")}
               />
             ) : page === "grading" ? (
               <GradingPage onGoToModels={() => setPage("models")} />
+            ) : page === "tasks" ? (
+              <TasksPage onGoToModels={() => setPage("models")} />
             ) : page === "rubrics" ? (
               <RubricsPage onUse={() => setPage("grading")} />
             ) : page === "models" ? (

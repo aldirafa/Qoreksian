@@ -14,7 +14,25 @@ const KEYS = {
   essayLanguage: "qoreksian.essayLanguage",
   feedbackLanguage: "qoreksian.feedbackLanguage",
   consistency: "qoreksian.consistency",
+  taskCleanup: "qoreksian.taskCleanup",
+  importColumns: "qoreksian.importColumns",
+  speed: "qoreksian.secondsPerCriterion",
 } as const;
+
+/** Delete class tasks not opened for this many days, or never ("manual"). */
+export type TaskCleanup = "manual" | "30" | "90" | "180";
+
+/** Column headings the teacher picked last time an answer file was imported. */
+export type ImportColumns = { name?: string; nis?: string; number?: string; answer?: string };
+
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 function readText(key: string, fallback: string): string {
   try {
@@ -56,4 +74,11 @@ export const preferences = {
   setFeedbackLanguage: (s: string) => write(KEYS.feedbackLanguage, s),
   consistency: () => readText(KEYS.consistency, "0") === "1",
   setConsistency: (on: boolean) => write(KEYS.consistency, on ? "1" : "0"),
+  taskCleanup: () => read<TaskCleanup>(KEYS.taskCleanup, ["manual", "30", "90", "180"], "manual"),
+  setTaskCleanup: (c: TaskCleanup) => write(KEYS.taskCleanup, c),
+  importColumns: () => readJson<ImportColumns>(KEYS.importColumns, {}),
+  setImportColumns: (c: ImportColumns) => write(KEYS.importColumns, JSON.stringify(c)),
+  /** Measured seconds per graded criterion, keyed by model, style and consistency. */
+  speeds: () => readJson<Record<string, number>>(KEYS.speed, {}),
+  setSpeeds: (s: Record<string, number>) => write(KEYS.speed, JSON.stringify(s)),
 };

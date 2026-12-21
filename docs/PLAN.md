@@ -1,6 +1,6 @@
 # Qoreksian: Rencana Pengembangan
 
-> Status: **Fase 2 selesai** (periksa satu jawaban dengan rubrik). Berikutnya: tes Fase 2 di Windows dan Mac, lalu **Fase 3: penilaian satu kelas** (rancangan di §8).
+> Status: **Fase 3 dikerjakan** (penilaian satu kelas, §8), kecuali isi template e-Rapor (§8.5.1) yang menunggu format asli dari guru. Berikutnya: tes Fase 3 di Windows dan Mac.
 >
 > Keputusan yang sudah diambil:
 > - Dua cara memasang model: **download dari Hugging Face** atau **import dari flashdisk**; dan dua pilihan model: **Ringan** dan **Standar** (§4). Model tidak ditaruh di GitHub Releases.
@@ -196,9 +196,9 @@ Kesimpulan:
 - Untuk jawaban perbatasan, **cek konsistensi** adalah alat yang tepat: kriteria yang hasilnya berubah-ubah akan ditandai.
 - Qwen kadang menulis karakter Cina nyasar di akhir alasan (misalnya "dengan阐"). Kalimat yang tidak selesai kini dibuang otomatis.
 
-## 8. Penilaian satu kelas (Fase 3, rancangan)
+## 8. Penilaian satu kelas (Fase 3)
 
-> **Status: rancangan, belum dikerjakan.** Keputusan dari review pertama sudah dimasukkan (§8.7).
+> **Status: dikerjakan, kecuali §8.5.1 (template e-Rapor).** Keputusan review ada di §8.7. Panduan guru: [Menilai satu kelas](wiki/Menilai-Satu-Kelas.md).
 
 Yang sudah diputuskan:
 
@@ -274,6 +274,8 @@ Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **dit
 
 **Yang akan diukur di awal Fase 3:** urutan penilaian. llama-server memakai ulang awalan prompt yang sama (system prompt + kriteria) dari pemanggilan sebelumnya. Menilai per kriteria (semua siswa untuk kriteria 1, lalu kriteria 2) bisa lebih cepat, tapi hasil per siswa baru lengkap di akhir. Menilai per siswa lebih enak dilihat. Kalau selisihnya kecil, pilih per siswa.
 
+**Hasil pengukuran** (CPU, model Ringan, 3 siswa × 2 kriteria, putaran kedua supaya cache sama): per siswa 184,7 detik, per kriteria 188,5 detik. Pemrosesan prompt (±2.900 token, ±29 detik) sama untuk keduanya, karena awalan yang dipakai ulang hanya system prompt. Jadi app menilai **per siswa**.
+
 ### 8.4 Rekap dan review
 
 - **Tabel rekap:** satu baris per siswa: nama, NIS, skor tiap kriteria, jumlah skor, nilai akhir, dan status.
@@ -335,6 +337,8 @@ Teknis: menyalin template sambil hanya mengganti nilai sel lebih aman dilakukan 
 7. Pengaturan hapus tugas (manual/otomatis) dan daftar kelas.
 8. Isi template e-Rapor (template tiruan dulu, lalu uji dengan format asli).
 9. Ukur waktu satu kelas di Mac dan Windows.
+
+Langkah 1–7 sudah dikerjakan. Langkah 8 menunggu format asli; langkah 9 menunggu tes di laptop guru.
 
 ### 8.7 Keputusan review
 

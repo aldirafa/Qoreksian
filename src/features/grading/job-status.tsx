@@ -73,5 +73,5 @@ export function RunNote({ run }: { run: RubricRun | GradeRun }) {
     parts.push(t(`feedback.${run.style}.name`));
     if (run.consistency) parts.push(t("options.consistency"));
   }
-  return <p className="text-muted-foreground text-sm">{parts.join(" · ")}</p>;
+  return <span className="text-muted-foreground text-sm">{parts.join(" · ")}</span>;
 }

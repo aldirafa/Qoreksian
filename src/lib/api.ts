@@ -152,6 +152,14 @@ export const api = {
   rubricsList: <T>() => invoke<T[]>("rubrics_list"),
   rubricSave: <T>(rubric: T) => invoke<T>("rubric_save", { rubric }),
   rubricDelete: (id: string) => invoke<void>("rubric_delete", { id }),
+  tasksList: <T>() => invoke<T[]>("tasks_list"),
+  taskSave: <T>(task: T) => invoke<T>("task_save", { task }),
+  taskDelete: (id: string) => invoke<void>("task_delete", { id }),
+  classesList: <T>() => invoke<T[]>("classes_list"),
+  classSave: <T>(cls: T) => invoke<T>("class_save", { class: cls }),
+  classDelete: (id: string) => invoke<void>("class_delete", { id }),
+  sheetRows: (path: string) => invoke<SheetRows[]>("sheet_rows", { path }),
+  keepAwake: (on: boolean) => invoke<boolean>("keep_awake", { on }),
   exportXlsx: (path: string, sheets: ExportSheet[]) =>
     invoke<void>("export_xlsx", { path, sheets }),
 };
@@ -161,3 +169,6 @@ export type ExportSheet = {
   columns: { header: string; width?: number }[];
   rows: (string | number | null)[][];
 };
+
+/** Rows of one sheet of a spreadsheet or CSV file, as text cells. */
+export type SheetRows = { name: string; rows: string[][] };

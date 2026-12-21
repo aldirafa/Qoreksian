@@ -59,12 +59,13 @@ export function LanguageInput({
 
 const ADDRESS: AddressChoice[] = ["nama", "kamu", "anda", "custom"];
 
-export function OptionsSection() {
+/** `forClass`: the options of a class task, where each student has their own name. */
+export function OptionsSection({ disabled, forClass }: { disabled?: boolean; forClass?: boolean }) {
   const { t } = useTranslation();
   const { settings, update, job } = useGrading();
   const grading = job?.kind === "grade" || job?.kind === "feedback";
   return (
-    <fieldset className="flex flex-col gap-6" disabled={grading}>
+    <fieldset className="flex flex-col gap-6" disabled={grading || disabled}>
       <FeedbackStylePicker value={settings.style} onChange={(style) => update({ style })} />
 
       <div className="flex flex-col gap-2">
@@ -94,8 +95,11 @@ export function OptionsSection() {
           )}
         </div>
         <p className="text-muted-foreground text-xs">
-          {t("options.addressPreview", { word: addressFor(settings) })}
-          {settings.address === "nama" &&
+          {forClass && settings.address === "nama"
+            ? t("options.addressEachName")
+            : t("options.addressPreview", { word: addressFor(settings) })}
+          {!forClass &&
+            settings.address === "nama" &&
             !settings.studentName.trim() &&
             ` ${t("options.noNameYet")}`}
         </p>

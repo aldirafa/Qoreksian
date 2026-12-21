@@ -4,9 +4,11 @@ mod engine;
 mod error;
 mod export;
 mod hardware;
+mod keep_awake;
 mod llm;
 mod models;
-mod rubrics;
+mod sheets;
+mod store;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -19,9 +21,16 @@ use crate::catalog::FileRole;
 use crate::engine::{AcceleratorMode, Engine, EngineStatus};
 use crate::error::{AppError, Result};
 use crate::hardware::HardwareInfo;
+use crate::keep_awake::KeepAwake;
 use crate::llm::{ChatEvent, ChatRequest, ChatResult};
 use crate::models::{ImportedFile, ModelEntry, ModelStore, TransferEvent};
-use crate::rubrics::RubricStore;
+use crate::sheets::SheetRows;
+use crate::store::JsonStore;
+
+/// Saved rubrics, class tasks and class lists: one store each.
+struct Rubrics(JsonStore);
+struct Tasks(JsonStore);
+struct Classes(JsonStore);
 
 #[derive(Debug, Serialize)]
 pub struct AppInfo {
@@ -229,21 +238,62 @@ async fn document_text(path: String) -> Result<String> {
 }
 
 #[tauri::command]
-fn rubrics_list(store: State<'_, RubricStore>) -> Vec<serde_json::Value> {
-    store.list()
+fn rubrics_list(store: State<'_, Rubrics>) -> Vec<serde_json::Value> {
+    store.0.list()
 }
 
 #[tauri::command]
-fn rubric_save(
-    rubric: serde_json::Value,
-    store: State<'_, RubricStore>,
-) -> Result<serde_json::Value> {
-    store.save(rubric)
+fn rubric_save(rubric: serde_json::Value, store: State<'_, Rubrics>) -> Result<serde_json::Value> {
+    store.0.save(rubric)
 }
 
 #[tauri::command]
-fn rubric_delete(id: String, store: State<'_, RubricStore>) -> Result<()> {
-    store.delete(&id)
+fn rubric_delete(id: String, store: State<'_, Rubrics>) -> Result<()> {
+    store.0.delete(&id)
+}
+
+#[tauri::command]
+fn tasks_list(store: State<'_, Tasks>) -> Vec<serde_json::Value> {
+    store.0.list()
+}
+
+#[tauri::command]
+fn task_save(task: serde_json::Value, store: State<'_, Tasks>) -> Result<serde_json::Value> {
+    store.0.save(task)
+}
+
+#[tauri::command]
+fn task_delete(id: String, store: State<'_, Tasks>) -> Result<()> {
+    store.0.delete(&id)
+}
+
+#[tauri::command]
+fn classes_list(store: State<'_, Classes>) -> Vec<serde_json::Value> {
+    store.0.list()
+}
+
+#[tauri::command]
+fn class_save(class: serde_json::Value, store: State<'_, Classes>) -> Result<serde_json::Value> {
+    store.0.save(class)
+}
+
+#[tauri::command]
+fn class_delete(id: String, store: State<'_, Classes>) -> Result<()> {
+    store.0.delete(&id)
+}
+
+/// Cells of every row of a spreadsheet or CSV file of students' answers.
+#[tauri::command]
+async fn sheet_rows(path: String) -> Result<Vec<SheetRows>> {
+    tauri::async_runtime::spawn_blocking(move || sheets::read_rows(std::path::Path::new(&path)))
+        .await
+        .map_err(|e| AppError::Engine(e.to_string()))?
+}
+
+/// Keeps the laptop awake while a class is graded. Returns whether it worked.
+#[tauri::command]
+fn keep_awake(on: bool, state: State<'_, KeepAwake>) -> bool {
+    state.set(on)
 }
 
 #[tauri::command]
@@ -288,7 +338,10 @@ pub fn run() {
                 data.join("gpu-checks.json"),
             ));
             app.manage(ChatCancel::default());
-            app.manage(RubricStore::new(data.join("rubrics")));
+            app.manage(Rubrics(JsonStore::new(data.join("rubrics"))));
+            app.manage(Tasks(JsonStore::new(data.join("tasks"))));
+            app.manage(Classes(JsonStore::new(data.join("classes"))));
+            app.manage(KeepAwake::default());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -311,6 +364,14 @@ pub fn run() {
             rubrics_list,
             rubric_save,
             rubric_delete,
+            tasks_list,
+            task_save,
+            task_delete,
+            classes_list,
+            class_save,
+            class_delete,
+            sheet_rows,
+            keep_awake,
             export_xlsx,
         ])
         .build(tauri::generate_context!())
@@ -318,6 +379,7 @@ pub fn run() {
         .run(|app, event| {
             if let tauri::RunEvent::Exit = event {
                 app.state::<Engine>().kill_now();
+                app.state::<KeepAwake>().set(false);
             }
         });
 }

@@ -8,7 +8,8 @@
     "models": "AI model",
     "benchmark": "Speed test",
     "grading": "Grade an answer",
-    "rubrics": "Saved rubrics"
+    "rubrics": "Saved rubrics",
+    "tasks": "Class tasks"
   },
   "settings": {
     "language": "Display language",
@@ -27,7 +28,7 @@
   },
   "home": {
     "status_title": "App status",
-    "status_desc": "Early version (Phase 2): grade one essay answer against a rubric.",
+    "status_desc": "Test version (Phase 3): grade one answer or a whole class against a rubric.",
     "version": "Version",
     "platform": "System",
     "runtime": "Mode",
@@ -40,7 +41,10 @@
     "engine": "AI engine",
     "gradeTitle": "Grade an essay answer",
     "gradeDesc": "Enter the question, rubric and the student's answer. The AI suggests a level, score, reasoning and feedback; you decide.",
-    "gradeAction": "Start grading"
+    "gradeAction": "Start grading",
+    "classTitle": "Grade a whole class",
+    "classDesc": "Import a class's answers from Excel/CSV, let the AI grade them one by one, then review and export the recap.",
+    "classAction": "Open class tasks"
   },
   "hardware": {
     "title": "This laptop",
@@ -190,7 +194,8 @@
     "needEngine": "Start the AI engine first.",
     "needRubric": "Complete the rubric first (step 2).",
     "needAnswer": "Paste the student's answer first (step 3).",
-    "engineOff": "The AI engine is off. Start the {{model}} model to begin grading."
+    "engineOff": "The AI engine is off. Start the {{model}} model to begin grading.",
+    "queueRunning": "Please wait: the AI is grading a class task."
   },
   "question": {
     "title": "Question",
@@ -241,7 +246,8 @@
       "noScore": "A criterion has neither levels nor a maximum score.",
       "emptyLevel": "A level is still empty.",
       "badRange": "A level's lowest score is above its highest score."
-    }
+    },
+    "locked": "The rubric is locked because students were already graded with it. For another rubric, make a new task."
   },
   "noRubric": {
     "title": "No rubric",
@@ -298,7 +304,8 @@
     "keywordRemove": "Remove keyword {{keyword}}",
     "consistency": "Consistency check",
     "consistencyDesc": "Each criterion is graded twice in different ways. If the results differ, the criterion is flagged for you to check.",
-    "consistencyRisk": "Grading takes about 2× as long."
+    "consistencyRisk": "Grading takes about 2× as long.",
+    "addressEachName": "Suggestions will address each student by name."
   },
   "job": {
     "readFile": "Reading the file…",
@@ -379,5 +386,220 @@
     "delete": "Delete",
     "deleteConfirm": "Delete the rubric “{{name}}”?",
     "savedAt": "saved {{date}}"
+  },
+  "tasks": {
+    "title": "Class tasks",
+    "desc": "One question and one rubric for a whole class. The AI grades the answers one by one; you check the results.",
+    "new": "New task",
+    "fromGrading": "Use the question, rubric and options from the Grade an answer page ({{name}})",
+    "empty": "No tasks yet.",
+    "untitled": "Untitled task",
+    "name": "Task name",
+    "namePlaceholder": "Task name, e.g. Social studies essay 8B",
+    "all": "All tasks",
+    "open": "Open",
+    "delete": "Delete",
+    "deleteConfirm": "Delete the task \"{{name}}\" with all its answers and scores? Export the recap first if you still need it.",
+    "running": "grading",
+    "paused": "paused",
+    "summary_one": "{{count}} student · {{graded}} graded",
+    "summary_other": "{{count}} students · {{graded}} graded",
+    "needsCheck_one": "{{count}} to check",
+    "needsCheck_other": "{{count}} to check",
+    "changed": "changed {{date}}",
+    "tabs": {
+      "setup": "Question & rubric",
+      "students_one": "Students & scores ({{count}})",
+      "students_other": "Students & scores ({{count}})"
+    },
+    "questionDesc": "The question the students answered. The AI reads it to understand the answers.",
+    "optionsLater": "Changed options apply to students graded after the change.",
+    "toStudents": "Go to students & scores"
+  },
+  "students": {
+    "name": "Student name",
+    "nis": "Student ID",
+    "number": "Roll no.",
+    "status": "Status",
+    "total": "Total",
+    "actions": "Actions",
+    "import": "Import from Excel/CSV",
+    "add": "Paste answers",
+    "addTitle": "Paste answers one at a time",
+    "addNext": "Add and continue",
+    "added": "{{name}} added.",
+    "close": "Close",
+    "replaceAnswer": "{{name}} already has an answer. It (and its result) will be replaced.",
+    "delete": "Delete {{name}}",
+    "deleteConfirm": "Remove {{name}} from this task, with their answer and scores?",
+    "filters": {
+      "all_one": "All ({{count}})",
+      "all_other": "All ({{count}})",
+      "needsCheck_one": "To check ({{count}})",
+      "needsCheck_other": "To check ({{count}})",
+      "pending_one": "Not graded ({{count}})",
+      "pending_other": "Not graded ({{count}})"
+    },
+    "statuses": {
+      "empty": "empty answer",
+      "tooLong": "too long",
+      "pending": "not graded",
+      "grading": "grading",
+      "needsCheck": "to check",
+      "done": "done",
+      "checked": "checked by teacher"
+    }
+  },
+  "queue": {
+    "start_one": "Grade {{count}} student not yet graded",
+    "start_other": "Grade {{count}} students not yet graded",
+    "allDone": "Every answer is graded.",
+    "estimate_one": "About {{time}} for {{count}} criterion, from this laptop's speed.",
+    "estimate_other": "About {{time}} for {{count}} criteria, from this laptop's speed.",
+    "estimateRough_one": "Roughly {{time}} for {{count}} criterion; more accurate after the first student.",
+    "estimateRough_other": "Roughly {{time}} for {{count}} criteria; more accurate after the first student.",
+    "leaveIt": "You can leave it running; the laptop is kept awake.",
+    "grading": "Grading {{name}} ({{index}} of {{total}})",
+    "progress": "Class grading progress",
+    "elapsed": "{{time}} so far",
+    "left": "about {{time}} left",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stopping": {
+      "pause": "Pausing…",
+      "stop": "Stopping…"
+    },
+    "paused_one": "Grading paused: {{count}} student left.",
+    "paused_other": "Grading paused: {{count}} students left.",
+    "pausedByError": "Grading stopped because of a problem. Results so far are kept; press Resume to try again.",
+    "needRubric": "Complete the rubric first, on the Question & rubric tab.",
+    "aiBusy": "Please wait: the AI is busy on the Grade an answer page.",
+    "otherTask": "Another task is being graded: {{name}}. One task is graded at a time.",
+    "openOther": "Open the task being graded",
+    "maySleep": "This laptop could not be kept awake. Set it not to sleep while plugged in, or touch it now and then.",
+    "noStudents": "Add students' answers first: import from Excel/CSV or paste them one at a time.",
+    "finished_one": "Grading finished: {{count}} student.",
+    "finished_other": "Grading finished: {{count}} students."
+  },
+  "review": {
+    "back": "Back to the list",
+    "prev": "Previous",
+    "next": "Next",
+    "position": "{{index}} of {{total}}",
+    "markChecked": "Mark as checked",
+    "checked": "Checked",
+    "editAnswer": "Edit answer",
+    "saveAnswer": "Save answer",
+    "editClears": "Changing the answer deletes its result; grade it again afterwards.",
+    "editConfirm": "This student's result will be deleted. Continue?",
+    "grade": "Grade this student",
+    "regrade": "Grade again",
+    "regradeConfirm": "This student's result, including your changes, will be replaced by a new one. Continue?",
+    "tooLong": "This answer is too long for the AI to read at once (over {{max}} characters). Grade it yourself, or shorten it.",
+    "finalScoreNote": "You can fill everyone's at once with Fill final scores in the student list."
+  },
+  "import": {
+    "title": "Import answers from Excel/CSV",
+    "desc": "For example a Google Form download (.xlsx or .csv). One row per student; you choose the name and answer columns.",
+    "pick": "Choose file",
+    "otherFile": "Choose another file",
+    "fileTypes": "Excel or CSV",
+    "sheet": "Sheet",
+    "hasHeader": "The first row holds column headings",
+    "column": "Column",
+    "choose": "Choose a column…",
+    "none": "None",
+    "fields": {
+      "name": "Student name",
+      "nis": "Student ID",
+      "number": "Roll no.",
+      "answer": "Answer"
+    },
+    "moreRows_one": "… and {{count}} more row",
+    "moreRows_other": "… and {{count}} more rows",
+    "summary": "{{added}} new students, {{filled}} answers for students already on the list.",
+    "empty": "Empty answers (not graded): {{names}}",
+    "duplicates": "Names appearing more than once: {{names}}. Check whether a student submitted twice.",
+    "tooLong": "Answers too long for the AI: {{names}}",
+    "kept": "Already have an answer, left as is: {{names}}",
+    "noName_one": "{{count}} row without a name skipped.",
+    "noName_other": "{{count}} rows without a name skipped.",
+    "apply_one": "Add {{count}} student",
+    "apply_other": "Add {{count}} students",
+    "done_one": "{{count}} student added.",
+    "done_other": "{{count}} students added."
+  },
+  "classes": {
+    "title": "Class lists",
+    "desc": "Names and IDs of a class's students, to start the next task from. Answers are not saved.",
+    "empty": "No class lists yet. Save one from a task that has students.",
+    "count_one": "{{count}} student",
+    "count_other": "{{count}} students",
+    "name": "Class name",
+    "namePlaceholder": "e.g. 8B",
+    "saveAs": "Save as class list",
+    "saveNote": "Names and IDs only, not answers.",
+    "saved": "Class list {{name}} saved.",
+    "startFrom": "Start from a class list",
+    "startFromDesc": "The students go straight into the list; add answers by import (matched by ID or name) or by pasting.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete the class list {{name}}? Existing tasks do not change.",
+    "addStudent": "Add student",
+    "save": "Save"
+  },
+  "finalScore": {
+    "button": "Fill final scores",
+    "title": "Final score formula",
+    "desc": "The final score is still your decision. The formula only fills it for students graded on every criterion, and you can change it per student.",
+    "scale": "Highest score",
+    "roundingLabel": "Rounding",
+    "rounding": {
+      "round": "to nearest",
+      "floor": "down",
+      "ceil": "up"
+    },
+    "decimalsLabel": "Decimals",
+    "decimals_zero": "no decimals",
+    "decimals_one": "{{count}} decimal place",
+    "decimals_other": "{{count}} decimal places",
+    "formulaText": "total score ÷ highest total × {{scale}}, rounded {{rounding}}, {{decimals}}",
+    "overwrite_one": "Also overwrite {{count}} score you changed yourself",
+    "overwrite_other": "Also overwrite {{count}} scores you changed yourself",
+    "nothing": "No student can be filled yet: every criterion must be graded first.",
+    "before": "Now",
+    "after": "New",
+    "apply_one": "Fill {{count}} final score",
+    "apply_other": "Fill {{count}} final scores"
+  },
+  "taskExport": {
+    "button": "Export recap to Excel",
+    "copySuggestions": "Copy all suggestions",
+    "recapSheet": "Recap",
+    "detailSheet": "Detail",
+    "no": "No",
+    "total": "Total (max {{max}})",
+    "students": "Students",
+    "models": "AI model",
+    "on": "yes",
+    "off": "no",
+    "noFormula": "not used (final scores entered by the teacher)",
+    "exportedAt": "Exported"
+  },
+  "cleanup": {
+    "title": "Delete old tasks",
+    "desc": "Tasks hold students' answers and scores, and are kept only on this laptop.",
+    "manual": "Manual: tasks stay until I delete them",
+    "after": "Automatic: delete tasks not opened for {{days}} days",
+    "note": "Tasks whose grading is not finished are never deleted automatically. Before deleting, the app always lists them first.",
+    "dueTitle_one": "{{count}} old task will be deleted",
+    "dueTitle_other": "{{count}} old tasks will be deleted",
+    "dueDesc": "These tasks were not opened for more than {{days}} days. Save their recap first if you still need it.",
+    "lastOpened": "last opened {{date}}",
+    "saveFirst": "Save recap first",
+    "savedRecap": "Recap saved",
+    "deleteNow_one": "Delete {{count}} task",
+    "deleteNow_other": "Delete {{count}} tasks",
+    "keep": "Cancel, don't delete now"
   }
 }

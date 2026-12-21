@@ -1,0 +1,90 @@
+import { useTranslation } from "react-i18next";
+import { Textarea } from "@/components/ui/textarea";
+import { Step } from "@/features/grading/grading-page";
+import { LanguageInput, OptionsSection } from "@/features/grading/options-section";
+import { RubricSection } from "@/features/grading/rubric-section";
+import { GradingProvider, type Settings, useGrading } from "@/features/grading/session";
+import { useAiOwner } from "@/lib/ai-lock";
+import { useAppState } from "@/lib/app-state";
+import { useQueue } from "./queue";
+import { useTasks } from "./store";
+import type { Task } from "./task";
+
+/** Question, rubric and options of a class task, with the sections of the grading page. */
+export function TaskSetup({ task }: { task: Task }) {
+  const { update } = useTasks();
+  const initial: Partial<Settings> = {
+    question: task.question,
+    essayLanguage: task.essayLanguage,
+    feedbackLanguage: task.feedbackLanguage,
+    mode: "rubric",
+    rubric: task.rubric,
+    rubricUnsaved: task.rubricUnsaved ?? false,
+    style: task.style,
+    address: task.address,
+    customAddress: task.customAddress,
+    keywords: task.keywords,
+    consistency: task.consistency,
+  };
+  return (
+    <GradingProvider
+      key={task.id}
+      initial={initial}
+      onChange={(s) =>
+        update(task.id, (t) => ({
+          ...t,
+          question: s.question,
+          essayLanguage: s.essayLanguage,
+          feedbackLanguage: s.feedbackLanguage,
+          rubric: s.rubric,
+          rubricUnsaved: s.rubricUnsaved,
+          style: s.style,
+          address: s.address,
+          customAddress: s.customAddress,
+          keywords: s.keywords,
+          consistency: s.consistency,
+        }))
+      }
+    >
+      <SetupSections task={task} />
+    </GradingProvider>
+  );
+}
+
+function SetupSections({ task }: { task: Task }) {
+  const { t } = useTranslation();
+  const { engine } = useAppState();
+  const { settings, update, job } = useGrading();
+  const { running } = useQueue();
+  const aiOwner = useAiOwner();
+  const ready = engine?.state === "ready";
+  const graded = task.students.some((s) => s.result);
+  const queueHere = running?.taskId === task.id;
+
+  return (
+    <div className="flex flex-col gap-6">
+      <Step n={1} title={t("question.title")} desc={t("tasks.questionDesc")}>
+        <fieldset className="flex flex-col gap-3" disabled={job !== null}>
+          <Textarea
+            aria-label={t("question.label")}
+            placeholder={t("question.placeholder")}
+            value={settings.question}
+            onChange={(e) => update({ question: e.target.value })}
+          />
+          <LanguageInput
+            id="task-essay-language"
+            label={t("question.essayLanguage")}
+            value={settings.essayLanguage}
+            onChange={(essayLanguage) => update({ essayLanguage })}
+          />
+        </fieldset>
+      </Step>
+      <Step n={2} title={t("rubric.title")} desc={t("rubric.desc")}>
+        <RubricSection engineReady={ready && aiOwner !== "queue"} locked={graded} forClass />
+      </Step>
+      <Step n={3} title={t("options.title")} desc={graded ? t("tasks.optionsLater") : undefined}>
+        <OptionsSection disabled={queueHere} forClass />
+      </Step>
+    </div>
+  );
+}
