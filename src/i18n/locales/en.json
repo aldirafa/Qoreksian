@@ -459,7 +459,9 @@
       "grading": "grading",
       "needsCheck": "to check",
       "done": "done",
-      "checked": "checked by teacher"
+      "checked": "checked by teacher",
+      "toRead": "not read",
+      "readCheck": "check transcript"
     }
   },
   "queue": {
@@ -493,7 +495,20 @@
     "finished_one": "Grading finished: {{count}} student.",
     "finished_other": "Grading finished: {{count}} students.",
     "stoppingHint": "Waiting for the AI to stop; this can take a few seconds. Closing the app now loses nothing: results so far are saved and the rest can be resumed.",
-    "closeConfirm": "A class is still being graded. Close the app now?\n\nResults so far are saved. When you open the app again, open the task and press Resume."
+    "closeConfirm": "A class is still being graded. Close the app now?\n\nResults so far are saved. When you open the app again, open the task and press Resume.",
+    "reading": "Reading {{name}}'s handwriting ({{index}} of {{total}})",
+    "readingPage": "page {{page}} of {{pages}}",
+    "startRead_one": "Read the answer photos of {{count}} student",
+    "startRead_other": "Read the answer photos of {{count}} students",
+    "startBoth_one": "Grade {{count}} student and read the photos of {{read}}",
+    "startBoth_other": "Grade {{count}} students and read the photos of {{read}}",
+    "estimateRead_one": "About {{time}} to read {{count}} page, from this laptop's speed.",
+    "estimateRead_other": "About {{time}} to read {{count}} pages, from this laptop's speed.",
+    "estimateReadRough_one": "Roughly {{time}} to read {{count}} page; more accurate after the first page.",
+    "estimateReadRough_other": "Roughly {{time}} to read {{count}} pages; more accurate after the first page.",
+    "estimatePages_one": "This includes reading {{count}} handwritten page.",
+    "estimatePages_other": "This includes reading {{count}} handwritten pages.",
+    "readNote": "Handwritten answers are read first, then you check the transcript. Once you confirm it, the answer can be graded."
   },
   "review": {
     "back": "Back to the list",
@@ -755,5 +770,51 @@
       "templates": "See rubric templates",
       "templatesDesc": "No rubric yet? Start from a template for your kind of question."
     }
+  },
+  "fileImport": {
+    "button": "Import a file per student",
+    "title": "Import answer files per student",
+    "pick": "Choose files",
+    "otherFiles": "Choose other files",
+    "fileTypes": "Answers (Word, PDF, text, photos)",
+    "desc": "Choose many files at once: Word, PDF or text files for typed answers, and photos or scanned PDFs for handwritten ones. A student can have several files (for example several pages).",
+    "naming": "Name the files after the students, optionally starting with the class number or NIS and ending with the page number, for example \"01 Budi Santoso p1.jpg\". You can pick the student yourself for files that do not match.",
+    "found": "{{files}} files for {{count}} students. Check the matches before importing.",
+    "files": "Files",
+    "student": "Student",
+    "newStudent": "New student",
+    "import_one": "Import the answer of {{count}} student",
+    "import_other": "Import the answers of {{count}} students",
+    "reading": "Reading file {{done}} of {{total}}…",
+    "replaceConfirm_one": "{{count}} student already has an answer. The answer and its grades are replaced by the new file. Continue?",
+    "replaceConfirm_other": "{{count}} students already have an answer. Their answers and grades are replaced by the new files. Continue?",
+    "done_one": "Imported the answer of {{count}} student.",
+    "done_other": "Imported the answers of {{count}} students.",
+    "donePhotos_one": "{{count}} of them is handwritten: the AI reads it first when you start grading, then you check the transcript.",
+    "donePhotos_other": "{{count}} of them are handwritten: the AI reads them first when you start grading, then you check the transcripts.",
+    "problems": "Files that could not be read:",
+    "photosNote": "Photos and scanned PDFs are kept with the task on this laptop and are not sent anywhere. HEIC photos from iPhones cannot be read yet: save them as JPG first."
+  },
+  "transcript": {
+    "toReadTitle": "Handwritten answer, not read yet",
+    "toReadDesc": "The AI reads these photos when you start grading the class, or click Read now. You can also type the answer yourself and confirm it.",
+    "checkTitle": "Check the transcript before grading",
+    "checkDesc": "Compare the text with the photos and fix what was misread. Grades are given from this text, so it is graded only after you confirm it.",
+    "text": "Transcript",
+    "placeholder": "Type the student's answer from the photos…",
+    "reading": "The AI is reading the photos…",
+    "unreadable_one": "{{count}} word could not be read by the AI and is marked {{mark}}. Look at the photo and type it.",
+    "unreadable_other": "{{count}} words could not be read by the AI and are marked {{mark}}. Look at the photos and type them.",
+    "spelling": "The AI sometimes corrects a student's spelling by mistake. If spelling is graded, compare it with the photos.",
+    "confirm": "Transcript is correct",
+    "readNow": "Read now",
+    "readAgain": "Read again with the AI",
+    "readAgainConfirm": "The text in the transcript box is replaced by a new reading. Continue?",
+    "needEngine": "Start the AI engine to read the photos.",
+    "pageMissing": "The photo {{name}} was not found on this laptop.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "showPages": "Show answer photos",
+    "hidePages": "Hide photos"
   }
 }

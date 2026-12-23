@@ -12,23 +12,36 @@ import {
 } from "@/features/grading/job-status";
 import { rubricProblems } from "@/features/grading/rubric";
 import { ErrorAlert } from "@/features/grading/rubric-section";
-import { secondsPerCriterion } from "@/features/grading/speed";
+import { secondsPerCriterion, secondsPerPage } from "@/features/grading/speed";
 import { useAiOwner } from "@/lib/ai-lock";
 import { useAppState } from "@/lib/app-state";
 import { useQueue } from "./queue";
 import { useTasks } from "./store";
-import { criteriaLeft, gradable, type Task } from "./task";
+import { criteriaLeft, gradable, readable, type Task } from "./task";
 
-/** Criteria still to grade for these students, and about how long that takes here. */
+/**
+ * Criteria still to grade and handwritten pages still to read for these students, and
+ * about how long that takes here.
+ */
 export function useEstimate(task: Task, studentIds: string[]) {
   const { engine } = useAppState();
   const byId = new Map(task.students.map((s) => [s.id, s]));
-  const criteria = studentIds.reduce((n, id) => {
+  let criteria = 0;
+  let pages = 0;
+  for (const id of studentIds) {
     const s = byId.get(id);
-    return s && gradable(task, s) ? n + criteriaLeft(task, s).length : n;
-  }, 0);
-  const speed = secondsPerCriterion(engine?.modelId ?? null, task.style, task.consistency);
-  return { criteria, ms: criteria * speed.seconds * 1000, measured: speed.measured };
+    if (s && readable(s)) pages += s.pages?.length ?? 0;
+    else if (s && gradable(task, s)) criteria += criteriaLeft(task, s).length;
+  }
+  const modelId = engine?.modelId ?? null;
+  const speed = secondsPerCriterion(modelId, task.style, task.consistency);
+  const pageSpeed = secondsPerPage(modelId);
+  return {
+    criteria,
+    pages,
+    ms: (criteria * speed.seconds + pages * pageSpeed.seconds) * 1000,
+    measured: speed.measured && (pages === 0 || pageSpeed.measured),
+  };
 }
 
 /** Start, follow, pause or stop grading the whole class. */
@@ -40,7 +53,10 @@ export function QueueBar({ task }: { task: Task }) {
   const aiOwner = useAiOwner();
   const here = running?.taskId === task.id ? running : null;
   const waiting = task.queue ?? [];
-  const todo = task.students.filter((s) => gradable(task, s)).map((s) => s.id);
+  const toRead = task.students.filter((s) => readable(s)).map((s) => s.id);
+  const toGrade = task.students.filter((s) => gradable(task, s)).map((s) => s.id);
+  // Reading first: the teacher can check transcripts while the rest is graded.
+  const todo = [...toRead, ...toGrade];
   const estimate = useEstimate(task, here || waiting.length ? waiting : todo);
   const error = errors[task.id];
 
@@ -83,12 +99,17 @@ export function QueueBar({ task }: { task: Task }) {
           <span className="font-medium">
             {here.stopping
               ? t(`queue.stopping.${here.stopping}`)
-              : t("queue.grading", {
+              : t(here.reading ? "queue.reading" : "queue.grading", {
                   name: current?.name || t("result.student"),
                   index: here.done + 1,
                   total: here.total,
                 })}
           </span>
+          {here.reading && !here.stopping && (
+            <span className="text-muted-foreground">
+              {t("queue.readingPage", { page: here.reading.page, pages: here.reading.pages })}
+            </span>
+          )}
           {p && !here.stopping && (
             <span className="text-muted-foreground">
               {t(p.pass === 2 ? "job.gradeSecond" : "job.grade", {
@@ -121,8 +142,7 @@ export function QueueBar({ task }: { task: Task }) {
         <Progress value={percent} label={t("queue.progress")} />
         <p className="text-muted-foreground">
           {t("queue.elapsed", { time: formatDuration(t, Math.max(0, now - here.startedAt)) })}
-          {estimate.criteria > 0 &&
-            ` · ${t("queue.left", { time: formatEstimate(t, estimate.ms) })}`}
+          {estimate.ms > 0 && ` · ${t("queue.left", { time: formatEstimate(t, estimate.ms) })}`}
           {" · "}
           {t("queue.leaveIt")}
         </p>
@@ -166,21 +186,37 @@ export function QueueBar({ task }: { task: Task }) {
           {todo.length > 0 ? (
             <Button size="lg" disabled={!!blocked} onClick={() => void go(todo)}>
               <Play />
-              {t("queue.start", { count: todo.length })}
+              {toRead.length === 0
+                ? t("queue.start", { count: toGrade.length })
+                : toGrade.length === 0
+                  ? t("queue.startRead", { count: toRead.length })
+                  : t("queue.startBoth", { count: toGrade.length, read: toRead.length })}
             </Button>
           ) : (
             <span className="text-muted-foreground">{t("queue.allDone")}</span>
           )}
         </div>
       )}
-      {(waiting.length > 0 || todo.length > 0) && estimate.criteria > 0 && (
+      {(waiting.length > 0 || todo.length > 0) && estimate.ms > 0 && (
         <p className="text-muted-foreground">
-          {t(estimate.measured ? "queue.estimate" : "queue.estimateRough", {
-            time: formatEstimate(t, estimate.ms),
-            count: estimate.criteria,
-          })}{" "}
+          {estimate.criteria > 0 &&
+            t(estimate.measured ? "queue.estimate" : "queue.estimateRough", {
+              time: formatEstimate(t, estimate.ms),
+              count: estimate.criteria,
+            })}
+          {estimate.criteria === 0 &&
+            t(estimate.measured ? "queue.estimateRead" : "queue.estimateReadRough", {
+              time: formatEstimate(t, estimate.ms),
+              count: estimate.pages,
+            })}
+          {estimate.criteria > 0 &&
+            estimate.pages > 0 &&
+            ` ${t("queue.estimatePages", { count: estimate.pages })}`}{" "}
           {t("queue.leaveIt")}
         </p>
+      )}
+      {toRead.length > 0 && waiting.length === 0 && (
+        <p className="text-muted-foreground">{t("queue.readNote")}</p>
       )}
       {blocked && <p className="text-muted-foreground">{blocked}</p>}
       {running && !here && (

@@ -19,21 +19,24 @@ import {
 import { BadAnswerError, type GradeProgress, gradeAnswer } from "@/features/grading/grade";
 import type { GradingContext } from "@/features/grading/prompts";
 import { addressFor, type GradeRun } from "@/features/grading/session";
-import { recordCriterionTime, speedKey } from "@/features/grading/speed";
+import { recordCriterionTime, recordPageTime, speedKey } from "@/features/grading/speed";
 import { findKeyword } from "@/features/grading/text-match";
 import { aiLock } from "@/lib/ai-lock";
 import { api, isAppError } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import { confirmAction, inDesktop } from "@/lib/tauri";
+import { pageForAi } from "./pages";
 import { useTasks } from "./store";
 import {
   calibrationExamples,
   criteriaLeft,
   gradable,
+  readable,
   type Student,
   type StudentResult,
   type Task,
 } from "./task";
+import { joinPages, transcribePage } from "./transcribe";
 
 export type Running = {
   taskId: string;
@@ -42,6 +45,8 @@ export type Running = {
   done: number;
   total: number;
   progress: GradeProgress | null;
+  /** Reading a handwritten answer: which page, of how many. */
+  reading: { page: number; pages: number } | null;
   /** When this run started, to show the time taken so far. */
   startedAt: number;
   /** Set after Jeda or Hentikan, until the current AI call has stopped. */
@@ -191,6 +196,35 @@ export function QueueProvider({ children }: { children: ReactNode }) {
     [get, updateStudent],
   );
 
+  /** Reads a student's handwritten pages; the teacher checks the transcript next. */
+  const readOne = useCallback(
+    async (task: Task, s: Student, onPage: (page: number, pages: number) => void) => {
+      const pages = s.pages ?? [];
+      const texts: string[] = [];
+      for (const [i, p] of pages.entries()) {
+        if (stopping.current) return;
+        onPage(i + 1, pages.length);
+        const started = Date.now();
+        const { text } = await transcribePage(await pageForAi(task.id, p.id), {
+          language: task.essayLanguage.trim() || "Bahasa Indonesia",
+          page: i + 1,
+          pages: pages.length,
+        });
+        recordPageTime(modelId.current, Date.now() - started);
+        texts.push(text);
+      }
+      if (stopping.current) return;
+      updateStudent(task.id, s.id, (x) => ({
+        ...x,
+        answer: joinPages(texts),
+        transcript: "read",
+        result: null,
+        checked: false,
+      }));
+    },
+    [updateStudent],
+  );
+
   const start = useCallback(
     async (taskId: string, studentIds?: string[], opts?: { first?: boolean }) => {
       if (!aiLock.take("queue")) return;
@@ -208,6 +242,8 @@ export function QueueProvider({ children }: { children: ReactNode }) {
       const awake = await api.keepAwake(true).catch(() => false);
       const startedAt = Date.now();
       let done = 0;
+      /** Students graded (not only read) in this run. */
+      let graded = 0;
       /** Queue entries dealt with, skipped ones included. */
       let seen = 0;
       let retried = false;
@@ -217,15 +253,23 @@ export function QueueProvider({ children }: { children: ReactNode }) {
           const id = task?.queue?.[0];
           if (!task || !id) break;
           const s = task.students.find((x) => x.id === id);
-          if (!s || !gradable(task, s)) {
+          const reading = s ? readable(s) : false;
+          if (!s || !(reading || gradable(task, s))) {
             dequeue(taskId, id);
             seen += 1;
             continue;
           }
           const state = { taskId, studentId: id, done, total, startedAt, stopping: null, awake };
-          setRunning({ ...state, progress: null });
+          setRunning({ ...state, progress: null, reading: null });
           try {
-            await gradeOne(task, s, (progress) => setRunning({ ...state, progress }));
+            if (reading)
+              await readOne(task, s, (page, pages) =>
+                setRunning({ ...state, progress: null, reading: { page, pages } }),
+              );
+            else
+              await gradeOne(task, s, (progress) =>
+                setRunning({ ...state, progress, reading: null }),
+              );
           } catch (e) {
             if (stopping.current) break;
             // The GPU failed and the model moved to the CPU: try this student again once.
@@ -242,16 +286,17 @@ export function QueueProvider({ children }: { children: ReactNode }) {
           retried = false;
           dequeue(taskId, id);
           done += 1;
+          if (!reading) graded += 1;
           seen += 1;
         }
         const finished = !get(taskId)?.queue?.length;
         if (stopping.current === "stop" || finished) update(taskId, (t) => ({ ...t, queue: null }));
         const task = get(taskId);
-        if (finished && done > 0 && task)
+        if (finished && graded > 0 && task)
           update(taskId, (t) => ({
             ...t,
             lastRun: {
-              students: done,
+              students: graded,
               ms: Date.now() - startedAt,
               modelId: modelId.current,
               style: task.style,
@@ -267,7 +312,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
         await flush();
       }
     },
-    [get, update, dequeue, gradeOne, flush],
+    [get, update, dequeue, gradeOne, readOne, flush],
   );
 
   const halt = useCallback(async (how: "pause" | "stop") => {

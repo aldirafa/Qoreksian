@@ -6,6 +6,8 @@ const VARIANT: Record<
   StudentStatus,
   "secondary" | "warning" | "success" | "outline" | "destructive"
 > = {
+  toRead: "secondary",
+  readCheck: "warning",
   empty: "outline",
   tooLong: "destructive",
   pending: "secondary",

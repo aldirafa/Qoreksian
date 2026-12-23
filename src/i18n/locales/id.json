@@ -459,7 +459,9 @@
       "grading": "sedang dinilai",
       "needsCheck": "perlu dicek",
       "done": "selesai",
-      "checked": "sudah dicek guru"
+      "checked": "sudah dicek guru",
+      "toRead": "belum dibaca",
+      "readCheck": "cek transkrip"
     }
   },
   "queue": {
@@ -493,7 +495,20 @@
     "finished_one": "Penilaian selesai: {{count}} siswa.",
     "finished_other": "Penilaian selesai: {{count}} siswa.",
     "stoppingHint": "Menunggu AI berhenti; bisa beberapa detik. Kalau app ditutup sekarang, tidak ada yang hilang: hasil yang sudah ada tersimpan dan sisanya bisa dilanjutkan.",
-    "closeConfirm": "Penilaian satu kelas masih berjalan. Tutup app sekarang?\n\nHasil yang sudah ada tetap tersimpan. Saat app dibuka lagi, buka tugasnya dan tekan Lanjutkan."
+    "closeConfirm": "Penilaian satu kelas masih berjalan. Tutup app sekarang?\n\nHasil yang sudah ada tetap tersimpan. Saat app dibuka lagi, buka tugasnya dan tekan Lanjutkan.",
+    "reading": "Membaca tulisan {{name}} ({{index}} dari {{total}})",
+    "readingPage": "halaman {{page}} dari {{pages}}",
+    "startRead_one": "Baca foto jawaban {{count}} siswa",
+    "startRead_other": "Baca foto jawaban {{count}} siswa",
+    "startBoth_one": "Nilai {{count}} siswa dan baca foto {{read}} siswa",
+    "startBoth_other": "Nilai {{count}} siswa dan baca foto {{read}} siswa",
+    "estimateRead_one": "Perkiraan ±{{time}} untuk membaca {{count}} halaman, dari kecepatan laptop ini.",
+    "estimateRead_other": "Perkiraan ±{{time}} untuk membaca {{count}} halaman, dari kecepatan laptop ini.",
+    "estimateReadRough_one": "Perkiraan kasar ±{{time}} untuk membaca {{count}} halaman; jadi lebih tepat setelah halaman pertama.",
+    "estimateReadRough_other": "Perkiraan kasar ±{{time}} untuk membaca {{count}} halaman; jadi lebih tepat setelah halaman pertama.",
+    "estimatePages_one": "Sudah termasuk membaca {{count}} halaman tulisan tangan.",
+    "estimatePages_other": "Sudah termasuk membaca {{count}} halaman tulisan tangan.",
+    "readNote": "Jawaban tulisan tangan dibaca dulu, lalu Anda cek transkripnya. Setelah Anda tandai benar, jawaban itu bisa dinilai."
   },
   "review": {
     "back": "Kembali ke daftar",
@@ -755,5 +770,51 @@
       "templates": "Lihat template rubrik",
       "templatesDesc": "Belum punya rubrik? Mulai dari template per jenis soal."
     }
+  },
+  "fileImport": {
+    "button": "Impor file per siswa",
+    "title": "Impor file jawaban per siswa",
+    "pick": "Pilih file",
+    "otherFiles": "Pilih file lain",
+    "fileTypes": "Jawaban (Word, PDF, teks, foto)",
+    "desc": "Pilih banyak file sekaligus: Word, PDF, atau teks untuk jawaban yang diketik, dan foto atau PDF hasil scan untuk jawaban tulisan tangan. Satu siswa boleh punya beberapa file (misalnya beberapa halaman).",
+    "naming": "Beri nama file dengan nama siswa, boleh diawali no. absen atau NIS dan diakhiri nomor halaman, misalnya \"01 Budi Santoso hal 1.jpg\". Siswa yang belum cocok bisa dipilih sendiri sebelum diimpor.",
+    "found": "{{files}} file untuk {{count}} siswa. Periksa pasangannya sebelum diimpor.",
+    "files": "File",
+    "student": "Siswa",
+    "newStudent": "Siswa baru",
+    "import_one": "Impor jawaban {{count}} siswa",
+    "import_other": "Impor jawaban {{count}} siswa",
+    "reading": "Membaca file {{done}} dari {{total}}…",
+    "replaceConfirm_one": "{{count}} siswa sudah punya jawaban. Jawaban dan nilainya diganti dengan file yang baru. Lanjutkan?",
+    "replaceConfirm_other": "{{count}} siswa sudah punya jawaban. Jawaban dan nilainya diganti dengan file yang baru. Lanjutkan?",
+    "done_one": "Jawaban {{count}} siswa sudah diimpor.",
+    "done_other": "Jawaban {{count}} siswa sudah diimpor.",
+    "donePhotos_one": "{{count}} di antaranya tulisan tangan: AI membacanya dulu saat Anda mulai menilai, lalu Anda cek transkripnya.",
+    "donePhotos_other": "{{count}} di antaranya tulisan tangan: AI membacanya dulu saat Anda mulai menilai, lalu Anda cek transkripnya.",
+    "problems": "File yang tidak bisa dibaca:",
+    "photosNote": "Foto dan PDF hasil scan disimpan bersama tugas di laptop ini, tidak dikirim ke mana pun. Foto HEIC dari iPhone belum bisa dibaca: simpan sebagai JPG dulu."
+  },
+  "transcript": {
+    "toReadTitle": "Jawaban tulisan tangan, belum dibaca",
+    "toReadDesc": "AI membaca foto ini saat Anda mulai menilai kelas, atau klik Baca sekarang. Anda juga bisa mengetik jawabannya sendiri lalu menandainya benar.",
+    "checkTitle": "Cek transkrip sebelum dinilai",
+    "checkDesc": "Cocokkan teks dengan fotonya dan betulkan yang salah baca. Nilai diberikan dari teks ini, jadi baru dinilai setelah Anda tandai benar.",
+    "text": "Transkrip",
+    "placeholder": "Ketik jawaban siswa sesuai fotonya…",
+    "reading": "AI sedang membaca foto…",
+    "unreadable_one": "Ada {{count}} kata yang tidak terbaca AI, ditandai {{mark}}. Lihat fotonya dan ketik kata itu.",
+    "unreadable_other": "Ada {{count}} kata yang tidak terbaca AI, ditandai {{mark}}. Lihat fotonya dan ketik kata itu.",
+    "spelling": "AI kadang membetulkan salah eja siswa tanpa sengaja. Kalau ejaan ikut dinilai, cocokkan ejaannya dengan foto.",
+    "confirm": "Transkrip sudah benar",
+    "readNow": "Baca sekarang",
+    "readAgain": "Baca ulang dengan AI",
+    "readAgainConfirm": "Teks di kotak transkrip diganti dengan hasil bacaan baru. Lanjutkan?",
+    "needEngine": "Nyalakan mesin AI untuk membaca foto.",
+    "pageMissing": "Foto {{name}} tidak ditemukan di laptop ini.",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "showPages": "Lihat foto jawaban",
+    "hidePages": "Sembunyikan foto"
   }
 }
