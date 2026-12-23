@@ -63,7 +63,7 @@ const answers = JSON.parse(readFileSync(join(args.data, "answers.json"), "utf8")
 const criteria = task.rubric.criteria;
 
 /** Same request the app's Rust side sends (src-tauri/src/llm.rs), without streaming. */
-function useServer(url: string) {
+function connectServer(url: string) {
   api.chat = async (req: ChatRequest): Promise<ChatResult> => {
     const started = Date.now();
     const body: Record<string, unknown> = {
@@ -112,7 +112,7 @@ function friendlyName(name: string) {
 }
 
 async function grade(url: string): Promise<Results> {
-  useServer(url);
+  connectServer(url);
   const models = (await (await fetch(`${url}/v1/models`)).json()) as { data?: { id: string }[] };
   const style = (args.style as FeedbackStyle | undefined) ?? task.style;
   const results: Results = {
