@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { Textarea } from "@/components/ui/textarea";
+import { useAiReady } from "@/features/ai/use-ai-ready";
 import { Step } from "@/features/grading/grading-page";
 import { LanguageInput, OptionsSection } from "@/features/grading/options-section";
 import { RubricSection } from "@/features/grading/rubric-section";
 import { GradingProvider, type Settings, useGrading } from "@/features/grading/session";
 import { useAiOwner } from "@/lib/ai-lock";
-import { useAppState } from "@/lib/app-state";
 import { useQueue } from "./queue";
 import { useTasks } from "./store";
 import { calibrationCount, type Task } from "./task";
@@ -53,11 +53,10 @@ export function TaskSetup({ task }: { task: Task }) {
 
 function SetupSections({ task }: { task: Task }) {
   const { t } = useTranslation();
-  const { engine } = useAppState();
   const { settings, update, job } = useGrading();
   const { running } = useQueue();
   const aiOwner = useAiOwner();
-  const ready = engine?.state === "ready";
+  const ready = useAiReady().grade;
   const graded = task.students.some((s) => s.result);
   const queueHere = running?.taskId === task.id;
 

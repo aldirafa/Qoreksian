@@ -1,6 +1,6 @@
 # Qoreksian
 
-**Qoreksian** adalah aplikasi desktop yang membantu guru memeriksa jawaban esai berdasarkan rubrik. AI-nya berjalan **offline** di laptop guru, jadi jawaban siswa tidak pernah dikirim ke internet.
+**Qoreksian** adalah aplikasi desktop yang membantu guru memeriksa jawaban esai berdasarkan rubrik. AI-nya berjalan **offline** di laptop guru, jadi bawaannya jawaban siswa tidak pernah dikirim ke internet. Guru yang laptopnya lambat bisa memilih [AI online](AI-Online) dengan API key sendiri, setelah membaca risikonya.
 
 Prinsipnya: **AI memberi usulan, guru yang memutuskan.** Setiap usulan skor disertai alasan dan kutipan bukti dari jawaban siswa, dan semuanya bisa diubah guru.
 
@@ -14,7 +14,8 @@ Prinsipnya: **AI memberi usulan, guru yang memutuskan.** Setiap usulan skor dise
 4. [Menilai satu kelas](Menilai-Satu-Kelas)
 5. [File per siswa dan tulisan tangan](File-dan-Tulisan-Tangan)
 6. [Rubrik](Rubrik): upload, tulis sendiri, template, atau minta draf AI
-7. [Tanya jawab](Tanya-Jawab)
+7. [AI online (opsional)](AI-Online)
+8. [Tanya jawab](Tanya-Jawab)
 
 ## Untuk pengembang
 

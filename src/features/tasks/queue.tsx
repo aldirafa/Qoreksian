@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { cancelAi, modelIdFor, setLocalOnly } from "@/features/ai/client";
 import { BadAnswerError, type GradeProgress, gradeAnswer } from "@/features/grading/grade";
 import type { GradingContext } from "@/features/grading/prompts";
 import { addressFor, type GradeRun } from "@/features/grading/session";
@@ -62,8 +63,13 @@ type Queue = {
   /**
    * Grades these students (or the task's saved queue) and returns when done or paused.
    * `first`: grade only these now, and keep the rest of a paused queue waiting.
+   * `local`: use only the local engine in this run, whatever the online AI setting.
    */
-  start: (taskId: string, studentIds?: string[], opts?: { first?: boolean }) => Promise<void>;
+  start: (
+    taskId: string,
+    studentIds?: string[],
+    opts?: { first?: boolean; local?: boolean },
+  ) => Promise<void>;
   pause: () => Promise<void>;
   stop: () => Promise<void>;
 };
@@ -154,7 +160,8 @@ export function QueueProvider({ children }: { children: ReactNode }) {
       const rubric = task.rubric;
       if (!rubric) return;
       const left = criteriaLeft(task, s);
-      const key = speedKey(modelId.current, task.style, task.consistency);
+      const model = modelIdFor("grade", modelId.current);
+      const key = speedKey(model, task.style, task.consistency);
       let last = Date.now();
       const started = last;
       await gradeAnswer({
@@ -186,7 +193,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
         const before = x.result?.run;
         const run: GradeRun = {
           ms: (before?.ms ?? 0) + (Date.now() - started),
-          modelId: modelId.current,
+          modelId: model,
           style: task.style,
           consistency: task.consistency,
         };
@@ -210,7 +217,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
           page: i + 1,
           pages: pages.length,
         });
-        recordPageTime(modelId.current, Date.now() - started);
+        recordPageTime(modelIdFor("read", modelId.current), Date.now() - started);
         texts.push(text);
       }
       if (stopping.current) return;
@@ -226,8 +233,9 @@ export function QueueProvider({ children }: { children: ReactNode }) {
   );
 
   const start = useCallback(
-    async (taskId: string, studentIds?: string[], opts?: { first?: boolean }) => {
+    async (taskId: string, studentIds?: string[], opts?: { first?: boolean; local?: boolean }) => {
       if (!aiLock.take("queue")) return;
+      setLocalOnly(opts?.local ?? false);
       stopping.current = null;
       setErrors(({ [taskId]: _, ...rest }) => rest);
       if (studentIds)
@@ -298,7 +306,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
             lastRun: {
               students: graded,
               ms: Date.now() - startedAt,
-              modelId: modelId.current,
+              modelId: modelIdFor("grade", modelId.current),
               style: task.style,
               consistency: task.consistency,
               finishedAt: Date.now(),
@@ -306,6 +314,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
           }));
       } finally {
         stopping.current = null;
+        setLocalOnly(false);
         setRunning(null);
         aiLock.release("queue");
         await api.keepAwake(false).catch(() => false);
@@ -318,7 +327,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
   const halt = useCallback(async (how: "pause" | "stop") => {
     stopping.current = how;
     setRunning((r) => (r ? { ...r, stopping: how } : r));
-    await api.chatCancel();
+    await cancelAi();
   }, []);
   const pause = useCallback(() => halt("pause"), [halt]);
   const stop = useCallback(() => halt("stop"), [halt]);

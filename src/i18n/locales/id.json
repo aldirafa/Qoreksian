@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Qoreksian",
-    "tagline": "Asisten penilaian esai berbasis rubrik, berjalan offline di laptop Anda."
+    "tagline": "Asisten penilaian esai berbasis rubrik yang berjalan di laptop Anda, bisa sepenuhnya offline."
   },
   "nav": {
     "home": "Beranda",
@@ -743,7 +743,7 @@
       "title": "Selamat datang di Qoreksian",
       "intro": "Qoreksian membantu Anda memeriksa jawaban esai siswa berdasarkan rubrik: memberi skor per kriteria, alasan untuk Anda, dan saran untuk siswa.",
       "privacyTitle": "Jawaban siswa tetap di laptop ini",
-      "privacy": "AI berjalan di laptop Anda sendiri. Jawaban, nama, dan nilai siswa tidak dikirim ke internet. Internet hanya dipakai sekali, untuk mengunduh model AI.",
+      "privacy": "Bawaannya, AI berjalan di laptop Anda sendiri: jawaban, nama, dan nilai siswa tidak dikirim ke internet. Internet hanya dipakai sekali, untuk mengunduh model AI. Kalau mau, nanti Anda bisa memilih AI online di halaman Model AI; Qoreksian menjelaskan risikonya dan meminta izin Anda dulu.",
       "teacherTitle": "Anda yang memutuskan nilai",
       "teacher": "Nilai dari AI adalah rekomendasi. Anda bisa mengubah level, skor, dan saran sebelum nilai dibagikan."
     },
@@ -796,7 +796,7 @@
     "donePhotos_one": "{{count}} di antaranya tulisan tangan: AI membacanya dulu saat Anda mulai menilai, lalu Anda cek transkripnya.",
     "donePhotos_other": "{{count}} di antaranya tulisan tangan: AI membacanya dulu saat Anda mulai menilai, lalu Anda cek transkripnya.",
     "problems": "File yang tidak bisa dibaca:",
-    "photosNote": "Foto dan PDF hasil scan disimpan bersama tugas di laptop ini, tidak dikirim ke mana pun. Foto HEIC dari iPhone belum bisa dibaca: simpan sebagai JPG dulu."
+    "photosNote": "Foto dan PDF hasil scan disimpan bersama tugas di laptop ini. Foto hanya dikirim ke AI online kalau Anda mengaktifkannya di halaman Model AI. Foto HEIC dari iPhone belum bisa dibaca: simpan sebagai JPG dulu."
   },
   "transcript": {
     "toReadTitle": "Jawaban tulisan tangan, belum dibaca",
@@ -819,5 +819,100 @@
     "zoomOut": "Perkecil",
     "showPages": "Lihat foto jawaban",
     "hidePages": "Sembunyikan foto"
+  },
+  "onlineAi": {
+    "title": "AI online (opsional)",
+    "desc": "Bawaannya, semua diproses di laptop ini tanpa internet. Kalau laptop terlalu lambat atau tulisan tangan sulit dibaca, Anda bisa memakai layanan AI online dengan API key milik Anda sendiri.",
+    "desktopOnly": "Pengaturan ini hanya ada di aplikasi desktop, karena API key disimpan di keychain komputer.",
+    "busy": "AI sedang bekerja. Pengaturan bisa diubah setelah selesai atau dijeda.",
+    "modeTitle": "Pakai AI online untuk apa?",
+    "benefits": "Plus",
+    "risks": "Minus",
+    "sent": "Yang dikirim",
+    "mode": {
+      "local": {
+        "name": "Tidak, semua di laptop ini",
+        "summary": "Membaca foto dan menilai dengan AI lokal. Pilihan bawaan.",
+        "benefits": "Data siswa tidak pernah keluar dari laptop. Gratis dan tetap jalan tanpa internet.",
+        "risks": "Lambat di laptop biasa (±1 menit per halaman foto, ±1 menit per kriteria). AI lokal kadang salah baca tulisan tangan yang sulit.",
+        "sent": "tidak ada."
+      },
+      "read": {
+        "name": "Hanya membaca foto",
+        "summary": "Foto tulisan tangan dibaca AI online, lalu dinilai AI lokal seperti biasa.",
+        "benefits": "Membaca foto jauh lebih cepat dan biasanya lebih tepat untuk tulisan yang sulit. Teks jawaban yang sudah diketik tidak dikirim.",
+        "risks": "Butuh internet dan API key. Foto keluar dari laptop. Mesin AI lokal tetap harus dinyalakan untuk menilai.",
+        "sent": "foto halaman jawaban tulisan tangan, termasuk apa pun yang tertulis di kertasnya (misalnya nama siswa)."
+      },
+      "all": {
+        "name": "Membaca foto dan menilai",
+        "summary": "Membaca foto dan menilai semua jawaban, termasuk yang diketik, dengan AI online.",
+        "benefits": "Paling cepat, mesin AI lokal tidak perlu dinyalakan, cocok untuk laptop yang lemah. Model online besar biasanya lebih teliti.",
+        "risks": "Semua jawaban siswa keluar dari laptop. Layanan berbayar menagih per pemakaian; kuota gratis bisa habis di tengah jalan. Nilai tetap usulan yang harus Anda cek.",
+        "sent": "foto tulisan tangan, teks jawaban, soal, rubrik, dan contoh jawaban yang sudah Anda nilai (kalibrasi). Nama siswa ikut terkirim hanya kalau saran menyapa siswa dengan nama."
+      }
+    },
+    "serviceTitle": "Layanan AI online",
+    "provider": "Layanan",
+    "model": "Model",
+    "modelPlaceholder": "mis. gpt-4.1-mini atau llava",
+    "baseUrl": "Alamat server",
+    "hint": {
+      "gemini": "Google AI Studio memberi kuota gratis harian. Cukup masuk dengan akun Google lalu buat API key. Di kuota gratis, Google boleh memakai data yang dikirim untuk memperbaiki layanannya.",
+      "openrouter": "Satu key untuk banyak model. Model \"openrouter/free\" memilih model gratis; model gratis bisa menyimpan data yang dikirim.",
+      "anthropic": "Claude sangat teliti membaca tulisan tangan dan menilai, tetapi berbayar per pemakaian.",
+      "custom": "Server apa pun yang mengikuti format OpenAI: OpenAI, Groq, atau server di komputer ini seperti Ollama dan LM Studio. Untuk membaca foto, model harus bisa membaca gambar."
+    },
+    "key": "API key",
+    "keyOptional": "API key (kalau server memintanya)",
+    "keyPlaceholder": "Tempel API key di sini",
+    "keySave": "Simpan key",
+    "keySaved": "API key tersimpan di keychain komputer ini.",
+    "keyDelete": "Hapus key",
+    "keyPrivacy": "Key disimpan di keychain sistem (Windows Credential Manager, macOS Keychain, atau Secret Service di Linux) dan hanya dikirim ke layanan ini.",
+    "getKey": "Dapatkan API key",
+    "badKey": "API key tidak valid.",
+    "consentTitle": {
+      "read": "Izinkan foto jawaban dikirim ke {{provider}}?",
+      "all": "Izinkan jawaban siswa dikirim ke {{provider}}?"
+    },
+    "consentText": {
+      "read": "Foto halaman jawaban tulisan tangan, termasuk nama siswa kalau tertulis di kertas, akan dikirim ke {{provider}} untuk dibaca. Penilaian tetap di laptop ini. Layanan itu tunduk pada kebijakan privasinya sendiri. Izin ini bisa dicabut kapan saja.",
+      "all": "Foto tulisan tangan, teks jawaban, soal, rubrik, dan contoh jawaban yang sudah Anda nilai akan dikirim ke {{provider}} untuk dibaca dan dinilai. Nama siswa ikut terkirim kalau saran menyapa siswa dengan nama. Layanan itu tunduk pada kebijakan privasinya sendiri. Pastikan sekolah Anda mengizinkan. Izin ini bisa dicabut kapan saja."
+    },
+    "consentAgree": "Saya setuju, pakai {{provider}}",
+    "consentGiven": {
+      "read": "Anda mengizinkan foto jawaban dikirim ke {{provider}}.",
+      "all": "Anda mengizinkan jawaban siswa dikirim ke {{provider}} untuk dibaca dan dinilai."
+    },
+    "consentRevoke": "Cabut izin",
+    "active": {
+      "read": "Aktif: foto dibaca {{provider}} ({{model}}), penilaian di laptop ini.",
+      "all": "Aktif: foto dibaca dan jawaban dinilai {{provider}} ({{model}})."
+    },
+    "notActive": "Belum aktif. Sampai langkah di atas selesai, semuanya tetap diproses di laptop ini.",
+    "carryOnLocal": "Lanjutkan dengan AI lokal",
+    "carryOnLocalDesc": "Atau lanjutkan sisanya di laptop ini. Pengaturan AI online tidak berubah.",
+    "carryOnLocalNeedsEngine": "Untuk melanjutkan di laptop ini, nyalakan mesin AI lokal di halaman Model AI.",
+    "homePrivacy": {
+      "read": "Data siswa disimpan di laptop ini. Foto tulisan tangan dibaca {{provider}} (AI online).",
+      "all": "Data siswa disimpan di laptop ini. Jawaban dibaca dan dinilai {{provider}} (AI online)."
+    },
+    "error": {
+      "desktopOnly": "Hanya tersedia di aplikasi desktop.",
+      "noKey": "API key belum disimpan untuk layanan AI online. Simpan di halaman Model AI.",
+      "noConsent": "AI online belum diizinkan. Buka halaman Model AI.",
+      "badUrl": "Alamat server tidak diizinkan. Gunakan https://, atau http:// hanya untuk server di komputer ini.",
+      "keychain": "Keychain komputer tidak bisa dibuka. Di Linux, pastikan GNOME Keyring atau KWallet berjalan.",
+      "network": "Tidak bisa tersambung ke layanan AI online. Periksa koneksi internet.",
+      "timeout": "Layanan AI online terlalu lama menjawab. Coba lagi.",
+      "auth": "API key ditolak. Periksa atau ganti key-nya di halaman Model AI.",
+      "rateLimit": "Batas pemakaian AI online tercapai (biasanya kuota gratis). Tunggu sebentar, lalu lanjutkan.",
+      "model": "Model AI online tidak ditemukan atau tidak bisa membaca gambar. Periksa nama modelnya.",
+      "refusal": "Layanan AI online menolak memproses jawaban ini.",
+      "server": "Layanan AI online sedang bermasalah. Coba lagi nanti.",
+      "badReply": "Jawaban dari layanan AI online tidak bisa dipakai. Coba lagi.",
+      "cancelled": "Dibatalkan."
+    }
   }
 }

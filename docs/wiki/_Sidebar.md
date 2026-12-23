@@ -8,6 +8,7 @@
 - [Menilai satu kelas](Menilai-Satu-Kelas)
 - [File per siswa dan tulisan tangan](File-dan-Tulisan-Tangan)
 - [Rubrik](Rubrik)
+- [AI online (opsional)](AI-Online)
 - [Tanya jawab](Tanya-Jawab)
 
 **Untuk pengembang**

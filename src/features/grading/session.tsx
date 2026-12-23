@@ -2,6 +2,7 @@
  * The grading session: question, rubric, answer, options and results. Kept above the
  * pages so a teacher can look at another page (or let the AI work) without losing it.
  */
+
 import {
   createContext,
   type ReactNode,
@@ -12,6 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { cancelAi, modelIdFor } from "@/features/ai/client";
 import { aiLock } from "@/lib/ai-lock";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
@@ -168,7 +170,7 @@ export function GradingProvider({
   const cancelled = useRef(false);
   const { engine } = useAppState();
   const modelId = useRef<string | null>(null);
-  modelId.current = engine?.modelId ?? null;
+  modelId.current = modelIdFor("grade", engine?.modelId ?? null);
   // The latest settings, for async work started from an older render.
   const latest = useRef(settings);
   latest.current = settings;
@@ -346,7 +348,7 @@ export function GradingProvider({
 
   const cancel = useCallback(async () => {
     cancelled.current = true;
-    await api.chatCancel();
+    await cancelAi();
   }, []);
 
   const updateGrade = useCallback((criterionId: string, patch: Partial<CriterionGrade>) => {

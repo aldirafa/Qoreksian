@@ -27,9 +27,9 @@ Kalau siswa sudah punya jawaban, app bertanya dulu sebelum menggantinya.
 
 ## 3. Baca tulisan tangan
 
-Jawaban tulisan tangan berstatus **belum dibaca**. Saat Anda klik tombol mulai di bagian atas, AI di laptop ini membaca fotonya dulu, satu halaman demi satu halaman, lalu menilai siswa lain yang jawabannya sudah siap. Membaca foto tidak memakai internet.
+Jawaban tulisan tangan berstatus **belum dibaca**. Saat Anda klik tombol mulai di bagian atas, AI di laptop ini membaca fotonya dulu, satu halaman demi satu halaman, lalu menilai siswa lain yang jawabannya sudah siap. Membaca foto tidak memakai internet, kecuali Anda memilih [AI online](AI-Online) untuk membaca foto.
 
-Lamanya kira-kira **1–1,5 menit per halaman** di laptop tanpa GPU, lebih cepat dengan GPU. Perkiraan waktunya muncul sebelum mulai dan makin tepat setelah halaman pertama.
+Dengan AI lokal, lamanya kira-kira **1–1,5 menit per halaman** di laptop tanpa GPU, lebih cepat dengan GPU. AI online biasanya jauh lebih cepat. Perkiraan waktunya muncul sebelum mulai dan makin tepat setelah halaman pertama.
 
 ## 4. Cek transkrip
 
@@ -46,4 +46,4 @@ Nilai selalu diberikan dari teks transkrip, bukan dari fotonya. Foto tetap bisa 
 
 ## Privasi
 
-Foto disimpan di folder data Qoreksian di laptop ini, bersama tugasnya, dan ikut terhapus saat tugas dihapus. Foto tidak dikirim ke mana pun.
+Foto disimpan di folder data Qoreksian di laptop ini, bersama tugasnya, dan ikut terhapus saat tugas dihapus. Foto tidak dikirim ke mana pun, kecuali Anda menyalakan [AI online](AI-Online): fotonya lalu dikirim ke layanan yang Anda pilih untuk dibaca.

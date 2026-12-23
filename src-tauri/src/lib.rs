@@ -1,3 +1,4 @@
+mod ai;
 mod catalog;
 mod documents;
 mod engine;
@@ -446,6 +447,11 @@ pub fn run() {
             page_load,
             pages_prune,
             picked_file,
+            ai::ai_key_status,
+            ai::ai_key_save,
+            ai::ai_key_delete,
+            ai::ai_send,
+            ai::ai_cancel,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Qoreksian")

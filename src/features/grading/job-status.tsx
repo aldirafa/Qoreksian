@@ -2,6 +2,8 @@ import { Loader2, Square } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { onlineModelLabel } from "@/features/ai/client";
+import { AiError } from "@/features/ai/providers";
 import { useAppState } from "@/lib/app-state";
 import { describeError } from "@/lib/errors";
 import { BadAnswerError } from "./grade";
@@ -49,6 +51,12 @@ export function JobStatus({ job }: { job: Job }) {
 /** A teacher-friendly message for errors from grading work. */
 export function describeGradingError(t: ReturnType<typeof useTranslation>["t"], e: unknown) {
   if (e instanceof BadAnswerError) return { message: t("errors.badAnswer"), detail: e.message };
+  if (e instanceof AiError)
+    return {
+      message: t(`onlineAi.error.${e.code}`),
+      detail:
+        e.detail && !["noKey", "noConsent", "cancelled"].includes(e.code) ? e.detail : undefined,
+    };
   return describeError(t, e);
 }
 
@@ -85,7 +93,9 @@ export function RunNote({ run }: { run: RubricRun | GradeRun }) {
   const parts = [
     t("by" in run ? `job.done.${run.by}` : "job.done.grade", { time: formatDuration(t, run.ms) }),
   ];
+  const online = onlineModelLabel(run.modelId);
   if (model) parts.push(`${t(`tier.${model.tier}`)} (${model.displayName})`);
+  else if (online) parts.push(online);
   if ("style" in run) {
     parts.push(t(`feedback.${run.style}.name`));
     if (run.consistency) parts.push(t("options.consistency"));

@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { OnlineAiCard } from "@/features/ai/online-ai-card";
 import { EngineCard } from "@/features/models/engine-card";
 import { api, isAppError, type ModelEntry, type TransferEvent } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
@@ -229,6 +230,7 @@ export function ModelsPage() {
       </Card>
 
       <EngineCard />
+      <OnlineAiCard />
     </div>
   );
 }

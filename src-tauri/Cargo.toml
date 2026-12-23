@@ -21,7 +21,7 @@ serde_json = "1"
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 reqwest = { version = "0.13", features = ["stream", "json"] }
-tokio = { version = "1", features = ["fs", "io-util", "process", "time", "sync"] }
+tokio = { version = "1", features = ["fs", "io-util", "process", "time", "sync", "macros"] }
 futures-util = "0.3"
 sha2 = "0.11"
 hex = "0.4"
@@ -35,6 +35,7 @@ csv = "1"
 pdf-extract = "0.12"
 rust_xlsxwriter = "0.106"
 percent-encoding = "2"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"

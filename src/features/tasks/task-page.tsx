@@ -3,9 +3,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAiReady } from "@/features/ai/use-ai-ready";
 import { EngineNeeded } from "@/features/grading/grading-page";
 import { rubricProblems } from "@/features/grading/rubric";
-import { useAppState } from "@/lib/app-state";
 import { cn } from "@/lib/utils";
 import { useTasks } from "./store";
 import { StudentReview } from "./student-review";
@@ -18,7 +18,7 @@ type Tab = "setup" | "students";
 export function TaskPage({ task, onGoToModels }: { task: Task; onGoToModels: () => void }) {
   const { t } = useTranslation();
   const { update, open } = useTasks();
-  const { engine } = useAppState();
+  const ai = useAiReady();
   const ready = task.rubric !== null && rubricProblems(task.rubric).length === 0;
   const [tab, setTab] = useState<Tab>(ready ? "students" : "setup");
   const [review, setReview] = useState<{ id: string; order: string[] } | null>(null);
@@ -61,7 +61,7 @@ export function TaskPage({ task, onGoToModels }: { task: Task; onGoToModels: () 
         </div>
       </div>
 
-      {engine?.state !== "ready" && <EngineNeeded onGoToModels={onGoToModels} />}
+      {!ai.grade && <EngineNeeded onGoToModels={onGoToModels} />}
 
       {tab === "setup" ? (
         <>

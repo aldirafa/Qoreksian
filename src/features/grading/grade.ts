@@ -1,5 +1,6 @@
 /** Runs the AI: reading or drafting a rubric, grading an answer, or giving feedback. */
-import { api, type ChatResult } from "@/lib/api";
+import { chat } from "@/features/ai/client";
+import type { ChatResult } from "@/lib/api";
 import { styleConfig } from "./feedback-style";
 import {
   DRAFT_SCHEMA,
@@ -57,7 +58,8 @@ async function ask<T>(
   // Report progress a few times a second, not on every token: each report re-renders
   // the page, which on a slow laptop takes CPU away from the AI itself.
   let reported = 0;
-  const result = await api.chat(
+  const result = await chat(
+    "grade",
     {
       messages: [
         { role: "system", content: system },

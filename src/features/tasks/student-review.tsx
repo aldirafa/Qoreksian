@@ -14,11 +14,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useAiReady } from "@/features/ai/use-ai-ready";
 import { RunNote } from "@/features/grading/job-status";
 import { CopyExportButtons, ResultView } from "@/features/grading/result-view";
 import type { GradeResult, Result } from "@/features/grading/session";
 import { useAiOwner } from "@/lib/ai-lock";
-import { useAppState } from "@/lib/app-state";
 import { confirmAction } from "@/lib/tauri";
 import { useQueue } from "./queue";
 import { QueueBar } from "./queue-bar";
@@ -61,9 +61,9 @@ export function StudentReview({
 }) {
   const { t } = useTranslation();
   const { updateStudent } = useTasks();
-  const { running, start } = useQueue();
-  const { engine } = useAppState();
+  const { running, errors, start } = useQueue();
   const aiOwner = useAiOwner();
+  const ai = useAiReady();
   const [editing, setEditing] = useState(false);
   const [showPages, setShowPages] = useState(false);
   const top = useRef<HTMLDivElement>(null);
@@ -82,7 +82,8 @@ export function StudentReview({
   const at = order.indexOf(s.id);
   const prev = at > 0 ? order[at - 1] : undefined;
   const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined;
-  const canGrade = engine?.state === "ready" && aiOwner === null && !!task.rubric;
+  const canGrade = ai.grade && aiOwner === null && !!task.rubric;
+  const canRead = ai.read && aiOwner === null;
   const checkingText = (s.pages?.length ?? 0) > 0 && s.transcript !== "checked";
   const set = (change: (x: Student) => Student) => updateStudent(task.id, s.id, change);
 
@@ -118,7 +119,7 @@ export function StudentReview({
 
   return (
     <div ref={top} className="flex scroll-mt-4 flex-col gap-4">
-      {running?.taskId === task.id && <QueueBar task={task} />}
+      {(running?.taskId === task.id || errors[task.id] != null) && <QueueBar task={task} />}
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="ghost" onClick={onBack}>
           <ArrowLeft />
@@ -162,7 +163,7 @@ export function StudentReview({
               taskId={task.id}
               student={s}
               reading={grading}
-              canRead={canGrade}
+              canRead={canRead}
               onRead={() => {
                 set((x) => ({ ...x, transcript: undefined, result: null, checked: false }));
                 void start(task.id, [studentId], { first: true });
