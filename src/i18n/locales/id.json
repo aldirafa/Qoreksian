@@ -630,6 +630,17 @@
     "question": "Soal",
     "format": "Format file",
     "max": "maks {{max}}",
-    "scoreRange": "skor {{range}}"
+    "scoreRange": "skor {{range}}",
+    "notes": "Catatan penilaian"
+  },
+  "calibration": {
+    "notes": "Catatan penilaian (opsional)",
+    "notesPlaceholder": "Contoh: contoh rekaan/hipotetis dihitung bukti lemah (level 2); kesimpulan yang tidak dijelaskan di isi tidak dapat level tertinggi.",
+    "notesHint": "Tulis cara Anda membaca kriteria ini yang tidak tertulis di level-levelnya. AI akan mengikutinya saat menilai.",
+    "option": "Belajar dari nilai yang sudah saya periksa",
+    "optionDesc": "Saat menilai siswa berikutnya, AI diberi sampai 2 jawaban siswa lain yang sudah Anda ubah atau tandai sudah dicek, sebagai patokan cara Anda menilai. Makin awal Anda memeriksa beberapa jawaban, makin cepat AI mengikuti.",
+    "count_one": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
+    "count_other": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
+    "risk": "Penilaian sedikit lebih lama karena AI membaca contohnya juga."
   }
 }

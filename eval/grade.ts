@@ -14,7 +14,8 @@ import { parseArgs } from "node:util";
 import type { FeedbackStyle } from "@/features/grading/feedback-style";
 import { gradeAnswer } from "@/features/grading/grade";
 import type { GradingContext } from "@/features/grading/prompts";
-import type { Rubric } from "@/features/grading/rubric";
+import { levelsAscending, type Rubric } from "@/features/grading/rubric";
+import { calibrationExamples, newStudent, newTask } from "@/features/tasks/task";
 import { api, type ChatRequest, type ChatResult } from "@/lib/api";
 
 type Scores = Record<string, number>;
@@ -56,12 +57,59 @@ const { values: args } = parseArgs({
     out: { type: "string" },
     report: { type: "string" },
     resume: { type: "boolean", default: false },
+    notes: { type: "boolean", default: false },
+    examples: { type: "boolean", default: false },
   },
 });
 
 const task = JSON.parse(readFileSync(join(args.data, "task.json"), "utf8")) as TaskFile;
 const answers = JSON.parse(readFileSync(join(args.data, "answers.json"), "utf8")) as Answer[];
 const criteria = task.rubric.criteria;
+
+// --notes: the teacher's grading notes per criterion (notes.json: criterion id → text).
+if (args.notes) {
+  const notes = JSON.parse(readFileSync(join(args.data, "notes.json"), "utf8")) as Record<
+    string,
+    string
+  >;
+  for (const c of criteria) c.notes = notes[c.id] ?? "";
+}
+
+/**
+ * --examples: the other answers the teacher scored, as the app would show them after the
+ * teacher checked them (leave one out: a student never sees its own answer).
+ */
+const teacherTask = newTask({
+  rubric: task.rubric,
+  students: answers.flatMap((a) => {
+    if (!a.teacher) return [];
+    const grades = criteria.flatMap((c) => {
+      const score = a.teacher?.[c.id];
+      if (score == null) return [];
+      const i = levelsAscending(c).findIndex((l) => score >= l.minScore && score <= l.maxScore);
+      const level = i >= 0 ? i + 1 : null;
+      return [
+        {
+          criterionId: c.id,
+          level,
+          score,
+          reason: "",
+          suggestion: "",
+          evidence: [],
+          ai: { level, score },
+        },
+      ];
+    });
+    return [
+      newStudent({
+        id: a.nis,
+        answer: a.answer,
+        checked: true,
+        result: { criteria: grades, keywords: [] },
+      }),
+    ];
+  }),
+});
 
 /** Same request the app's Rust side sends (src-tauri/src/llm.rs), without streaming. */
 function connectServer(url: string) {
@@ -153,6 +201,7 @@ async function grade(url: string): Promise<Results> {
       answer: a.answer,
       keywords: [],
       consistency: false,
+      examples: args.examples ? (id) => calibrationExamples(teacherTask, id, a.nis) : undefined,
       onProgress: () => {},
       isCancelled: () => false,
     });

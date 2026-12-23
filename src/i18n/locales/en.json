@@ -630,6 +630,17 @@
     "question": "Question",
     "format": "File format",
     "max": "max {{max}}",
-    "scoreRange": "score {{range}}"
+    "scoreRange": "score {{range}}",
+    "notes": "Grading notes"
+  },
+  "calibration": {
+    "notes": "Grading notes (optional)",
+    "notesPlaceholder": "E.g.: a made-up or hypothetical example counts as weak evidence (level 2); a conclusion not explained in the body cannot get the top level.",
+    "notesHint": "Write how you read this criterion where its levels do not say. The AI follows it when grading.",
+    "option": "Learn from the grades I checked",
+    "optionDesc": "When grading the next students, the AI is shown up to 2 other answers you changed or marked as checked, as a yardstick of how you grade. The earlier you check a few answers, the sooner the AI follows.",
+    "count_one": "{{count}} answer can be used as an example now.",
+    "count_other": "{{count}} answers can be used as examples now.",
+    "risk": "Grading takes a little longer because the AI reads the examples too."
   }
 }

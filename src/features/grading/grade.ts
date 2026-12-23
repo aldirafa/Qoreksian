@@ -10,6 +10,7 @@ import {
   feedbackPrompt,
   feedbackSchema,
   feedbackSystem,
+  type GradeExample,
   type GradingContext,
   gradePrompt,
   gradeSchema,
@@ -197,6 +198,8 @@ export async function gradeAnswer(opts: {
   answer: string;
   keywords: string[];
   consistency: boolean;
+  /** Answers the teacher graded, per criterion, for the AI to follow (calibration). */
+  examples?: (criterionId: string) => GradeExample[];
   onProgress: (p: GradeProgress) => void;
   /** Called after each criterion, so results show up as they come. */
   onCriterion?: (g: GradeOutcome["criteria"][number]) => void;
@@ -210,10 +213,11 @@ export async function gradeAnswer(opts: {
 
   for (const [index, c] of rubric.criteria.entries()) {
     if (opts.isCancelled()) break;
+    const prompt = gradePrompt(ctx, c, answer, opts.examples?.(c.id) ?? []);
     const run = (pass: 1 | 2) =>
       ask<RawGrade>(
         system,
-        gradePrompt(ctx, c, answer),
+        prompt,
         gradeSchema(ctx.style, c),
         maxTokens,
         (chars) => opts.onProgress({ index, total, pass, chars }),

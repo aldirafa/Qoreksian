@@ -3,6 +3,8 @@ import type { CriterionGrade } from "@/features/grading/grade";
 import type { Rubric } from "@/features/grading/rubric";
 import { friendlyName } from "./queue";
 import {
+  calibrationCount,
+  calibrationExamples,
   criteriaLeft,
   formulaChanges,
   formulaScore,
@@ -47,6 +49,41 @@ function grade(
     ...extra,
   };
 }
+
+describe("calibration examples", () => {
+  const ans = (name: string, g: CriterionGrade, checked = false) =>
+    newStudent({
+      name,
+      answer: `jawaban ${name}`,
+      checked,
+      result: { criteria: [g], keywords: [] },
+    });
+  const changed = (score: number) =>
+    grade("isi", score, { level: score, ai: { level: score + 1, score: score + 1 } });
+  const asIs = (score: number) =>
+    grade("isi", score, { level: score, ai: { level: score, score } });
+
+  it("prefers grades the teacher changed, then checked ones, at different levels", () => {
+    const task = newTask({
+      rubric,
+      students: [
+        ans("a", asIs(3)), // not checked: never an example
+        ans("b", asIs(2), true),
+        ans("c", changed(1)),
+        ans("d", changed(1)),
+        ans("e", asIs(4), true),
+      ],
+    });
+    const self = task.students[4]?.id ?? "";
+    expect(calibrationExamples(task, "isi", self).map((e) => e.answer)).toEqual([
+      "jawaban c",
+      "jawaban b",
+    ]);
+    expect(calibrationExamples(task, "bahasa", self)).toEqual([]);
+    expect(calibrationExamples({ ...task, calibrate: false }, "isi", self)).toEqual([]);
+    expect(calibrationCount(task)).toBe(4);
+  });
+});
 
 describe("class tasks", () => {
   const task = newTask({ rubric });

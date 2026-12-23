@@ -1,0 +1,6 @@
+{
+  "analisis-faktor-perubahan": "Klaim besar tanpa penjelasan atau tanpa bukti (misalnya generalisasi tentang masyarakat) tidak dihitung sebagai faktor pemicu.",
+  "mekanisme-pergeseran-opini": "Mekanisme harus menjelaskan bagaimana prosesnya berjalan dari simpati ke antipati, bukan hanya menyebut bahwa opini berubah atau menyebut istilah (misalnya 'persepsi moral') tanpa menjelaskan cara kerjanya.",
+  "penggunaan-bukti-empiris": "Contoh rekaan atau hipotetis ('misalnya ada seseorang yang...') yang tidak menyebut peristiwa nyata dihitung sebagai bukti lemah: paling tinggi level 2. Level 3 dan 4 hanya untuk peristiwa nyata yang disebut jelas (nama kasus, tempat, waktu, atau sumber). Tanpa contoh sama sekali: level 1.",
+  "kesimpulan-kritis": "Kesimpulan atau rekomendasi harus mengikuti dari penjelasan sebelumnya. Jika kesimpulan tiba-tiba memunculkan solusi atau hal baru (misalnya lembaga pengawas atau regulasi) yang tidak dibahas di penjelasan, jangan beri level 4; jika celahnya besar, paling tinggi level 2."
+}

@@ -26,7 +26,10 @@ export function rubricSheets(t: TFunction, r: Rubric): ExportSheet[] {
   const rows: (string | number | null)[][] = [];
   for (const c of r.criteria) {
     const levels = levelsAscending(c);
-    if (levels.length === 0) rows.push([c.name, c.description || null, null, null, 0, c.maxScore]);
+    // The teacher's grading notes go on the criterion's first row only.
+    const notes = () => (rows.at(-1)?.[0] === c.name ? null : c.notes?.trim() || null);
+    if (levels.length === 0)
+      rows.push([c.name, c.description || null, null, null, 0, c.maxScore, notes()]);
     for (const l of levels)
       rows.push([
         c.name,
@@ -35,6 +38,7 @@ export function rubricSheets(t: TFunction, r: Rubric): ExportSheet[] {
         l.description || null,
         l.minScore,
         l.maxScore,
+        notes(),
       ]);
   }
   return [
@@ -47,6 +51,7 @@ export function rubricSheets(t: TFunction, r: Rubric): ExportSheet[] {
         { header: t("rubricFile.levelDesc"), width: 60 },
         { header: t("rubricFile.minScore"), width: 10 },
         { header: t("rubricFile.maxScore"), width: 10 },
+        { header: t("rubricFile.notes"), width: 40 },
       ],
       rows,
     },
@@ -84,7 +89,9 @@ export function rubricFromSheets(sheets: SheetRows[], fallbackName: string): Rub
 
   const criteria: RubricCriterion[] = [];
   for (const row of table.rows.slice(1)) {
-    const [cname = "", cdesc = "", label = "", ldesc = "", min, max] = row.map((x) => x.trim());
+    const [cname = "", cdesc = "", label = "", ldesc = "", min, max, notes = ""] = row.map((x) =>
+      x.trim(),
+    );
     let c = criteria.at(-1);
     // A blank criterion cell continues the one above, as when cells are merged.
     if (!c || (cname && cname !== c.name)) {
@@ -92,6 +99,7 @@ export function rubricFromSheets(sheets: SheetRows[], fallbackName: string): Rub
       criteria.push(c);
     }
     if (!c.description && cdesc) c.description = cdesc;
+    if (!c.notes && notes) c.notes = notes;
     const hi = score(max);
     const lo = min ? score(min) : hi;
     if (!label && !ldesc) {
@@ -127,6 +135,7 @@ export function rubricText(t: TFunction, r: Rubric): string {
       const range = t("rubricFile.scoreRange", { range: formatRange(l.minScore, l.maxScore) });
       lines.push(`- ${[head, `(${range})`].filter(Boolean).join(" ")}: ${l.description}`);
     }
+    if (c.notes?.trim()) lines.push("", `${t("calibration.notes")}: ${c.notes.trim()}`);
   });
   return lines.join("\n");
 }

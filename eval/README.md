@@ -41,6 +41,8 @@ bun eval/grade.ts --data eval/data/simpati-antipati --url http://127.0.0.1:8090 
 
 - Tanpa `--all`, hanya jawaban yang punya skor guru yang dinilai.
 - `--style ringkas|lengkap` mengganti gaya dari `task.json`.
+- `--notes` memakai catatan penilaian guru dari `notes.json` (id kriteria → teks).
+- `--examples` memberi AI sampai 2 jawaban lain yang dinilai guru per kriteria, seperti opsi "Belajar dari nilai yang sudah saya periksa" di app (siswa tidak pernah melihat jawabannya sendiri).
 - `--resume` melanjutkan putaran yang terhenti (dengan `--out` yang sama).
 - `--report hasil.json` menulis ulang laporan dari hasil yang tersimpan, tanpa menilai lagi.
 

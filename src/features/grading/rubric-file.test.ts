@@ -9,6 +9,7 @@ const isi: RubricCriterion = {
   id: "a",
   name: "Isi",
   description: "Ketepatan isi",
+  notes: "Contoh rekaan dihitung bukti lemah.",
   maxScore: 0,
   levels: [
     { id: "1", label: "Kurang", description: "Tidak relevan", minScore: 1, maxScore: 1 },

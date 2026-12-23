@@ -26,7 +26,14 @@ import { api, isAppError } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
 import { confirmAction, inDesktop } from "@/lib/tauri";
 import { useTasks } from "./store";
-import { criteriaLeft, gradable, type Student, type StudentResult, type Task } from "./task";
+import {
+  calibrationExamples,
+  criteriaLeft,
+  gradable,
+  type Student,
+  type StudentResult,
+  type Task,
+} from "./task";
 
 export type Running = {
   taskId: string;
@@ -151,6 +158,8 @@ export function QueueProvider({ children }: { children: ReactNode }) {
         answer: s.answer,
         keywords: [],
         consistency: task.consistency,
+        // Read the task again per criterion: the teacher may check answers meanwhile.
+        examples: (criterionId) => calibrationExamples(get(task.id) ?? task, criterionId, s.id),
         onProgress,
         onCriterion: (g) => {
           const now = Date.now();
@@ -179,7 +188,7 @@ export function QueueProvider({ children }: { children: ReactNode }) {
         return { ...x, result: { criteria: x.result?.criteria ?? [], keywords, run } };
       });
     },
-    [updateStudent],
+    [get, updateStudent],
   );
 
   const start = useCallback(

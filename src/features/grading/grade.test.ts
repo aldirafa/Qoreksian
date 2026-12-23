@@ -70,6 +70,31 @@ describe("grading prompts", () => {
     const schema = gradeSchema("ringkas", isi as never) as { properties: Record<string, object> };
     expect(Object.keys(schema.properties)).toEqual(["bukti", "alasan", "level", "skor", "saran"]);
     expect(schema.properties.skor).toEqual({ type: "integer", minimum: 0, maximum: 20 });
+    expect(prompt).not.toContain("Catatan guru");
+    expect(prompt).not.toContain("<contoh>");
+  });
+
+  it("adds the teacher's notes and graded examples before the answer", () => {
+    const [isi] = rubric.criteria;
+    const long = `${"kata ".repeat(300)}akhir`;
+    const prompt = gradePrompt(
+      ctx,
+      { ...isi, notes: "Contoh rekaan = bukti lemah." } as never,
+      ANSWER,
+      [
+        { answer: "Banjir di Jakarta 2020.", level: 3, score: 18 },
+        { answer: long, level: 1, score: 5 },
+      ],
+    );
+    expect(prompt).toContain(
+      "Catatan guru tentang cara menilai kriteria ini (ikuti catatan ini): Contoh rekaan = bukti lemah.",
+    );
+    expect(prompt).toContain(
+      '<contoh>\nBanjir di Jakarta 2020.\n</contoh>\nNilai guru: Level 3 "Sangat baik", skor 18',
+    );
+    expect(prompt).toContain('Nilai guru: Level 1 "Kurang", skor 5');
+    expect(prompt).not.toContain("akhir");
+    expect(prompt.indexOf("<contoh>")).toBeLessThan(prompt.indexOf("<jawaban>"));
   });
 });
 
