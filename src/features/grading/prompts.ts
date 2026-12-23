@@ -106,11 +106,10 @@ export type GradingContext = {
  * that did not follow from the essay, and miscounted against "1 / 2 / at least 3" levels.
  */
 const GRADING_RULES = [
-  "Cara memilih level: bandingkan jawaban dengan deskripsi setiap level, mulai dari yang tertinggi. Pilih level tertinggi yang SEMUA syaratnya benar-benar terlihat di jawaban; jika ragu di antara dua level, pilih yang lebih rendah.",
+  "Cara memilih level: bandingkan jawaban dengan deskripsi setiap level, lalu pilih level yang deskripsinya paling sesuai dengan isi jawaban.",
   "Jika deskripsi level menyebut jumlah (misalnya 1, 2, atau minimal 3), hitung dulu berapa yang benar-benar ada di jawaban, sebutkan jumlah itu di 'alasan', lalu pilih level yang sesuai dengan jumlah itu.",
-  "Bukti, data, atau contoh dihitung sebagai bukti nyata hanya jika konkret: menyebut peristiwa, tokoh, tempat, waktu, angka, atau sumber tertentu. Contoh umum atau rekaan ('misalnya ada seseorang yang...') adalah ilustrasi, bukan bukti nyata.",
-  "Kesimpulan atau saran dalam jawaban dinilai dari seberapa kuat ia didukung penjelasan sebelumnya. Kesimpulan yang muncul tiba-tiba atau tidak dijelaskan dasarnya tidak layak mendapat level tertinggi.",
-  "Klaim yang tidak dijelaskan atau tidak didukung tidak dihitung sebagai analisis.",
+  "Bukti nyata menyebut peristiwa, tokoh, tempat, waktu, angka, atau sumber tertentu. Contoh umum atau rekaan ('misalnya ada seseorang yang...') adalah bukti yang lemah: hitung sebagai bukti yang kurang tepat atau kurang mendukung, bukan sebagai bukti yang relevan dan tepat.",
+  "Sebelum memberi level tertinggi untuk kesimpulan, rekomendasi, atau saran yang ditulis siswa, periksa apakah setiap hal di kesimpulan itu sudah dibahas di penjelasan sebelumnya. Jika ada yang muncul tiba-tiba tanpa dasar di penjelasan, pilih level di bawahnya.",
   "'alasan' harus sesuai dengan level yang dipilih: jelaskan mengapa jawaban memenuhi level itu dan, jika bukan level tertinggi, apa yang kurang untuk naik satu level.",
 ].join(" ");
 
