@@ -685,5 +685,23 @@
       "aiLower": "AI lebih rendah",
       "meanDiff": "Rata-rata selisih skor"
     }
+  },
+  "pdf": {
+    "perStudent": "PDF feedback per siswa",
+    "combined": "PDF feedback gabungan (untuk dicetak)",
+    "hint": "Berisi nilai, level yang dicapai, saran, catatan guru, dan jawaban dengan bukti yang disorot. Alasan AI untuk guru tidak ikut. Hanya siswa yang semua kriterianya sudah dinilai.",
+    "pickFolder": "Pilih folder untuk PDF siswa",
+    "making": "Membuat PDF {{done}} dari {{total}}…",
+    "makingAll": "Membuat PDF untuk {{total}} siswa…",
+    "fileSuffix": "feedback",
+    "uncheckedConfirm_one": "{{count}} siswa belum Anda tandai sudah dicek. Nilai di PDF adalah rekomendasi AI yang belum Anda periksa. Tetap buat PDF?",
+    "uncheckedConfirm_other": "{{count}} siswa belum Anda tandai sudah dicek. Nilai di PDF adalah rekomendasi AI yang belum Anda periksa. Tetap buat PDF?",
+    "question": "Soal",
+    "total": "Jumlah",
+    "feedback": "Masukan per kriteria",
+    "levelReached": "Yang sudah kamu capai",
+    "answer": "Jawabanmu",
+    "markedHint": "Bagian yang disorot adalah bukti yang dipakai untuk menilai.",
+    "levelOf": "Level {{n}} dari {{total}}"
   }
 }

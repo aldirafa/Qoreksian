@@ -162,6 +162,9 @@ export const api = {
   keepAwake: (on: boolean) => invoke<boolean>("keep_awake", { on }),
   exportXlsx: (path: string, sheets: ExportSheet[]) =>
     invoke<void>("export_xlsx", { path, sheets }),
+  /** Bytes go raw, not as a JSON array of numbers; the path in a header. */
+  savePdf: (path: string, bytes: Uint8Array) =>
+    invoke<void>("save_pdf", bytes, { headers: { "x-path": encodeURIComponent(path) } }),
 };
 
 export type ExportSheet = {

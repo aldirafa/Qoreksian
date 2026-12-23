@@ -305,6 +305,21 @@ async fn export_xlsx(path: String, sheets: Vec<export::Sheet>) -> Result<()> {
     .map_err(|e| AppError::Engine(e.to_string()))?
 }
 
+/// The PDF comes as raw bytes (not JSON numbers); the path in a percent-encoded header.
+#[tauri::command]
+fn save_pdf(request: tauri::ipc::Request<'_>) -> Result<()> {
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
+        return Err(AppError::InvalidFile("expected PDF bytes".into()));
+    };
+    let path = request
+        .headers()
+        .get("x-path")
+        .and_then(|v| v.to_str().ok())
+        .map(|v| percent_encoding::percent_decode_str(v).decode_utf8_lossy().into_owned())
+        .ok_or_else(|| AppError::InvalidFile("missing path".into()))?;
+    export::write_pdf(std::path::Path::new(&path), bytes)
+}
+
 // ---------------------------------------------------------------------- app
 
 /// Where to look for llama-server: an explicit override, the bundled copy, then the
@@ -373,6 +388,7 @@ pub fn run() {
             sheet_rows,
             keep_awake,
             export_xlsx,
+            save_pdf,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Qoreksian")

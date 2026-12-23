@@ -685,5 +685,23 @@
       "aiLower": "AI lower",
       "meanDiff": "Mean score difference"
     }
+  },
+  "pdf": {
+    "perStudent": "Feedback PDF per student",
+    "combined": "Combined feedback PDF (to print)",
+    "hint": "Scores, the level reached, suggestions, the teacher's note and the answer with the evidence highlighted. The AI's reasons for the teacher are left out. Only students with every criterion graded.",
+    "pickFolder": "Choose a folder for the students' PDFs",
+    "making": "Making PDF {{done}} of {{total}}…",
+    "makingAll": "Making the PDF for {{total}} students…",
+    "fileSuffix": "feedback",
+    "uncheckedConfirm_one": "{{count}} student is not marked as checked. Their scores in the PDF are the AI's suggestion, not checked by you. Make the PDFs anyway?",
+    "uncheckedConfirm_other": "{{count}} students are not marked as checked. Their scores in the PDF are the AI's suggestion, not checked by you. Make the PDFs anyway?",
+    "question": "Question",
+    "total": "Total",
+    "feedback": "Feedback per criterion",
+    "levelReached": "What you reached",
+    "answer": "Your answer",
+    "markedHint": "Highlighted parts are the evidence used for grading.",
+    "levelOf": "Level {{n}} of {{total}}"
   }
 }

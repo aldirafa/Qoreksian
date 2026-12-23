@@ -22,6 +22,7 @@ import { confirmAction } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 import { AddAnswer } from "./add-answer";
 import { suggestionsText, taskSheets } from "./export";
+import { FeedbackPdfButtons } from "./feedback-pdf-buttons";
 import { FinalScorePanel } from "./final-score";
 import { ImportPanel, SaveClassForm } from "./import-panel";
 import { useQueue } from "./queue";
@@ -310,6 +311,7 @@ function ExportBar({ task }: { task: Task }) {
           {t("classes.saveAs")}
         </Button>
       </div>
+      <FeedbackPdfButtons task={task} onError={setError} onDone={setExported} />
       {exported && (
         <p className="text-muted-foreground text-sm">{t("result.exported", { path: exported })}</p>
       )}
