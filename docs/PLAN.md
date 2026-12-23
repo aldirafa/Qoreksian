@@ -395,6 +395,15 @@ qoreksian/
 | **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                       |
 | **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                            |
 
+**Catatan untuk Fase 6** (permintaan Desember 2026):
+
+- Update otomatis, supaya guru tidak perlu mengunduh installer manual tiap ada versi baru.
+- Wiki dipisah bahasanya: panduan guru dalam Bahasa Indonesia, panduan pengembang (halaman `Dev-*`) dalam Bahasa Inggris.
+- README dirapikan dengan skill `beautify-github-readme`.
+- Catatan rilis (release notes) untuk tiap versi.
+
+**Urutan berikutnya** (disepakati Desember 2026): §9 ketelitian penilaian → Fase 5 (output & polish) → Fase 4 (tulisan tangan dan file per siswa, dengan pilihan AI lokal atau AI online yang mencontoh qoreksiin: lokal tetap bawaan, online dipilih sendiri dengan penjelasan risiko dan konfirmasi) → Fase 6.
+
 ## 13. Risiko & hal yang perlu diputuskan
 
 - **Code signing (diputuskan: tidak dulu):** Windows menampilkan peringatan SmartScreen ("More info" → "Run anyway"); macOS menganggap app "rusak" sampai pengguna menjalankan `xattr -cr`. Build macOS memakai ad-hoc signing (`signingIdentity: "-"`) supaya jalan di Apple Silicon. Bisa ditinjau ulang kalau app dipakai lebih luas.

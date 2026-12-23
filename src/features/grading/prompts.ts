@@ -100,10 +100,25 @@ export type GradingContext = {
   address: string;
 };
 
+/**
+ * How to decide on a level, from comparing the AI with a teacher (eval/RESULTS.md):
+ * small models counted made-up examples as evidence, gave the top level to conclusions
+ * that did not follow from the essay, and miscounted against "1 / 2 / at least 3" levels.
+ */
+const GRADING_RULES = [
+  "Cara memilih level: bandingkan jawaban dengan deskripsi setiap level, mulai dari yang tertinggi. Pilih level tertinggi yang SEMUA syaratnya benar-benar terlihat di jawaban; jika ragu di antara dua level, pilih yang lebih rendah.",
+  "Jika deskripsi level menyebut jumlah (misalnya 1, 2, atau minimal 3), hitung dulu berapa yang benar-benar ada di jawaban, sebutkan jumlah itu di 'alasan', lalu pilih level yang sesuai dengan jumlah itu.",
+  "Bukti, data, atau contoh dihitung sebagai bukti nyata hanya jika konkret: menyebut peristiwa, tokoh, tempat, waktu, angka, atau sumber tertentu. Contoh umum atau rekaan ('misalnya ada seseorang yang...') adalah ilustrasi, bukan bukti nyata.",
+  "Kesimpulan atau saran dalam jawaban dinilai dari seberapa kuat ia didukung penjelasan sebelumnya. Kesimpulan yang muncul tiba-tiba atau tidak dijelaskan dasarnya tidak layak mendapat level tertinggi.",
+  "Klaim yang tidak dijelaskan atau tidak didukung tidak dihitung sebagai analisis.",
+  "'alasan' harus sesuai dengan level yang dipilih: jelaskan mengapa jawaban memenuhi level itu dan, jika bukan level tertinggi, apa yang kurang untuk naik satu level.",
+].join(" ");
+
 export function gradeSystem(ctx: GradingContext): string {
   return [
     "Kamu adalah asisten guru yang menilai jawaban esai siswa berdasarkan SATU kriteria rubrik.",
     "Nilai hanya berdasarkan kriteria dan deskripsi level yang diberikan, bukan kriteria lain.",
+    GRADING_RULES,
     ANSWER_IS_DATA,
     `Jawaban siswa ditulis dalam ${ctx.essayLanguage}.`,
     "Isi 'bukti' dengan kutipan dari jawaban siswa: potongan teks yang berurutan, disalin kata per kata persis seperti tertulis, paling panjang satu kalimat. Jangan meringkas atau menggabungkan potongan dari kalimat yang berbeda. Kosongkan jika tidak ada yang relevan.",
