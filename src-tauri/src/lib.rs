@@ -315,7 +315,11 @@ fn save_pdf(request: tauri::ipc::Request<'_>) -> Result<()> {
         .headers()
         .get("x-path")
         .and_then(|v| v.to_str().ok())
-        .map(|v| percent_encoding::percent_decode_str(v).decode_utf8_lossy().into_owned())
+        .map(|v| {
+            percent_encoding::percent_decode_str(v)
+                .decode_utf8_lossy()
+                .into_owned()
+        })
         .ok_or_else(|| AppError::InvalidFile("missing path".into()))?;
     export::write_pdf(std::path::Path::new(&path), bytes)
 }

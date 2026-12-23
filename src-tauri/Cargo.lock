@@ -2964,6 +2964,7 @@ dependencies = [
  "hex",
  "libc",
  "pdf-extract",
+ "percent-encoding",
  "quick-xml",
  "rand",
  "reqwest",
