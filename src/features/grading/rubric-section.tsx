@@ -31,7 +31,7 @@ import { type RubricRun, useGrading } from "./session";
 
 type ErrorInfo = { message: string; detail?: string } | null;
 
-function fileStem(path: string) {
+export function fileStem(path: string) {
   const name = path.split(/[\\/]/).pop() ?? path;
   return name.replace(/\.[^.]+$/, "");
 }

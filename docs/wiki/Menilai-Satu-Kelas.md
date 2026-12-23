@@ -43,12 +43,14 @@ Kira-kira untuk 35 siswa × 3 kriteria, gaya Ringkas, model Ringan:
 | MacBook Air M1 8 GB       | ±40–45 menit |
 | Laptop Windows (CPU saja) | ±60–65 menit |
 
+Contoh nyata: laptop Windows (CPU), model Ringan, gaya Lengkap, 26 siswa × 4 kriteria selesai dalam ±1 jam 38 menit (±56 detik per kriteria). Perkiraan di app memakai kecepatan laptop Anda sendiri dan makin tepat setelah beberapa siswa.
+
 Dengan cek konsistensi, waktunya sekitar 2×. Jadi **mulai, lalu tinggal saja**:
 
-- Laptop dijaga supaya tidak tidur selama penilaian berjalan (layar tetap boleh mati). Di Mac, **jangan tutup layarnya**: menutup layar tetap membuat Mac tidur. Colokkan ke listrik.
+- Laptop dijaga supaya tidak tidur selama penilaian berjalan (layar tetap boleh mati). Di Mac, **jangan tutup layarnya**: menutup layar tetap membuat Mac tidur. **Colokkan ke listrik** supaya baterai tidak habis di tengah jalan.
 - Anda boleh membuka halaman lain di app. Selama satu kelas dinilai, halaman Periksa jawaban menunggu dulu, karena AI hanya bisa mengerjakan satu hal sekaligus.
-- **Jeda** menghentikan penilaian sementara; **Lanjutkan** meneruskan dari siswa berikutnya. Kriteria yang sudah selesai tidak dinilai ulang.
-- Kalau app ditutup di tengah jalan, buka lagi tugasnya dan tekan **Lanjutkan**.
+- **Jeda** menghentikan penilaian sementara; **Lanjutkan** meneruskan dari siswa berikutnya. Kriteria yang sudah selesai tidak dinilai ulang. Setelah menekan Jeda, tunggu beberapa detik sampai AI berhenti.
+- Kalau app ditutup di tengah jalan, app bertanya dulu. Tidak ada yang hilang: buka lagi tugasnya dan tekan **Lanjutkan**.
 - Kalau AI gagal untuk satu kriteria, siswa itu ditandai **perlu dicek** dan antrian tetap jalan. Kalau mesin AI bermasalah, penilaian berhenti dan hasil yang sudah ada tetap tersimpan.
 - Setelah selesai, app menampilkan berapa siswa yang dinilai, lama waktunya, dan model yang dipakai. Catatan ini hanya di layar, tidak ikut ke ekspor.
 

@@ -24,7 +24,8 @@
     "copied": "Copied",
     "desktopOnly": "This feature is only available in the desktop app.",
     "optional": "optional",
-    "stop": "Stop"
+    "stop": "Stop",
+    "yes": "Yes"
   },
   "home": {
     "status_title": "App status",
@@ -323,7 +324,10 @@
       "read": "Read by AI in {{time}}",
       "draft": "Drafted by AI in {{time}}",
       "grade": "Done in {{time}}"
-    }
+    },
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "hours": "{{hours}} h",
+    "minutes": "{{minutes}} min"
   },
   "result": {
     "title": "Grading result",
@@ -380,12 +384,19 @@
   },
   "rubrics": {
     "title": "Saved rubrics",
-    "desc": "Rubrics you have saved. Use them again to grade other answers.",
-    "empty": "No saved rubrics yet. Save a rubric from the Grade an answer page.",
+    "desc": "Rubrics you have saved. Use one again to grade other answers, or export it to Excel to use on another laptop.",
+    "empty": "No saved rubrics yet. Save a rubric from the Grade an answer page, or import a rubric file from another laptop.",
     "use": "Use",
     "delete": "Delete",
     "deleteConfirm": "Delete the rubric “{{name}}”?",
-    "savedAt": "saved {{date}}"
+    "savedAt": "saved {{date}}",
+    "import": "Import rubric file",
+    "importDesc": "Choose a rubric Excel file exported from Qoreksian on another laptop. The rubric loads exactly as it was, without the AI.",
+    "imported": "Rubric “{{name}}” added.",
+    "notRubricFile": "This is not a Qoreksian rubric file. Rubrics in other files (Word, Excel, PDF) can be read by the AI on the Grade page, with Upload a file.",
+    "export": "Export to Excel",
+    "exported": "Rubric saved to {{path}}. On the other laptop, open it from Saved rubrics → Import rubric file.",
+    "copy": "Copy as text"
   },
   "tasks": {
     "title": "Class tasks",
@@ -458,7 +469,7 @@
     "estimate_other": "About {{time}} for {{count}} criteria, from this laptop's speed.",
     "estimateRough_one": "Roughly {{time}} for {{count}} criterion; more accurate after the first student.",
     "estimateRough_other": "Roughly {{time}} for {{count}} criteria; more accurate after the first student.",
-    "leaveIt": "You can leave it running; the laptop is kept awake.",
+    "leaveIt": "You can leave it running; the laptop is kept awake. Plug it in so the battery does not run out halfway.",
     "grading": "Grading {{name}} ({{index}} of {{total}})",
     "progress": "Class grading progress",
     "elapsed": "{{time}} so far",
@@ -479,7 +490,9 @@
     "maySleep": "This laptop could not be kept awake. Set it not to sleep while plugged in, or touch it now and then.",
     "noStudents": "Add students' answers first: import from Excel/CSV or paste them one at a time.",
     "finished_one": "Grading finished: {{count}} student.",
-    "finished_other": "Grading finished: {{count}} students."
+    "finished_other": "Grading finished: {{count}} students.",
+    "stoppingHint": "Waiting for the AI to stop; this can take a few seconds. Closing the app now loses nothing: results so far are saved and the rest can be resumed.",
+    "closeConfirm": "A class is still being graded. Close the app now?\n\nResults so far are saved. When you open the app again, open the task and press Resume."
   },
   "review": {
     "back": "Back to the list",
@@ -601,5 +614,22 @@
     "deleteNow_one": "Delete {{count}} task",
     "deleteNow_other": "Delete {{count}} tasks",
     "keep": "Cancel, don't delete now"
+  },
+  "rubricFile": {
+    "rubricSheet": "Rubric",
+    "infoSheet": "Info",
+    "criterion": "Criterion",
+    "criterionDesc": "Criterion description",
+    "level": "Level",
+    "levelDesc": "Level description",
+    "minScore": "Min score",
+    "maxScore": "Max score",
+    "item": "Item",
+    "value": "Value",
+    "name": "Rubric name",
+    "question": "Question",
+    "format": "File format",
+    "max": "max {{max}}",
+    "scoreRange": "score {{range}}"
   }
 }

@@ -55,9 +55,26 @@ export function describeGradingError(t: ReturnType<typeof useTranslation>["t"], 
 /** "1 menit 12 detik" or "45 detik". */
 export function formatDuration(t: ReturnType<typeof useTranslation>["t"], ms: number) {
   const total = Math.max(1, Math.round(ms / 1000));
+  if (total >= 3600) {
+    const all = Math.round(total / 60);
+    return t("job.hoursMinutes", { hours: Math.floor(all / 60), minutes: all % 60 });
+  }
   const minutes = Math.floor(total / 60);
   const seconds = total % 60;
   return minutes ? t("job.minutesSeconds", { minutes, seconds }) : t("job.seconds", { seconds });
+}
+
+/**
+ * A time still to come, rounded so it does not jump about: to the minute under an hour (at least one),
+ * to five minutes above.
+ */
+export function formatEstimate(t: ReturnType<typeof useTranslation>["t"], ms: number) {
+  const minutes = ms / 60000;
+  if (minutes < 60) return t("job.minutes", { minutes: Math.max(1, Math.round(minutes)) });
+  const all = Math.round(minutes / 5) * 5;
+  const hours = Math.floor(all / 60);
+  const rest = all % 60;
+  return rest ? t("job.hoursMinutes", { hours, minutes: rest }) : t("job.hours", { hours });
 }
 
 /** After the AI is done: how long it took and with which model, for the teacher's records. */

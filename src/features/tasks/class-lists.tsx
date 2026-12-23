@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { newId } from "@/features/grading/rubric";
+import { confirmAction } from "@/lib/tauri";
 import { useTasks } from "./store";
 import type { ClassList } from "./task";
 
@@ -15,7 +16,7 @@ export function ClassLists() {
   const [editing, setEditing] = useState<string | null>(null);
 
   async function del(c: ClassList) {
-    if (!window.confirm(t("classes.deleteConfirm", { name: c.name }))) return;
+    if (!(await confirmAction(t("classes.deleteConfirm", { name: c.name })))) return;
     await removeClass(c.id);
   }
 

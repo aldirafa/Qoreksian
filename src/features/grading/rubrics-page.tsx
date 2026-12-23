@@ -1,28 +1,87 @@
-import { ClipboardCheck, Trash2 } from "lucide-react";
+import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
+import { Check, ClipboardCheck, ClipboardCopy, FileDown, FileUp, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { api } from "@/lib/api";
+import { confirmAction, inDesktop } from "@/lib/tauri";
+import { describeGradingError } from "./job-status";
+import { safeFileName } from "./result-view";
 import { type Rubric, rubricMax } from "./rubric";
+import { rubricFromSheets, rubricSheets, rubricText } from "./rubric-file";
+import { ErrorAlert, fileStem } from "./rubric-section";
 import { useGrading } from "./session";
 
-/** Saved rubrics: use one for grading, or delete it. */
+type ErrorInfo = { message: string; detail?: string } | null;
+
+/** Saved rubrics: use one for grading, take it to another laptop, or delete it. */
 export function RubricsPage({ onUse }: { onUse: () => void }) {
   const { t, i18n } = useTranslation();
   const { setRubric, update, job } = useGrading();
   const [rubrics, setRubrics] = useState<Rubric[] | null>(null);
+  const [error, setError] = useState<ErrorInfo>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+  const desktop = inDesktop();
 
   const load = useCallback(async () => setRubrics(await api.rubricsList<Rubric>()), []);
   useEffect(() => {
     void load();
   }, [load]);
 
+  async function attempt(work: () => Promise<void>) {
+    setError(null);
+    setNotice(null);
+    try {
+      await work();
+    } catch (e) {
+      setError(describeGradingError(t, e));
+    }
+  }
+
   async function remove(r: Rubric) {
-    if (!window.confirm(t("rubrics.deleteConfirm", { name: r.name || t("rubric.untitled") })))
+    if (
+      !(await confirmAction(t("rubrics.deleteConfirm", { name: r.name || t("rubric.untitled") })))
+    )
       return;
     await api.rubricDelete(r.id);
     await load();
+  }
+
+  const importFile = () =>
+    attempt(async () => {
+      const picked = await openDialog({
+        multiple: false,
+        filters: [{ name: "Excel", extensions: ["xlsx", "xls", "ods"] }],
+      });
+      if (typeof picked !== "string") return;
+      const rubric = rubricFromSheets(await api.sheetRows(picked), fileStem(picked));
+      if (!rubric) {
+        setError({ message: t("rubrics.notRubricFile") });
+        return;
+      }
+      await api.rubricSave(rubric);
+      await load();
+      setNotice(t("rubrics.imported", { name: rubric.name || t("rubric.untitled") }));
+    });
+
+  const exportFile = (r: Rubric) =>
+    attempt(async () => {
+      const path = await saveDialog({
+        defaultPath: `${safeFileName(r.name || t("rubric.untitled"))}.xlsx`,
+        filters: [{ name: "Excel", extensions: ["xlsx"] }],
+      });
+      if (!path) return;
+      await api.exportXlsx(path, rubricSheets(t, r));
+      setNotice(t("rubrics.exported", { path }));
+    });
+
+  async function copy(r: Rubric) {
+    await navigator.clipboard.writeText(rubricText(t, r));
+    setCopied(r.id);
+    setTimeout(() => setCopied((c) => (c === r.id ? null : c)), 2000);
   }
 
   return (
@@ -31,6 +90,23 @@ export function RubricsPage({ onUse }: { onUse: () => void }) {
         <h2 className="font-semibold text-2xl">{t("rubrics.title")}</h2>
         <p className="text-muted-foreground">{t("rubrics.desc")}</p>
       </div>
+      {desktop && (
+        <div className="flex flex-col gap-2">
+          <div>
+            <Button variant="outline" onClick={() => void importFile()}>
+              <FileUp />
+              {t("rubrics.import")}
+            </Button>
+          </div>
+          <p className="text-muted-foreground text-sm">{t("rubrics.importDesc")}</p>
+        </div>
+      )}
+      {notice && (
+        <Alert>
+          <AlertDescription className="break-all">{notice}</AlertDescription>
+        </Alert>
+      )}
+      <ErrorAlert error={error} />
       {rubrics?.length === 0 && <p className="text-muted-foreground">{t("rubrics.empty")}</p>}
       {rubrics?.map((r) => (
         <Card key={r.id}>
@@ -55,7 +131,7 @@ export function RubricsPage({ onUse }: { onUse: () => void }) {
                 </li>
               ))}
             </ul>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button
                 disabled={job !== null}
                 onClick={() => {
@@ -66,6 +142,16 @@ export function RubricsPage({ onUse }: { onUse: () => void }) {
               >
                 <ClipboardCheck />
                 {t("rubrics.use")}
+              </Button>
+              {desktop && (
+                <Button variant="outline" onClick={() => void exportFile(r)}>
+                  <FileDown />
+                  {t("rubrics.export")}
+                </Button>
+              )}
+              <Button variant="outline" onClick={() => void copy(r)}>
+                {copied === r.id ? <Check /> : <ClipboardCopy />}
+                {copied === r.id ? t("common.copied") : t("rubrics.copy")}
               </Button>
               <Button variant="ghost" onClick={() => void remove(r)}>
                 <Trash2 />

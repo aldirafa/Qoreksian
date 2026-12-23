@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useGrading } from "@/features/grading/session";
 import { preferences, type TaskCleanup } from "@/lib/preferences";
+import { confirmAction } from "@/lib/tauri";
 import { ClassLists } from "./class-lists";
 import { useQueue } from "./queue";
 import { useTasks } from "./store";
@@ -100,7 +101,9 @@ function TaskCard({ task }: { task: Task }) {
   });
 
   async function del() {
-    if (!window.confirm(t("tasks.deleteConfirm", { name: task.name || t("tasks.untitled") })))
+    if (
+      !(await confirmAction(t("tasks.deleteConfirm", { name: task.name || t("tasks.untitled") })))
+    )
       return;
     await remove(task.id);
   }

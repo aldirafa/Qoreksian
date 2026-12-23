@@ -11,13 +11,16 @@ export function speedKey(modelId: string | null, style: FeedbackStyle, consisten
   return `${modelId ?? "?"}|${style}|${consistency ? 2 : 1}`;
 }
 
-/** Adds one measurement; recent ones count more, as the laptop warms up or cools down. */
+/**
+ * Adds one measurement; recent ones count more, as the laptop warms up or cools down,
+ * but not so much that one slow criterion swings the estimate.
+ */
 export function recordCriterionTime(key: string, ms: number) {
   if (!(ms > 0)) return;
   const speeds = preferences.speeds();
   const seconds = ms / 1000;
   const old = speeds[key];
-  speeds[key] = old ? old * 0.7 + seconds * 0.3 : seconds;
+  speeds[key] = old ? old * 0.8 + seconds * 0.2 : seconds;
   preferences.setSpeeds(speeds);
 }
 

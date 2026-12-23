@@ -28,6 +28,7 @@ import {
 } from "./grade";
 import type { GradingContext } from "./prompts";
 import type { Rubric } from "./rubric";
+import { rubricFromSheets } from "./rubric-file";
 import { recordCriterionTime, speedKey } from "./speed";
 
 export type Settings = {
@@ -227,8 +228,19 @@ export function GradingProvider({
   );
 
   const importRubricFile = useCallback(
-    (path: string, name: string) =>
-      guard({ kind: "readFile" }, async () => {
+    async (path: string, name: string) => {
+      // A rubric file saved by Qoreksian loads as it is, without the AI.
+      if (/\.(xlsx|xls|ods)$/i.test(path)) {
+        const exact = await api
+          .sheetRows(path)
+          .then((sheets) => rubricFromSheets(sheets, name))
+          .catch(() => null);
+        if (exact) {
+          setRubric(exact, false);
+          return;
+        }
+      }
+      return guard({ kind: "readFile" }, async () => {
         const started = Date.now();
         const text = await api.documentText(path);
         if (cancelled.current) return;
@@ -238,7 +250,8 @@ export function GradingProvider({
         );
         if (!cancelled.current)
           setRubric(rubric, false, rubricRun("read", started, modelId.current));
-      }),
+      });
+    },
     [guard, setRubric],
   );
 

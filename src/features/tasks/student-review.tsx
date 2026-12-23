@@ -18,6 +18,7 @@ import { CopyExportButtons, ResultView } from "@/features/grading/result-view";
 import type { GradeResult, Result } from "@/features/grading/session";
 import { useAiOwner } from "@/lib/ai-lock";
 import { useAppState } from "@/lib/app-state";
+import { confirmAction } from "@/lib/tauri";
 import { useQueue } from "./queue";
 import { QueueBar } from "./queue-bar";
 import { useTasks } from "./store";
@@ -91,8 +92,8 @@ export function StudentReview({
     }));
   }
 
-  function regrade() {
-    if (s?.result && !window.confirm(t("review.regradeConfirm"))) return;
+  async function regrade() {
+    if (s?.result && !(await confirmAction(t("review.regradeConfirm")))) return;
     set((x) => ({ ...x, result: null, checked: false }));
     void start(task.id, [studentId], { first: true });
   }
@@ -247,8 +248,8 @@ function AnswerEditor({
       <div className="flex gap-2">
         <Button
           disabled={!text.trim() || text === student.answer}
-          onClick={() => {
-            if (student.result && !window.confirm(t("review.editConfirm"))) return;
+          onClick={async () => {
+            if (student.result && !(await confirmAction(t("review.editConfirm")))) return;
             onSave(text);
           }}
         >
