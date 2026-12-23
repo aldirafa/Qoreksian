@@ -3,6 +3,7 @@ import {
   ClipboardPaste,
   FileUp,
   FolderOpen,
+  LayoutTemplate,
   MessageSquareText,
   PenLine,
   Save,
@@ -28,6 +29,7 @@ import { describeGradingError, JobStatus, RunNote } from "./job-status";
 import { emptyRubric, type Rubric, rubricMax, rubricProblems } from "./rubric";
 import { RubricEditor } from "./rubric-editor";
 import { type RubricRun, useGrading } from "./session";
+import { TEMPLATE_IDS, type TemplateId, templateInfo, templateRubric } from "./templates";
 
 type ErrorInfo = { message: string; detail?: string } | null;
 
@@ -123,7 +125,7 @@ function RubricSources({
   onError: (e: ErrorInfo) => void;
   forClass?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { settings, update, setRubric, importRubricFile, importRubricText, draftRubric } =
     useGrading();
   const [saved, setSaved] = useState<Rubric[]>([]);
@@ -164,28 +166,46 @@ function RubricSources({
 
   return (
     <div className="flex flex-col gap-4">
-      {saved.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <FolderOpen className="size-4 text-muted-foreground" aria-hidden />
-          <Select
-            onValueChange={(id) => {
-              const r = saved.find((x) => x.id === id);
-              if (r) setRubric(r, true);
-            }}
-          >
-            <SelectTrigger className="w-72" aria-label={t("rubric.pickSaved")}>
-              <SelectValue placeholder={t("rubric.pickSaved")} />
-            </SelectTrigger>
-            <SelectContent>
-              {saved.map((r) => (
-                <SelectItem key={r.id} value={r.id}>
-                  {r.name || t("rubric.untitled")}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      )}
+      <div className="flex flex-wrap items-center gap-2">
+        {saved.length > 0 && (
+          <>
+            <FolderOpen className="size-4 text-muted-foreground" aria-hidden />
+            <Select
+              onValueChange={(id) => {
+                const r = saved.find((x) => x.id === id);
+                if (r) setRubric(r, true);
+              }}
+            >
+              <SelectTrigger className="w-72" aria-label={t("rubric.pickSaved")}>
+                <SelectValue placeholder={t("rubric.pickSaved")} />
+              </SelectTrigger>
+              <SelectContent>
+                {saved.map((r) => (
+                  <SelectItem key={r.id} value={r.id}>
+                    {r.name || t("rubric.untitled")}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        )}
+        <LayoutTemplate className="size-4 text-muted-foreground" aria-hidden />
+        <Select
+          value=""
+          onValueChange={(id) => setRubric(templateRubric(id as TemplateId, i18n.language))}
+        >
+          <SelectTrigger className="w-72" aria-label={t("templates.pick")}>
+            <SelectValue placeholder={t("templates.pick")} />
+          </SelectTrigger>
+          <SelectContent>
+            {TEMPLATE_IDS.map((id) => (
+              <SelectItem key={id} value={id}>
+                {templateInfo(id, i18n.language).name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
         <SourceButton

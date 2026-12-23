@@ -703,5 +703,13 @@
     "answer": "Your answer",
     "markedHint": "Highlighted parts are the evidence used for grading.",
     "levelOf": "Level {{n}} of {{total}}"
+  },
+  "templates": {
+    "title": "Rubric templates",
+    "desc": "General rubrics by kind of question, for any subject. Adapt one to your question before grading with it.",
+    "pick": "Start from a template…",
+    "use": "Use",
+    "copy": "Copy to my rubrics",
+    "copied": "\"{{name}}\" was copied to your saved rubrics. Change it to fit your question."
   }
 }

@@ -703,5 +703,13 @@
     "answer": "Jawabanmu",
     "markedHint": "Bagian yang disorot adalah bukti yang dipakai untuk menilai.",
     "levelOf": "Level {{n}} dari {{total}}"
+  },
+  "templates": {
+    "title": "Template rubrik",
+    "desc": "Rubrik umum per jenis soal, tidak terikat mata pelajaran. Sesuaikan dulu dengan soal Anda sebelum dipakai menilai.",
+    "pick": "Mulai dari template…",
+    "use": "Pakai",
+    "copy": "Salin ke rubrik saya",
+    "copied": "\"{{name}}\" disalin ke rubrik tersimpan. Silakan ubah sesuai soal Anda."
   }
 }

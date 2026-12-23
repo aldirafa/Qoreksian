@@ -1,5 +1,14 @@
 import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
-import { Check, ClipboardCheck, ClipboardCopy, FileDown, FileUp, Trash2 } from "lucide-react";
+import {
+  Check,
+  ClipboardCheck,
+  ClipboardCopy,
+  CopyPlus,
+  FileDown,
+  FileUp,
+  LayoutTemplate,
+  Trash2,
+} from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -13,6 +22,7 @@ import { type Rubric, rubricMax } from "./rubric";
 import { rubricFromSheets, rubricSheets, rubricText } from "./rubric-file";
 import { ErrorAlert, fileStem } from "./rubric-section";
 import { useGrading } from "./session";
+import { TEMPLATE_IDS, templateInfo, templateRubric } from "./templates";
 
 type ErrorInfo = { message: string; detail?: string } | null;
 
@@ -161,6 +171,59 @@ export function RubricsPage({ onUse }: { onUse: () => void }) {
           </CardContent>
         </Card>
       ))}
+
+      <section className="flex flex-col gap-3">
+        <div>
+          <h3 className="font-semibold text-lg">{t("templates.title")}</h3>
+          <p className="text-muted-foreground text-sm">{t("templates.desc")}</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {TEMPLATE_IDS.map((id) => {
+            const info = templateInfo(id, i18n.language);
+            return (
+              <Card key={id}>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <LayoutTemplate className="size-4" aria-hidden />
+                    {info.name}
+                  </CardTitle>
+                  <CardDescription>{info.summary}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    disabled={job !== null}
+                    onClick={() => {
+                      update({ mode: "rubric" });
+                      setRubric(templateRubric(id, i18n.language));
+                      onUse();
+                    }}
+                  >
+                    <ClipboardCheck />
+                    {t("templates.use")}
+                  </Button>
+                  {desktop && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        void attempt(async () => {
+                          await api.rubricSave(templateRubric(id, i18n.language));
+                          await load();
+                          setNotice(t("templates.copied", { name: info.name }));
+                        })
+                      }
+                    >
+                      <CopyPlus />
+                      {t("templates.copy")}
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
