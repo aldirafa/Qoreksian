@@ -47,4 +47,6 @@ Tanpa langkah 2, macOS akan bilang app "rusak" (_damaged_). Perintah itu hanya m
 
 ## Langkah berikutnya
 
+Saat pertama dibuka, app menampilkan **panduan awal** empat langkah: janji privasi, cek RAM dan model AI, beberapa tips, lalu pilihan mulai dari mana. Panduan ini bisa dilewati dan dibuka lagi dari **Beranda → Buka lagi panduan awal**.
+
 Pasang model AI: [Memasang model AI](Memasang-Model-AI).
