@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PROVIDERS } from "@/features/ai/providers";
 import { consented, useAiSettings } from "@/features/ai/settings";
 import { EngineStateBadge } from "@/features/models/engine-card";
+import { UpdateCheck } from "@/features/update/update-check";
 import { useAppState } from "@/lib/app-state";
 import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
 
@@ -97,7 +98,10 @@ export function HomePage({
             {info && (
               <>
                 <dt className="text-muted-foreground">{t("home.version")}</dt>
-                <dd>{info.version}</dd>
+                <dd className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {info.version}
+                  {desktop && <UpdateCheck />}
+                </dd>
                 <dt className="text-muted-foreground">{t("home.platform")}</dt>
                 <dd>
                   {info.os} / {info.arch}

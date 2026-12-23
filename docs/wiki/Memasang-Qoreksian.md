@@ -4,7 +4,7 @@
 
 | Sistem  | Minimal                                                       | Installer                        |
 | ------- | ------------------------------------------------------------- | -------------------------------- |
-| Windows | Windows 10/11, RAM 8 GB                                       | `.exe` (disarankan) atau `.msi`  |
+| Windows | Windows 10/11, RAM 8 GB                                       | `.exe`                           |
 | Mac     | macOS 13.3+, **Apple Silicon** (M1 atau lebih baru), RAM 8 GB | `.dmg`                           |
 | Linux   | RAM 8 GB                                                      | `.AppImage`, `.deb`, atau `.rpm` |
 
@@ -14,7 +14,9 @@ Siapkan juga ruang disk kosong: sekitar **4 GB** untuk model Ringan atau **8 GB*
 
 ## Mengambil installer
 
-Belum ada rilis resmi. Selama uji coba, installer dibuat lewat GitHub Actions (workflow **Build installers**) dan dibagikan oleh pengembang. Begitu ada rilis, installer bisa diunduh dari halaman [Releases](https://github.com/aldirafa/qoreksian/releases).
+Unduh installer dari halaman [Releases](https://github.com/aldirafa/qoreksian/releases). Ambil file di bagian **Assets** yang sesuai laptop Anda.
+
+Kalau sebelumnya memasang versi uji coba dari file `.msi`, hapus dulu lewat **Settings → Apps** sebelum memasang `.exe`. Tugas, rubrik, dan model AI tidak ikut terhapus.
 
 ## Peringatan saat membuka app
 
@@ -44,6 +46,14 @@ Tanpa langkah 2, macOS akan bilang app "rusak" (_damaged_). Perintah itu hanya m
 
 - `.AppImage`: klik kanan → Properties → izinkan dijalankan sebagai program, atau `chmod +x Qoreksian*.AppImage`.
 - `.deb` / `.rpm`: pasang lewat pengelola paket seperti biasa.
+
+## Update
+
+Setelah terpasang, Qoreksian mengecek versi baru setiap kali dibuka (kalau ada internet). Kalau ada, muncul pemberitahuan di atas halaman berisi apa yang baru, dengan tombol **Pasang dan mulai ulang**. Tidak ada yang terpasang tanpa Anda klik, dan tombolnya tidak bisa dipakai selama AI sedang bekerja. Tugas, nilai, rubrik, dan model AI tetap tersimpan.
+
+Anda juga bisa mengecek sendiri di **Beranda → Status aplikasi → Cek update**.
+
+Update otomatis jalan untuk installer Windows `.exe`, Mac, dan Linux `.AppImage`. Kalau memakai `.deb` atau `.rpm`, unduh dan pasang versi baru secara manual.
 
 ## Langkah berikutnya
 

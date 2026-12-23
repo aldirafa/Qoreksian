@@ -12,7 +12,7 @@ _A desktop app that helps teachers grade essay answers against a rubric, using a
 
 | OS                          | Format installer            |
 | --------------------------- | --------------------------- |
-| Windows 10/11               | `.exe` (NSIS), `.msi`       |
+| Windows 10/11               | `.exe` (NSIS)               |
 | macOS 13.3+ (Apple Silicon) | `.dmg`                      |
 | Linux                       | `.AppImage`, `.deb`, `.rpm` |
 

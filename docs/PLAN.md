@@ -413,6 +413,8 @@ qoreksian/
 - README dirapikan dengan skill `beautify-github-readme`.
 - Catatan rilis (release notes) untuk tiap versi.
 
+**Fase 6 (Desember 2026), bagian 1:** update otomatis lewat GitHub Releases (ditandatangani, dipasang hanya setelah guru klik, tidak saat AI bekerja), catatan rilis dari `CHANGELOG.md`, versi beta pertama `0.2.0-beta.1`. Windows hanya `.exe`. Bagian 2: wiki dipisah bahasa dan README dirapikan.
+
 **Fase 5 (Desember 2026):** PDF feedback per siswa dan gabungan, empat template rubrik umum, panduan awal (onboarding), catatan penilaian per kriteria, kalibrasi dari nilai yang sudah diperiksa guru, dan statistik ketelitian AI yang disimpan lokal (angka saja, diekspor manual). Uji lapangan dengan guru menunggu sekolah masuk (Januari 2027), sekalian dengan Fase 4.
 
 **Fase 4 (Desember 2026):** impor file per siswa (Word/PDF/teks/foto, banyak halaman), membaca tulisan tangan dengan AI lokal plus layar cek transkrip, dan AI online opsional (Gemini, OpenRouter, Anthropic, OpenAI-compatible) dengan tiga pilihan global: semua lokal (bawaan), online hanya untuk membaca foto, atau online untuk membaca dan menilai. Key di keychain sistem, izin per layanan yang bisa dicabut; kalau layanan online gagal, antrian dijeda dan menawarkan lanjut dengan AI lokal. Uji dengan tulisan tangan siswa asli menunggu Januari 2027.

@@ -7,7 +7,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageSelect } from "@/components/language-select";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -21,6 +21,8 @@ import { Onboarding } from "@/features/onboarding/onboarding";
 import { CleanupNotice } from "@/features/tasks/cleanup-notice";
 import { useQueue } from "@/features/tasks/queue";
 import { TasksPage } from "@/features/tasks/tasks-page";
+import { checkForUpdate } from "@/features/update/update";
+import { UpdateBanner } from "@/features/update/update-banner";
 import { preferences } from "@/lib/preferences";
 import { inDesktop } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
@@ -42,6 +44,10 @@ export default function App() {
   const desktop = inDesktop();
   const { running } = useQueue();
   const [guide, setGuide] = useState(() => desktop && !preferences.onboarded());
+
+  useEffect(() => {
+    if (desktop && !import.meta.env.DEV) void checkForUpdate(false);
+  }, [desktop]);
 
   return (
     <div className="flex h-dvh flex-col">
@@ -92,6 +98,7 @@ export default function App() {
 
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
+            {desktop && <UpdateBanner />}
             {desktop && <CleanupNotice />}
             {page !== "home" && !desktop ? (
               <Alert>
