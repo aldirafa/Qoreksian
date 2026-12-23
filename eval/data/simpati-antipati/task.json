@@ -1,0 +1,159 @@
+{
+  "name": "Test 30",
+  "question": "Analisis bagaimana fenomena yang semula memunculkan simpati publik berubah menjadi antipati publik!\"",
+  "essayLanguage": "Bahasa Indonesia",
+  "feedbackLanguage": "Bahasa Indonesia",
+  "style": "lengkap",
+  "address": "nama",
+  "rubric": {
+    "id": "simpati-antipati",
+    "name": "Simpati menjadi antipati",
+    "question": "Analisis bagaimana fenomena yang semula memunculkan simpati publik berubah menjadi antipati publik!\"",
+    "criteria": [
+      {
+        "id": "analisis-faktor-perubahan",
+        "name": "Analisis Faktor Perubahan",
+        "description": "",
+        "maxScore": 0,
+        "levels": [
+          {
+            "id": "ana-1",
+            "label": "Analisis Faktor Perubahan",
+            "description": "Tidak menyebutkan faktor pemicu atau hanya menyalahkan tanpa bukti konkret.",
+            "minScore": 1,
+            "maxScore": 1
+          },
+          {
+            "id": "ana-2",
+            "label": "Analisis Faktor Perubahan",
+            "description": "Menyebutkan 1 faktor pemicu perubahan atau contoh yang kurang relevan.",
+            "minScore": 2,
+            "maxScore": 2
+          },
+          {
+            "id": "ana-3",
+            "label": "Analisis Faktor Perubahan",
+            "description": "Menyebutkan 2 faktor pemicu perubahan dengan contoh yang cukup jelas.",
+            "minScore": 3,
+            "maxScore": 3
+          },
+          {
+            "id": "ana-4",
+            "label": "Analisis Faktor Perubahan",
+            "description": "Menyebutkan minimal 3 faktor pemicu perubahan dengan contoh kasus yang relevan dan detail.",
+            "minScore": 4,
+            "maxScore": 4
+          }
+        ]
+      },
+      {
+        "id": "mekanisme-pergeseran-opini",
+        "name": "Mekanisme Pergeseran Opini",
+        "description": "",
+        "maxScore": 0,
+        "levels": [
+          {
+            "id": "mek-1",
+            "label": "Mekanisme Pergeseran Opini",
+            "description": "Tidak menjelaskan mekanisme pergeseran atau penjelasannya tidak logis.",
+            "minScore": 1,
+            "maxScore": 1
+          },
+          {
+            "id": "mek-2",
+            "label": "Mekanisme Pergeseran Opini",
+            "description": "Menjelaskan mekanisme pergeseran opini dengan alur yang terputus-putus atau kurang mendalam.",
+            "minScore": 2,
+            "maxScore": 2
+          },
+          {
+            "id": "mek-3",
+            "label": "Mekanisme Pergeseran Opini",
+            "description": "Menjelaskan mekanisme pergeseran opini dengan alur yang cukup jelas namun ada sedikit kesenjangan logika.",
+            "minScore": 3,
+            "maxScore": 3
+          },
+          {
+            "id": "mek-4",
+            "label": "Mekanisme Pergeseran Opini",
+            "description": "Menjelaskan mekanisme pergeseran opini dengan alur logis lengkap dan hubungan sebab-akibat yang jelas.",
+            "minScore": 4,
+            "maxScore": 4
+          }
+        ]
+      },
+      {
+        "id": "penggunaan-bukti-empiris",
+        "name": "Penggunaan Bukti Empiris",
+        "description": "",
+        "maxScore": 0,
+        "levels": [
+          {
+            "id": "pen-1",
+            "label": "Penggunaan Bukti Empiris",
+            "description": "Tidak menggunakan bukti empiris atau hanya menggunakan opini pribadi tanpa data pendukung.",
+            "minScore": 1,
+            "maxScore": 1
+          },
+          {
+            "id": "pen-2",
+            "label": "Penggunaan Bukti Empiris",
+            "description": "Menggunakan 1 bukti empiris atau bukti yang tidak mendukung argumen dengan baik.",
+            "minScore": 2,
+            "maxScore": 2
+          },
+          {
+            "id": "pen-3",
+            "label": "Penggunaan Bukti Empiris",
+            "description": "Menggunakan 2 bukti empiris yang relevan namun kurang tepat dalam konteks argumen.",
+            "minScore": 3,
+            "maxScore": 3
+          },
+          {
+            "id": "pen-4",
+            "label": "Penggunaan Bukti Empiris",
+            "description": "Menggunakan minimal 3 bukti empiris yang relevan dan dikutip dengan tepat untuk mendukung argumen.",
+            "minScore": 4,
+            "maxScore": 4
+          }
+        ]
+      },
+      {
+        "id": "kesimpulan-kritis",
+        "name": "Kesimpulan Kritis",
+        "description": "",
+        "maxScore": 0,
+        "levels": [
+          {
+            "id": "kes-1",
+            "label": "Kesimpulan Kritis",
+            "description": "Tidak menyimpulkan atau kesimpulan hanya mengulang pertanyaan tanpa nilai tambah.",
+            "minScore": 1,
+            "maxScore": 1
+          },
+          {
+            "id": "kes-2",
+            "label": "Kesimpulan Kritis",
+            "description": "Menyimpulkan dengan pandangan umum tanpa analisis mendalam atau implikasi jangka panjang.",
+            "minScore": 2,
+            "maxScore": 2
+          },
+          {
+            "id": "kes-3",
+            "label": "Kesimpulan Kritis",
+            "description": "Menyimpulkan dengan pandangan yang cukup baik namun kurang mendalam atau implikasinya terbatas.",
+            "minScore": 3,
+            "maxScore": 3
+          },
+          {
+            "id": "kes-4",
+            "label": "Kesimpulan Kritis",
+            "description": "Menyimpulkan dengan pandangan kritis yang mendalam, memberikan implikasi jangka panjang yang luas dan solutif.",
+            "minScore": 4,
+            "maxScore": 4
+          }
+        ]
+      }
+    ]
+  }
+}

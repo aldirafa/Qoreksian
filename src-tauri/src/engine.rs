@@ -606,6 +606,11 @@ pub fn server_args(
         "--reasoning".into(),
         "off".into(),
         "--no-webui".into(),
+        // The host-memory prompt cache defaults to 8 GiB, which alone can fill an 8 GB
+        // laptop (and got the 12B model killed in a benchmark). With one slot it adds
+        // little: the slot keeps its own cached prefix anyway.
+        "--cache-ram".into(),
+        "0".into(),
         // Never reach out to the network (e.g. to fetch models).
         "--offline".into(),
     ];
@@ -835,6 +840,7 @@ mod tests {
         assert!(joined.contains("--port 4242"));
         assert!(joined.contains("--mmproj /m/mm.gguf"));
         assert!(joined.contains("--offline"));
+        assert!(joined.contains("--cache-ram 0"));
         assert!(!joined.contains("--api-key"), "key goes via env, not argv");
         assert!(!joined.contains("--device"));
 

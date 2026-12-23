@@ -356,6 +356,13 @@ Langkah 1–7 sudah dikerjakan. Langkah 8 menunggu format asli; langkah 9 menung
 - Kumpulan **esai contoh berlabel** (dinilai guru sungguhan) dalam beberapa bahasa → skrip benchmark untuk membandingkan model/prompt: selisih rata-rata dengan nilai guru, konsistensi antar-run, kecepatan per perangkat.
 - Butuh bantuan kamu / guru yang kamu kenal untuk mengumpulkan contoh ini (anonim).
 
+**Status (Desember 2026):** skrip benchmark dan dataset pertama ada di [`eval/`](../eval/README.md).
+Hasil pertama ([`eval/RESULTS.md`](../eval/RESULTS.md)): AI sama persis dengan guru di sekitar 63%
+skor dan selisih paling banyak 1 di 92–98%. Aturan umum di prompt dan model yang lebih besar
+tidak memperbaikinya; sebagian besar selisih berasal dari tafsiran guru yang tidak tertulis di
+rubrik. Langkah yang paling menjanjikan: memberi AI catatan penilaian guru per kriteria, atau
+contoh jawaban yang sudah dinilai guru.
+
 ## 10. Alur UI (garis besar)
 
 1. **Onboarding:** pilih bahasa UI → cek RAM → download/import model.
@@ -394,6 +401,15 @@ qoreksian/
 | **4. Tulisan tangan**  | Transkripsi vision + layar verifikasi; banyak file Word/PDF per siswa                                                        | Nilai dari foto dan file                              |
 | **5. Output & polish** | Export XLSX/PDF, i18n, template rubrik, onboarding                                                                           | Siap diuji guru                                       |
 | **6. Rilis**           | Installer, auto-update, panduan guru                                                                                         | Versi beta                                            |
+
+**Catatan untuk Fase 6** (permintaan Desember 2026):
+
+- Update otomatis, supaya guru tidak perlu mengunduh installer manual tiap ada versi baru.
+- Wiki dipisah bahasanya: panduan guru dalam Bahasa Indonesia, panduan pengembang (halaman `Dev-*`) dalam Bahasa Inggris.
+- README dirapikan dengan skill `beautify-github-readme`.
+- Catatan rilis (release notes) untuk tiap versi.
+
+**Urutan berikutnya** (disepakati Desember 2026): §9 ketelitian penilaian → Fase 5 (output & polish) → Fase 4 (tulisan tangan dan file per siswa, dengan pilihan AI lokal atau AI online yang mencontoh qoreksiin: lokal tetap bawaan, online dipilih sendiri dengan penjelasan risiko dan konfirmasi) → Fase 6.
 
 ## 13. Risiko & hal yang perlu diputuskan
 
