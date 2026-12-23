@@ -11,10 +11,12 @@ export function HomePage({
   onGoToModels,
   onGoToGrading,
   onGoToTasks,
+  onShowGuide,
 }: {
   onGoToModels: () => void;
   onGoToGrading: () => void;
   onGoToTasks: () => void;
+  onShowGuide: () => void;
 }) {
   const { t } = useTranslation();
   const { models, engine } = useAppState();
@@ -114,6 +116,11 @@ export function HomePage({
         <ShieldCheck className="size-4" aria-hidden />
         {t("home.privacy")}
       </p>
+      {desktop && (
+        <Button variant="link" className="self-start px-0" onClick={onShowGuide}>
+          {t("onboarding.reopen")}
+        </Button>
+      )}
     </>
   );
 }

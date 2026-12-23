@@ -711,5 +711,47 @@
     "use": "Use",
     "copy": "Copy to my rubrics",
     "copied": "\"{{name}}\" was copied to your saved rubrics. Change it to fit your question."
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}",
+    "skip": "Skip",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "reopen": "Open the getting-started guide again",
+    "welcome": {
+      "title": "Welcome to Qoreksian",
+      "intro": "Qoreksian helps you check students' essay answers against a rubric: a score per criterion, reasons for you, and suggestions for the student.",
+      "privacyTitle": "Student answers stay on this laptop",
+      "privacy": "The AI runs on your own laptop. Students' answers, names and grades are not sent to the internet. The internet is used once, to download the AI model.",
+      "teacherTitle": "You decide the grades",
+      "teacher": "The AI's grades are suggestions. You can change levels, scores and suggestions before sharing them."
+    },
+    "model": {
+      "title": "Get the AI ready",
+      "intro": "Qoreksian needs one AI model installed on this laptop (once; a few GB).",
+      "laptop": "This laptop has {{ram}} of RAM. Recommended: the {{tier}} model.",
+      "ready": "Installed: {{names}}. The AI is ready.",
+      "missing": "No model is installed yet. Download the recommended one on the AI Model page, or import the model file from a USB drive.",
+      "go": "Open the AI Model page"
+    },
+    "tips": {
+      "title": "A few tips",
+      "powerTitle": "Plug in the charger when grading a class",
+      "power": "Grading a class can take over an hour. The laptop is kept awake, and the queue can be paused and resumed at any time, even after closing the app.",
+      "checkTitle": "Check the first few answers",
+      "check": "Change grades you disagree with, or mark them as checked. The AI uses those answers as examples of how you grade for the next students.",
+      "notesTitle": "Write grading notes in the rubric",
+      "notes": "If a rule is not written in the rubric (e.g. \"a made-up example is weak evidence\"), add it to that criterion's grading notes. The AI follows it."
+    },
+    "start": {
+      "title": "Where would you like to start?",
+      "one": "Grade one answer",
+      "oneDesc": "Try it first with one answer and one rubric.",
+      "class": "Grade a class",
+      "classDesc": "Import answers from Excel or Google Forms and grade them all.",
+      "templates": "See rubric templates",
+      "templatesDesc": "No rubric yet? Start from a template for your kind of question."
+    }
   }
 }

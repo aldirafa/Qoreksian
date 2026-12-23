@@ -17,6 +17,7 @@ const KEYS = {
   taskCleanup: "qoreksian.taskCleanup",
   importColumns: "qoreksian.importColumns",
   speed: "qoreksian.secondsPerCriterion",
+  onboarded: "qoreksian.onboarded",
 } as const;
 
 /** Delete class tasks not opened for this many days, or never ("manual"). */
@@ -76,6 +77,9 @@ export const preferences = {
   setConsistency: (on: boolean) => write(KEYS.consistency, on ? "1" : "0"),
   taskCleanup: () => read<TaskCleanup>(KEYS.taskCleanup, ["manual", "30", "90", "180"], "manual"),
   setTaskCleanup: (c: TaskCleanup) => write(KEYS.taskCleanup, c),
+  /** The first-run guide was finished or skipped. */
+  onboarded: () => readText(KEYS.onboarded, "") === "1",
+  setOnboarded: () => write(KEYS.onboarded, "1"),
   importColumns: () => readJson<ImportColumns>(KEYS.importColumns, {}),
   setImportColumns: (c: ImportColumns) => write(KEYS.importColumns, JSON.stringify(c)),
   /** Measured seconds per graded criterion, keyed by model, style and consistency. */
