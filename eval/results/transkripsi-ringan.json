@@ -1,0 +1,38 @@
+{
+  "label": "Ringan",
+  "model": "/root/.local/share/id.qoreksian.app/models/qwen3.5-4b-q4km/Qwen3.5-4B-Q4_K_M.gguf",
+  "side": 1280,
+  "startedAt": "2026-12-23T11:16:26.833Z",
+  "read": [
+    {
+      "nis": "24001",
+      "text": "Fenomena berubahnya simpati publik menjadi antipati merupakan bentuk perubahan sosial pada tataran sikap dan opini kolektif.\n\nContohnya penggalangan dana untuk orang sakit yang viral di media sosial dan memicu empati luas, tetapi kemudian terungkap dana diselewengkan atau kisahya direkayasa. Prosesnya melalui tiga tahap. Pertama, tahap simpati: narasi penderitaan dibingkai (framing) oleh media dan disebarakan secara viral, sehingga publik tergerak karena nilai solidaritas dan tolong-menolong. Kedua, tahap disonansi: muncul bukti atau klarifikasi yang bertentangan dengan citra awal. Ketiga, tahap antipati: publik merasa dibohongi, kepercayaan sosial (social trust) runtuh, lalu muncul kemarahan moral yang diwujudkan dalam komentar negatif, boikot, hingga cancel culture. Faktor pendorongnya adalah kemajuan teknologi informasi yang mempercepat penyebaran opini, rendahnya literasi digital sehingga orang percaya sebelum memverifikasi, dan lemahnya akuntabilitas penggalang dana. Dampaknya, perubahan ini berlangsung cepat seperti revolusi opini dan menurunkan kepercayaan terhadap aksi sosial yang tulus sehingga",
+      "pageMs": [91057],
+      "imageTokens": [1325]
+    },
+    {
+      "nis": "24004",
+      "text": "Fenomena ini terjadi karena globalisasi membuat harga barang naik sehingga masyarakat tidak lagi simpati. Dulu masyarakat Indonesia sangat ramah karena masih zaman kerajaan, tetapi sekarang karena adanya revolusi industri 4.0 semua orang menjadi egois. Perubahan ini disebabkan oleh bertambahnya jumlah penduduk dan inflasi. Jadi kesimpulannya antipati muncul karena ekonomi.",
+      "pageMs": [62111],
+      "imageTokens": [1285]
+    },
+    {
+      "nis": "24009",
+      "text": "Fenomena ini menunjukkan bahwa opini publik adalah bentuk perubahan sosial yang sangat cair dan mudah digerakkan. Sebagai kasus, seorang pedagang kecil yang viral karena dagangannya tidak laku mendapat banjir pembeli dan donasi. Simpati muncul dari nilai empati dan gotong royong. Namun ketika muncul unggahan yang menunjukkan bahwa ia sebenarnya berbohong dan tidak sungguh-sungguh miskin, publik merasa dimanipulasi. Antipati tumbuh karena terjadi benturan antara harapan (ekspektasi) publik dan kenyataan. Prosesnya dipercepat oleh algoritma media sosial yang memperkuat konten emosional, efek bandwagon, serta budaya komentar yang cenderung menghakimi sebelum mencari fakta (echo chamber). Dari sisi dampak, kasus semacam ini menimbulkan kecurigaan terhadap orang yang benar-benar butuh bantuan sehingga solidaritas sosial menurun. Kesimpulannya,",
+      "pageMs": [81170],
+      "imageTokens": [1285]
+    },
+    {
+      "nis": "24013",
+      "text": "Fenomena simpati yang berubah menjadi antipati dapat dianalisis dari sudut pandang perubahan sosial sebagai berikut. Pertama, simpati publik terbentuk karena adanya persepsi bahwa seseorang atau kelompok adalah korban yang layak ditolong. Persepsi ini dibentuk oleh pemberitaan media dan viralitas di internet. Kedua, perubahan terjadi ketika persepsi itu terbantahkan oleh fakta baru, misalnya kasus lembaga donasi yang menyalahgunakan dana publik atau korban yang ternyata melakukan kebohongan. Ketiga, publik bereaksi dengan antipati karena merasa nilai dan norma sosial dilanggar, terutama kejujuran dan amanah. Menurut saya perubahan ini dipengaruhi oleh faktor eksternal berupa teknologi komunikasi, serta faktor internal berupa tingkat kepercayaan masyarakat. Dampak positifnya adalah meningkatnya tuntutan transparansi dan kontrol sosial, sedangkan dampak negatifnya adalah munculnya penghakiman massa dan menurunnya empati terhadap korban asli. Jadi, masyarakat perlu lebih kritis dan tidak mudah terbawa emosi.",
+      "pageMs": [85165],
+      "imageTokens": [1325]
+    },
+    {
+      "nis": "24027",
+      "text": "Fenomena perubahan simpati menjadi antipati publik merupakan perubahan sosial pada ranah opini yang sangat dipengaruhi ekosistem digital. Kasus yang bisa dijadikan contoh adalah kasus penyelewengan dana lembaga filantropi yang selama bertahun-tahun dipercaya masyarakat, atau kasus pengemis online yang mengeksploitasi rasa iba. Analisisnya dapat dibagi menjadi tiga dimensi. Dimensi penyebab: faktor internal berupa penjimpanan perilaku dan ketidakjujuran pihak tertentu; faktor eksternal berupa pemberitaan, algoritma yang menguatkan konten emosional, dan rendahnya literasi digital. Dimensi proses: simpati terbentuk melalui framing korban, lalu terjadi keterbukaan informasi yang mematahkan\n\nframing tersebut, kemudian terjadi kekecewaan kolektif yang menyebar secara viral hingga membentuk antipati. Dimensi dampak: terjadi erosi kepercayaan sosial, penurunan donasi yang merugikan penerima bantuan yang sah, sekaligus meningkatnya tuntutan akuntabilitas lembaga. Apabila dikaitkan dengan konsep perubahan sosial, fenomena ini termasuk perubahan cepat (revolusi) pada aspek sikap, yang tidak diikuti perubahan struktur kelembagaan sehingga rentan berulang. Karena itu, perlu penguatan regulasi pengawasan donasi, edukasi verifikasi informasi, dan budaya empati yang rasional agar solidaritas sosial tetap terjaga tanpa mudah dieksploitasi.",
+      "pageMs": [72398, 78578],
+      "imageTokens": [1285, 1325]
+    }
+  ]
+}

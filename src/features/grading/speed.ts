@@ -24,6 +24,22 @@ export function recordCriterionTime(key: string, ms: number) {
   preferences.setSpeeds(speeds);
 }
 
+/** Reading one handwritten page, before it is measured: Ringan on a 4-core CPU. */
+const DEFAULT_PAGE_SECONDS = 75;
+
+const pageKey = (modelId: string | null) => `read|${modelId ?? "?"}`;
+
+export function recordPageTime(modelId: string | null, ms: number) {
+  recordCriterionTime(pageKey(modelId), ms);
+}
+
+export function secondsPerPage(modelId: string | null): { seconds: number; measured: boolean } {
+  const measured = preferences.speeds()[pageKey(modelId)];
+  return measured
+    ? { seconds: measured, measured: true }
+    : { seconds: DEFAULT_PAGE_SECONDS, measured: false };
+}
+
 export function secondsPerCriterion(
   modelId: string | null,
   style: FeedbackStyle,

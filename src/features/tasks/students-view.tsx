@@ -4,6 +4,7 @@ import {
   Check,
   ClipboardCopy,
   FileSpreadsheet,
+  Files,
   FileUp,
   Plus,
   Trash2,
@@ -23,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { AddAnswer } from "./add-answer";
 import { suggestionsText, taskSheets } from "./export";
 import { FeedbackPdfButtons } from "./feedback-pdf-buttons";
+import { FileImportPanel } from "./file-import-panel";
 import { FinalScorePanel } from "./final-score";
 import { ImportPanel, SaveClassForm } from "./import-panel";
 import { useQueue } from "./queue";
@@ -31,7 +33,7 @@ import { useTasks } from "./store";
 import { StatusBadge } from "./student-status";
 import { gradeFor, scoreTotal, studentStatus, studentsFromClass, type Task } from "./task";
 
-type Panel = "add" | "import" | "formula" | "class" | null;
+type Panel = "add" | "import" | "files" | "formula" | "class" | null;
 type Filter = "all" | "needsCheck" | "pending";
 
 /** The class: add answers, grade them all, and see everyone's scores. */
@@ -52,12 +54,14 @@ export function StudentsView({
   const busyHere = running?.taskId === task.id;
 
   const statuses = new Map(task.students.map((s) => [s.id, studentStatus(task, s)]));
-  const needsCheck = task.students.filter((s) => statuses.get(s.id) === "needsCheck").length;
-  const notGraded = (st?: string) => st === "pending" || st === "empty" || st === "tooLong";
+  const toCheck = (st?: string) => st === "needsCheck" || st === "readCheck";
+  const needsCheck = task.students.filter((s) => toCheck(statuses.get(s.id))).length;
+  const notGraded = (st?: string) =>
+    st === "pending" || st === "empty" || st === "tooLong" || st === "toRead";
   const pending = task.students.filter((s) => notGraded(statuses.get(s.id))).length;
   const shown = task.students.filter((s) => {
     const st = statuses.get(s.id);
-    if (filter === "needsCheck") return st === "needsCheck";
+    if (filter === "needsCheck") return toCheck(st);
     if (filter === "pending") return notGraded(st);
     return true;
   });
@@ -85,6 +89,13 @@ export function StudentsView({
           <FileUp />
           {t("students.import")}
         </Button>
+        <Button
+          variant={panel === "files" ? "secondary" : "outline"}
+          onClick={() => toggle("files")}
+        >
+          <Files />
+          {t("fileImport.button")}
+        </Button>
         <Button variant={panel === "add" ? "secondary" : "outline"} onClick={() => toggle("add")}>
           <Plus />
           {t("students.add")}
@@ -110,6 +121,7 @@ export function StudentsView({
       </div>
 
       {panel === "import" && <ImportPanel task={task} onDone={() => setPanel(null)} />}
+      {panel === "files" && <FileImportPanel task={task} onDone={() => setPanel(null)} />}
       {panel === "add" && <AddAnswer task={task} onDone={() => setPanel(null)} />}
       {panel === "formula" && <FinalScorePanel task={task} onDone={() => setPanel(null)} />}
       {panel === "class" && (

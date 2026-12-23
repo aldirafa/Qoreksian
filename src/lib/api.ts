@@ -165,6 +165,15 @@ export const api = {
   /** Bytes go raw, not as a JSON array of numbers; the path in a header. */
   savePdf: (path: string, bytes: Uint8Array) =>
     invoke<void>("save_pdf", bytes, { headers: { "x-path": encodeURIComponent(path) } }),
+  /** One page (a JPEG) of a student's handwritten answer, kept with the task. */
+  pageSave: (taskId: string, pageId: string, jpeg: Uint8Array) =>
+    invoke<void>("page_save", jpeg, { headers: { "x-task": taskId, "x-page": pageId } }),
+  pageLoad: (taskId: string, pageId: string) =>
+    invoke<ArrayBuffer>("page_load", { taskId, pageId }),
+  /** Removes a task's pages that no student uses; returns how many. */
+  pagesPrune: (taskId: string, keep: string[]) => invoke<number>("pages_prune", { taskId, keep }),
+  /** Bytes of a photo or PDF the teacher picked. */
+  pickedFile: (path: string) => invoke<ArrayBuffer>("picked_file", { path }),
 };
 
 export type ExportSheet = {

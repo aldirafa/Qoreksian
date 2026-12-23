@@ -6,6 +6,7 @@
 - [Memasang model AI](Memasang-Model-AI)
 - [Memeriksa jawaban](Memeriksa-Jawaban)
 - [Menilai satu kelas](Menilai-Satu-Kelas)
+- [File per siswa dan tulisan tangan](File-dan-Tulisan-Tangan)
 - [Rubrik](Rubrik)
 - [Tanya jawab](Tanya-Jawab)
 

@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Circle,
+  Images,
   Pencil,
   RefreshCw,
 } from "lucide-react";
@@ -24,6 +25,7 @@ import { QueueBar } from "./queue-bar";
 import { useTasks } from "./store";
 import { StatusBadge } from "./student-status";
 import { fullyGraded, MAX_ANSWER_CHARS, type Student, studentStatus, type Task } from "./task";
+import { PageList, TranscriptCheck } from "./transcript-check";
 
 function asResult(task: Task, s: Student): GradeResult | null {
   if (!task.rubric) return null;
@@ -63,11 +65,13 @@ export function StudentReview({
   const { engine } = useAppState();
   const aiOwner = useAiOwner();
   const [editing, setEditing] = useState(false);
+  const [showPages, setShowPages] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   // Next or previous: start reading the new student from the top.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the student changes
   useEffect(() => {
     setEditing(false);
+    setShowPages(false);
     top.current?.scrollIntoView({ block: "start" });
   }, [studentId]);
   const s = task.students.find((x) => x.id === studentId);
@@ -79,6 +83,7 @@ export function StudentReview({
   const prev = at > 0 ? order[at - 1] : undefined;
   const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined;
   const canGrade = engine?.state === "ready" && aiOwner === null && !!task.rubric;
+  const checkingText = (s.pages?.length ?? 0) > 0 && s.transcript !== "checked";
   const set = (change: (x: Student) => Student) => updateStudent(task.id, s.id, change);
 
   function onChange(r: Result) {
@@ -152,7 +157,21 @@ export function StudentReview({
           {s.result?.run && !grading && <RunNote run={s.result.run} />}
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          {editing || !s.answer.trim() ? (
+          {checkingText ? (
+            <TranscriptCheck
+              taskId={task.id}
+              student={s}
+              reading={grading}
+              canRead={canGrade}
+              onRead={() => {
+                set((x) => ({ ...x, transcript: undefined, result: null, checked: false }));
+                void start(task.id, [studentId], { first: true });
+              }}
+              onConfirm={(answer) => {
+                set((x) => ({ ...x, answer, transcript: "checked", result: null, checked: false }));
+              }}
+            />
+          ) : editing || !s.answer.trim() ? (
             <AnswerEditor
               student={s}
               onSave={(answer) => {
@@ -181,19 +200,26 @@ export function StudentReview({
                 <RefreshCw />
                 {s.result ? t("review.regrade") : t("review.grade")}
               </Button>
+              {(s.pages?.length ?? 0) > 0 && (
+                <Button variant="ghost" size="sm" onClick={() => setShowPages(!showPages)}>
+                  <Images />
+                  {showPages ? t("transcript.hidePages") : t("transcript.showPages")}
+                </Button>
+              )}
             </div>
           )}
+          {showPages && !checkingText && s.pages && <PageList taskId={task.id} pages={s.pages} />}
           {status === "tooLong" && (
             <p className="text-destructive text-sm">
               {t("review.tooLong", { max: MAX_ANSWER_CHARS.toLocaleString() })}
             </p>
           )}
-          {result && !editing && s.answer.trim() && !s.result && !grading && (
+          {result && !checkingText && !editing && s.answer.trim() && !s.result && !grading && (
             <p className="whitespace-pre-wrap rounded-md border bg-muted/40 p-3 text-sm leading-relaxed">
               {s.answer}
             </p>
           )}
-          {result && !editing && s.answer.trim() && (s.result || grading) && (
+          {result && !checkingText && !editing && s.answer.trim() && (s.result || grading) && (
             <ResultView
               result={result}
               running={grading}

@@ -6,6 +6,8 @@ const VARIANT: Record<
   StudentStatus,
   "secondary" | "warning" | "success" | "outline" | "destructive"
 > = {
+  toRead: "secondary",
+  readCheck: "warning",
   empty: "outline",
   tooLong: "destructive",
   pending: "secondary",
@@ -16,6 +18,11 @@ const VARIANT: Record<
 
 export function StatusBadge({ status, grading }: { status: StudentStatus; grading?: boolean }) {
   const { t } = useTranslation();
-  if (grading) return <Badge variant="default">{t("students.statuses.grading")}</Badge>;
+  if (grading)
+    return (
+      <Badge variant="default">
+        {t(status === "toRead" ? "students.statuses.reading" : "students.statuses.grading")}
+      </Badge>
+    );
   return <Badge variant={VARIANT[status]}>{t(`students.statuses.${status}`)}</Badge>;
 }

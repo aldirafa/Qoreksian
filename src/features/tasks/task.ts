@@ -7,6 +7,7 @@ import type { GradeExample } from "@/features/grading/prompts";
 import { criterionMax, newId, type Rubric } from "@/features/grading/rubric";
 import type { GradeRun } from "@/features/grading/session";
 import { type AddressChoice, type FeedbackStyle, preferences } from "@/lib/preferences";
+import type { AnswerPage } from "./pages";
 
 export type StudentResult = {
   criteria: GradeOutcome["criteria"];
@@ -22,7 +23,15 @@ export type Student = {
   nis: string;
   /** No. absen. */
   number: string;
+  /**
+   * The answer as text: typed, from a file, or the transcript of `pages`, which the
+   * teacher checks before it is graded.
+   */
   answer: string;
+  /** Photos or scanned pages of a handwritten answer, in order. */
+  pages?: AnswerPage[];
+  /** The transcript of the pages: read by the AI, then checked by the teacher. */
+  transcript?: "read" | "checked";
   result: StudentResult | null;
   finalScore: string;
   /** The teacher typed the final score, so the formula leaves it alone. */
@@ -136,9 +145,17 @@ export function criteriaLeft(task: Task, s: Student) {
   return (task.rubric?.criteria ?? []).filter((c) => !gradeFor(s, c.id));
 }
 
-export type StudentStatus = "empty" | "tooLong" | "pending" | "needsCheck" | "done" | "checked";
+export type StudentStatus =
+  "toRead" | "readCheck" | "empty" | "tooLong" | "pending" | "needsCheck" | "done" | "checked";
+
+/** Handwritten pages the AI has not read yet. */
+export function readable(s: Student) {
+  return (s.pages?.length ?? 0) > 0 && s.transcript === undefined;
+}
 
 export function studentStatus(task: Task, s: Student): StudentStatus {
+  if (s.pages?.length && s.transcript !== "checked")
+    return s.transcript === "read" ? "readCheck" : "toRead";
   if (!s.answer.trim()) return "empty";
   if (s.answer.length > MAX_ANSWER_CHARS) return "tooLong";
   const criteria = task.rubric?.criteria ?? [];
@@ -155,7 +172,8 @@ export function studentStatus(task: Task, s: Student): StudentStatus {
 /** Students that can be queued: an answer the AI can read, and criteria left to grade. */
 export function gradable(task: Task, s: Student) {
   const status = studentStatus(task, s);
-  if (status === "empty" || status === "tooLong") return false;
+  if (status === "empty" || status === "tooLong" || status === "toRead" || status === "readCheck")
+    return false;
   return criteriaLeft(task, s).length > 0;
 }
 

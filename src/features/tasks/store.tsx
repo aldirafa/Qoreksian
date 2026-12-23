@@ -125,7 +125,17 @@ export function TasksProvider({ children }: { children: ReactNode }) {
   const open = useCallback(
     (id: string | null) => {
       setOpenId(id);
-      if (id) update(id, (t) => ({ ...t, openedAt: Date.now() }));
+      if (!id) return;
+      update(id, (t) => ({ ...t, openedAt: Date.now() }));
+      // Photos of answers that were deleted or replaced are not needed any more.
+      const task = ref.current.find((t) => t.id === id);
+      if (task && inDesktop())
+        void api
+          .pagesPrune(
+            id,
+            task.students.flatMap((s) => s.pages?.map((p) => p.id) ?? []),
+          )
+          .catch(() => 0);
     },
     [update],
   );

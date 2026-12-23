@@ -18,6 +18,7 @@ Kode ada di `src/features/grading/`: `prompts.ts`, `grade.ts`, `text-match.ts`, 
    ```
 
    Sel kosong di awal baris diisi dari baris di atasnya (sel yang digabung). Teks dipotong di 20.000 karakter.
+
 2. `EXTRACT_SYSTEM` + `RUBRIC_SCHEMA` meminta model mengubahnya menjadi `{soal, kriteria[{nama, deskripsi, skorMaks, level[{nama, deskripsi, skorMin, skorMaks}]}]}`. `nama` kriteria dan `deskripsi` level wajib berisi (`minLength: 1`); tanpa itu model kadang mengisi string kosong.
 3. `rubricFromDraft` membersihkan hasilnya, misalnya menghapus deskripsi kriteria yang hanya mengulang nama atau deskripsi level.
 4. Guru mengecek di editor.
@@ -75,6 +76,13 @@ Bukti ditulis dulu, baru level diputuskan. Skor dibatasi ke rentang min–maks r
 ## Mode masukan saja
 
 `feedbackSystem` + `feedbackSchema`: `{kekuatan[], kekurangan[], bukti[], saran}` tanpa level dan skor.
+
+## Membaca tulisan tangan (`src/features/tasks/transcribe.ts`)
+
+- Foto dan halaman PDF hasil scan diubah jadi JPEG di frontend (`pages.ts`: canvas, PDF lewat `pdfjs-dist`), disimpan dengan sisi terpanjang 2000 px di `pages/<id tugas>/` (`pages.rs`), dan dikirim ke model dengan sisi terpanjang 1280 px (`PAGE_MAX_SIDE`). Gambar 1280 px dibaca Ringan dua kali lebih cepat daripada 1754 px tanpa beda hasil di data uji.
+- Satu panggilan per halaman (`transcribePrompt`): salin kata demi kata, **pertahankan salah eja**, satu paragraf satu baris, abaikan coretan dan teks tercetak, `[?]` untuk kata tak terbaca. Tanpa JSON schema; balasan dibersihkan (`cleanTranscript`) dan halaman digabung (`joinPages`).
+- Status siswa: `pages` ada dan `transcript` belum ada → **belum dibaca**; `transcript: "read"` → **cek transkrip**; `transcript: "checked"` → bisa dinilai. Antrian (`queue.tsx`) membaca dulu siswa yang belum dibaca, lalu menilai yang siap.
+- Model cenderung membetulkan salah eja siswa walaupun diminta tidak. Layar cek transkrip mengingatkan guru soal ini. Benchmark: `eval/transcribe.ts` (lihat `eval/README.md`).
 
 ## Uji prompt
 

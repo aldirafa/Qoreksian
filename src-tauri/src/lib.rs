@@ -7,6 +7,7 @@ mod hardware;
 mod keep_awake;
 mod llm;
 mod models;
+mod pages;
 mod sheets;
 mod store;
 
@@ -24,6 +25,7 @@ use crate::hardware::HardwareInfo;
 use crate::keep_awake::KeepAwake;
 use crate::llm::{ChatEvent, ChatRequest, ChatResult};
 use crate::models::{ImportedFile, ModelEntry, ModelStore, TransferEvent};
+use crate::pages::PageStore;
 use crate::sheets::SheetRows;
 use crate::store::JsonStore;
 
@@ -263,8 +265,63 @@ fn task_save(task: serde_json::Value, store: State<'_, Tasks>) -> Result<serde_j
 }
 
 #[tauri::command]
-fn task_delete(id: String, store: State<'_, Tasks>) -> Result<()> {
-    store.0.delete(&id)
+fn task_delete(id: String, store: State<'_, Tasks>, pages: State<'_, PageStore>) -> Result<()> {
+    store.0.delete(&id)?;
+    pages.delete_task(&id)
+}
+
+// ------------------------------------------------------------ answer pages
+
+fn header(request: &tauri::ipc::Request<'_>, name: &str) -> Result<String> {
+    request
+        .headers()
+        .get(name)
+        .and_then(|v| v.to_str().ok())
+        .map(|v| {
+            percent_encoding::percent_decode_str(v)
+                .decode_utf8_lossy()
+                .into_owned()
+        })
+        .ok_or_else(|| AppError::InvalidFile(format!("missing {name}")))
+}
+
+/// Saves one page (a JPEG) of a student's handwritten answer.
+#[tauri::command]
+fn page_save(request: tauri::ipc::Request<'_>, pages: State<'_, PageStore>) -> Result<()> {
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
+        return Err(AppError::InvalidFile("expected JPEG bytes".into()));
+    };
+    pages.save(
+        &header(&request, "x-task")?,
+        &header(&request, "x-page")?,
+        bytes,
+    )
+}
+
+#[tauri::command]
+fn page_load(
+    task_id: String,
+    page_id: String,
+    pages: State<'_, PageStore>,
+) -> Result<tauri::ipc::Response> {
+    Ok(tauri::ipc::Response::new(pages.load(&task_id, &page_id)?))
+}
+
+/// Removes the pages of a task that no student uses any more.
+#[tauri::command]
+fn pages_prune(task_id: String, keep: Vec<String>, pages: State<'_, PageStore>) -> Result<usize> {
+    pages.prune(&task_id, &keep)
+}
+
+/// Bytes of a photo or PDF the teacher picked.
+#[tauri::command]
+async fn picked_file(path: String) -> Result<tauri::ipc::Response> {
+    let bytes = tauri::async_runtime::spawn_blocking(move || {
+        pages::read_picked(std::path::Path::new(&path))
+    })
+    .await
+    .map_err(|e| AppError::Engine(e.to_string()))??;
+    Ok(tauri::ipc::Response::new(bytes))
 }
 
 #[tauri::command]
@@ -311,16 +368,7 @@ fn save_pdf(request: tauri::ipc::Request<'_>) -> Result<()> {
     let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
         return Err(AppError::InvalidFile("expected PDF bytes".into()));
     };
-    let path = request
-        .headers()
-        .get("x-path")
-        .and_then(|v| v.to_str().ok())
-        .map(|v| {
-            percent_encoding::percent_decode_str(v)
-                .decode_utf8_lossy()
-                .into_owned()
-        })
-        .ok_or_else(|| AppError::InvalidFile("missing path".into()))?;
+    let path = header(&request, "x-path")?;
     export::write_pdf(std::path::Path::new(&path), bytes)
 }
 
@@ -360,6 +408,7 @@ pub fn run() {
             app.manage(Rubrics(JsonStore::new(data.join("rubrics"))));
             app.manage(Tasks(JsonStore::new(data.join("tasks"))));
             app.manage(Classes(JsonStore::new(data.join("classes"))));
+            app.manage(PageStore::new(data.join("pages")));
             app.manage(KeepAwake::default());
             Ok(())
         })
@@ -393,6 +442,10 @@ pub fn run() {
             keep_awake,
             export_xlsx,
             save_pdf,
+            page_save,
+            page_load,
+            pages_prune,
+            picked_file,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Qoreksian")
