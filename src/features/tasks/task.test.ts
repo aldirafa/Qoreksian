@@ -15,6 +15,7 @@ import {
   scoreTotal,
   studentStatus,
   tasksToClean,
+  withDefaults,
 } from "./task";
 
 const level = (s: number) => ({
@@ -204,5 +205,20 @@ describe("accuracy statistics", () => {
     expect(JSON.stringify(st)).not.toContain("Rahasia");
     expect(JSON.stringify(st)).not.toContain("jawaban");
     expect(taskStats(newTask({ rubric }))).toBeNull();
+  });
+});
+
+describe("older saved tasks", () => {
+  it("get the fields added later", () => {
+    const old = { ...newTask({ name: "Lama" }), students: [{ id: "s", name: "A", answer: "x" }] };
+    const t = withDefaults(old as never);
+    expect(t.name).toBe("Lama");
+    expect(t.students[0]).toMatchObject({
+      id: "s",
+      finalScore: "",
+      teacherNote: "",
+      number: "",
+      checked: false,
+    });
   });
 });

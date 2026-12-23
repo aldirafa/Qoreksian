@@ -102,10 +102,19 @@ export function RubricsPage({ onUse }: { onUse: () => void }) {
       </div>
       {desktop && (
         <div className="flex flex-col gap-2">
-          <div>
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => void importFile()}>
               <FileUp />
               {t("rubrics.import")}
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() =>
+                document.getElementById("rubric-templates")?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
+              <LayoutTemplate />
+              {t("templates.title")}
             </Button>
           </div>
           <p className="text-muted-foreground text-sm">{t("rubrics.importDesc")}</p>
@@ -172,7 +181,7 @@ export function RubricsPage({ onUse }: { onUse: () => void }) {
         </Card>
       ))}
 
-      <section className="flex flex-col gap-3">
+      <section id="rubric-templates" className="flex scroll-mt-6 flex-col gap-3">
         <div>
           <h3 className="font-semibold text-lg">{t("templates.title")}</h3>
           <p className="text-muted-foreground text-sm">{t("templates.desc")}</p>

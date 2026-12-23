@@ -124,7 +124,8 @@ export function Onboarding({ onClose }: { onClose: (go?: Page) => void }) {
       aria-labelledby="onboarding-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
     >
-      <div className="flex max-h-full w-full max-w-xl flex-col gap-5 overflow-y-auto rounded-xl border bg-card p-6 shadow-lg">
+      {/* A fixed height keeps Next in the same place on every step. */}
+      <div className="flex h-[34rem] max-h-full w-full max-w-xl flex-col gap-5 overflow-y-auto rounded-xl border bg-card p-6 shadow-lg">
         <div className="flex items-center justify-between gap-4">
           <h2 id="onboarding-title" className="font-semibold text-xl">
             {t(`onboarding.${name}.title`)}
@@ -133,7 +134,7 @@ export function Onboarding({ onClose }: { onClose: (go?: Page) => void }) {
             {t("onboarding.step", { n: step + 1, total: STEPS.length })}
           </span>
         </div>
-        {body}
+        <div className="flex-1">{body}</div>
         <div className="flex items-center justify-between gap-2 pt-2">
           <Button variant="ghost" onClick={() => finish()}>
             {step === STEPS.length - 1 ? t("onboarding.close") : t("onboarding.skip")}

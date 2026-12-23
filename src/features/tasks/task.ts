@@ -112,6 +112,18 @@ export function newStudent(init: Partial<Student> = {}): Student {
   };
 }
 
+/**
+ * A task as saved by any app version: fields added later get their defaults, so older
+ * tasks (e.g. students without a final score) work everywhere.
+ */
+export function withDefaults(saved: Task): Task {
+  return {
+    ...newTask(),
+    ...saved,
+    students: (saved.students ?? []).map((s) => ({ ...newStudent(), ...s })),
+  };
+}
+
 /** The grade for a criterion, if the AI gave a usable one. */
 export function gradeFor(s: Student, criterionId: string): CriterionGrade | null {
   const g = s.result?.criteria.find((x) => x.criterionId === criterionId);
