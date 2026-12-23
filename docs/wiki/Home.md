@@ -17,11 +17,13 @@ Prinsipnya: **AI memberi usulan, guru yang memutuskan.** Setiap usulan skor dise
 7. [AI online (opsional)](AI-Online)
 8. [Tanya jawab](Tanya-Jawab)
 
-## Untuk pengembang
+## For developers
 
-1. [Menyiapkan lingkungan](Dev-Menyiapkan-Lingkungan)
-2. [Arsitektur](Dev-Arsitektur)
-3. [Mesin penilaian dan prompt](Dev-Mesin-Penilaian)
-4. [CI dan rilis](Dev-CI-dan-Rilis)
+Developer pages are in English.
+
+1. [Development setup](Dev-Setup)
+2. [Architecture](Dev-Architecture)
+3. [Grading engine and prompts](Dev-Grading-Engine)
+4. [CI and releases](Dev-CI-and-Releases)
 
 Rencana lengkap ada di [`docs/PLAN.md`](https://github.com/aldirafa/qoreksian/blob/main/docs/PLAN.md).

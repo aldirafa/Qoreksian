@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Qoreksian</title>
+  <desc id="desc">Qoreksian membantu guru memeriksa jawaban esai dengan rubrik memakai AI yang berjalan di laptop. Di kanan: jawaban siswa dengan kutipan bukti yang disorot dan usulan level untuk kriteria Isi.</desc>
+
+  <rect width="1200" height="400" rx="24" fill="#FBF8F1"/>
+
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" fill="#16181D">
+    <text x="64" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2" fill="#6B6559">ASISTEN PENILAIAN ESAI · OFFLINE</text>
+    <rect x="60" y="150" width="210" height="26" rx="4" fill="#FDE68A"/>
+    <text x="62" y="168" font-size="84" font-weight="800" letter-spacing="-2">Qoreksian</text>
+    <text x="64" y="230" font-size="30" font-weight="600">Periksa jawaban esai dengan rubrik.</text>
+    <text x="64" y="270" font-size="26" fill="#4A463F">AI memberi usulan, guru yang memutuskan.</text>
+    <text x="64" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6B6559">Windows · macOS · Linux  —  AI berjalan di laptop guru</text>
+  </g>
+
+  <g id="answer-sheet" transform="translate(690 44)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="6" y="8" width="446" height="312" rx="16" fill="#E9E3D6"/>
+    <rect width="446" height="312" rx="16" fill="#FFFFFF" stroke="#D9D3C4" stroke-width="1.5"/>
+    <line x1="44" y1="0" x2="44" y2="312" stroke="#F3B4B4" stroke-width="1.5"/>
+    <g stroke="#E7E1D3" stroke-width="1">
+      <line x1="0" y1="66" x2="446" y2="66"/>
+      <line x1="0" y1="102" x2="446" y2="102"/>
+      <line x1="0" y1="138" x2="446" y2="138"/>
+      <line x1="0" y1="174" x2="446" y2="174"/>
+    </g>
+    <text x="60" y="38" font-size="18" fill="#6B6559">Jawaban siswa</text>
+    <rect x="58" y="44" width="352" height="28" rx="3" fill="#FDE68A"/>
+    <text x="62" y="64" font-size="20" fill="#16181D">Tanah kehilangan akar pohon yang</text>
+    <rect x="58" y="80" width="124" height="28" rx="3" fill="#FDE68A"/>
+    <text x="62" y="100" font-size="20" fill="#16181D">menahan air, jadi sering</text>
+    <text x="62" y="136" font-size="20" fill="#16181D">banjir dan longsor. Hewan juga</text>
+    <text x="62" y="172" font-size="20" fill="#16181D">kehilangan tempat tinggal…</text>
+
+    <g transform="translate(24 196)">
+      <rect width="398" height="96" rx="12" fill="#16181D"/>
+      <text x="20" y="36" font-size="20" font-weight="700" fill="#FFFFFF">Isi</text>
+      <rect x="62" y="14" width="160" height="30" rx="15" fill="#FDE68A"/>
+      <text x="142" y="35" font-size="18" font-weight="600" fill="#16181D" text-anchor="middle">Level 3 · Baik</text>
+      <text x="376" y="36" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="end">3/3</text>
+      <circle cx="30" cy="70" r="9" fill="none" stroke="#86EFAC" stroke-width="2.5"/>
+      <path d="M25.5 70 l3.2 3.2 l6 -6.4" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="77" font-size="18" fill="#D9D3C4">Bukti ditemukan di jawaban · usulan AI</text>
+    </g>
+  </g>
+</svg>

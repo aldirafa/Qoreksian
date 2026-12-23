@@ -1,109 +1,109 @@
-# Qoreksian
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Qoreksian: periksa jawaban esai dengan rubrik. AI memberi usulan, guru yang memutuskan.">
+</p>
 
-Aplikasi desktop untuk membantu guru **menilai jawaban esai berdasarkan rubrik**, dengan AI yang berjalan **offline** di laptop guru. Data siswa tidak pernah meninggalkan perangkat.
+<p align="center">
+  <a href="https://github.com/aldirafa/Qoreksian/releases/latest"><b>Unduh rilis terbaru</b></a> ·
+  <a href="https://github.com/aldirafa/Qoreksian/wiki">Panduan guru (wiki)</a> ·
+  <a href="docs/PLAN.md">Rencana pengembangan</a> ·
+  <a href="#in-english">English</a>
+</p>
 
-> **Status:** uji coba (Fase 2). App bisa memeriksa **satu jawaban** esai dengan rubrik guru: baca rubrik dari Word/Excel/PDF, usulan level, skor, alasan, dan saran per kriteria, lalu salin atau ekspor ke Excel. Fase 3 menambah **penilaian satu kelas**: impor jawaban dari Excel/CSV, antrian yang bisa dijeda dan dilanjutkan, rekap, nilai akhir dengan rumus, dan ekspor rekap Excel. Pengisian template e-Rapor menyusul. Lihat [rencana pengembangan](docs/PLAN.md).
->
-> **Panduan guru dan pengembang:** [wiki](https://github.com/aldirafa/qoreksian/wiki). Sumbernya ada di [`docs/wiki/`](docs/wiki) dan disalin ke wiki otomatis saat `main` berubah.
+Qoreksian adalah aplikasi desktop untuk guru yang memeriksa jawaban esai. Guru memasukkan soal dan rubrik, lalu AI di laptop guru mengusulkan level, skor, alasan, dan saran untuk setiap kriteria, lengkap dengan kutipan dari jawaban siswa sebagai bukti. **Nilai akhir tetap keputusan guru.**
 
-_A desktop app that helps teachers grade essay answers against a rubric, using an AI model that runs fully offline. In testing; see [docs/PLAN.md](docs/PLAN.md) and the [wiki](https://github.com/aldirafa/qoreksian/wiki) (Indonesian)._
+> **Status: beta (`0.2.0-beta.1`).** Siap dicoba guru. Uji lapangan bersama guru dijadwalkan Januari 2027.
 
-## Platform
+## Seperti apa hasilnya
 
-| OS                          | Format installer            |
-| --------------------------- | --------------------------- |
-| Windows 10/11               | `.exe` (NSIS)               |
-| macOS 13.3+ (Apple Silicon) | `.dmg`                      |
-| Linux                       | `.AppImage`, `.deb`, `.rpm` |
+<p align="center">
+  <img src="./assets/readme/screenshot-penilaian.png" width="100%" alt="Layar penilaian satu siswa: kalimat di jawaban yang menjadi bukti disorot kuning, lalu kriteria Isi dengan usulan level 3, skor 3 dari 3, alasan untuk guru, bukti yang ditemukan, dan saran untuk siswa.">
+</p>
 
-### Membuka app yang belum di-sign
+Setiap usulan menyertakan **kutipan bukti** dari jawaban siswa. Kutipan yang tidak ditemukan persis di jawaban diberi tanda _perlu dicek_, jadi guru tahu bagian mana yang harus dibaca ulang.
 
-Installer belum memakai code signing, jadi sistem operasi akan memberi peringatan:
+<p align="center">
+  <img src="./assets/readme/screenshot-satu-kelas.png" width="100%" alt="Daftar satu kelas: delapan siswa dengan skor per kriteria, jumlah, nilai akhir, dan status seperti selesai, perlu dicek, atau cek transkrip.">
+</p>
 
-- **Windows:** saat muncul layar SmartScreen, klik **More info** → **Run anyway**.
+Satu kelas dinilai lewat **antrean** yang bisa dijeda dan dilanjutkan. Rekapnya bisa diekspor ke Excel, dan feedback per siswa bisa dibuat sebagai PDF.
+
+<p align="center">
+  <img src="./assets/readme/screenshot-transkrip.png" width="100%" alt="Layar cek transkrip: foto jawaban tulisan tangan di kiri, teks hasil bacaan AI di kanan untuk dicocokkan dan dibetulkan guru.">
+</p>
+
+Jawaban **tulisan tangan** bisa difoto. AI membaca fotonya, lalu guru mencocokkan teksnya dengan foto sebelum jawaban dinilai.
+
+## Yang bisa dilakukan
+
+- **Rubrik:** baca dari Word, Excel, atau PDF, atau pakai template umum per jenis soal. Rubrik bisa disimpan dan dipakai lagi.
+- **Satu jawaban atau satu kelas:** tempel jawaban, impor dari Excel/CSV, atau impor file per siswa (Word, PDF, teks, foto).
+- **Nilai akhir:** isi dengan rumus dari skor rubrik, atau ketik sendiri.
+- **Kalibrasi:** catatan penilaian per kriteria, plus contoh dari nilai yang sudah Anda beri, supaya usulan AI makin cocok dengan cara Anda menilai. Ada juga statistik seberapa sering usulan AI cocok dengan nilai Anda.
+- **Hasil:** salin, ekspor rekap Excel, atau PDF feedback per siswa maupun gabungan untuk dicetak.
+- **Update otomatis:** app memberi tahu kalau ada versi baru, lengkap dengan catatan perubahannya, lalu memasangnya dengan satu klik.
+
+## Privasi
+
+- **Bawaan: semua di laptop.** AI berjalan di laptop guru lewat [llama.cpp](https://github.com/ggml-org/llama.cpp). Jawaban siswa tidak dikirim ke mana pun, dan setelah model terpasang app bisa dipakai tanpa internet.
+- **AI online itu pilihan.** Guru bisa memakai layanan AI online (misalnya untuk tulisan tangan yang sulit dibaca, atau laptop yang lambat). App menjelaskan plus-minus dan data apa saja yang dikirim sebelum pilihan ini aktif. Lihat [AI online](https://github.com/aldirafa/Qoreksian/wiki/AI-Online).
+
+## Mulai memakai
+
+1. Unduh installer dari [halaman rilis](https://github.com/aldirafa/Qoreksian/releases/latest):
+
+   | OS                          | File                        |
+   | --------------------------- | --------------------------- |
+   | Windows 10/11               | `.exe`                      |
+   | macOS 13.3+ (Apple Silicon) | `.dmg`                      |
+   | Linux                       | `.AppImage`, `.deb`, `.rpm` |
+
+2. Buka app. Panduan awal akan membantu memasang model AI (sekali saja, sekitar 3–7 GB), lewat download atau dari flashdisk.
+
+   | Pilihan     | Model       | Ukuran | Untuk             |
+   | ----------- | ----------- | ------ | ----------------- |
+   | **Ringan**  | Qwen3.5 4B  | 3,2 GB | Laptop RAM 8 GB   |
+   | **Standar** | Gemma 4 12B | 6,9 GB | Laptop RAM 16 GB+ |
+
+3. Buat tugas, masukkan soal dan rubrik, lalu mulai menilai.
+
+<details>
+<summary><b>Muncul peringatan saat membuka app?</b></summary>
+
+Installer belum memakai code signing, jadi sistem operasi memberi peringatan.
+
+- **Windows:** di layar SmartScreen, klik **More info** → **Run anyway**.
 - **macOS:** setelah app dipindah ke folder Applications, buka **Terminal** dan jalankan:
 
   ```sh
   xattr -cr "/Applications/Qoreksian.app"
   ```
 
-  Tanpa langkah ini macOS akan bilang app "rusak" (_damaged_). Ini hanya menghapus tanda "diunduh dari internet"; lakukan hanya untuk installer dari halaman rilis resmi repo ini.
+  Tanpa langkah ini macOS akan bilang app "rusak" (_damaged_). Perintah ini hanya menghapus tanda "diunduh dari internet". Lakukan hanya untuk installer dari halaman rilis resmi repo ini.
 
-## Model AI
+Update otomatis berjalan di Windows (`.exe`), macOS, dan Linux versi AppImage. Paket `.deb` dan `.rpm` diperbarui dengan memasang versi baru secara manual. Detailnya ada di [Memasang Qoreksian](https://github.com/aldirafa/Qoreksian/wiki/Memasang-Qoreksian).
 
-Saat pertama dipakai, guru memasang salah satu model (sekali saja, lalu bisa offline):
+</details>
 
-| Pilihan     | Model               | Ukuran | Untuk             |
-| ----------- | ------------------- | ------ | ----------------- |
-| **Ringan**  | Qwen3.5 4B (Q4_K_M) | 3,2 GB | Laptop RAM 8 GB   |
-| **Standar** | Gemma 4 12B (Q4_0)  | 6,9 GB | Laptop RAM 16 GB+ |
+## In English
 
-Dua cara memasang: **download** langsung dari Hugging Face (bisa dilanjutkan kalau terputus), atau **dari flashdisk**: salin isi folder model dari laptop lain (tombol "Buka folder model"), lalu pilih file/folder itu di laptop tujuan. Setiap file dicek SHA-256-nya, jadi file rusak atau palsu ditolak.
+**Qoreksian** is a desktop app (Windows, macOS, Linux) that helps teachers grade essay answers against a rubric. For each criterion, a local AI model suggests a level, a score, its reasoning, and feedback for the student, with quotes from the answer as evidence. The teacher makes the final call.
 
-Engine-nya [llama.cpp](https://github.com/ggml-org/llama.cpp) (`llama-server`), memakai GPU bila ada: Vulkan di Windows/Linux (termasuk GPU terintegrasi Intel/AMD), Metal di Mac. Server hanya mendengarkan di `127.0.0.1` dengan kunci acak dan berjalan dengan `--offline`.
+- Runs offline by default: the model runs on the teacher's laptop through llama.cpp, so student data stays on the device. Online AI providers are opt-in.
+- Grades one answer or a whole class, including photos of handwritten work, and exports to Excel and PDF.
+- The app is in Indonesian and English. The teacher guides in the wiki are in Indonesian; the [developer pages](https://github.com/aldirafa/Qoreksian/wiki/Dev-Setup) are in English.
 
 ## Pengembangan
 
-### Prasyarat
-
-- [bun](https://bun.sh) 1.3+
-- [Rust](https://rustup.rs) 1.92+ (stable)
-- Library sistem untuk Tauri: lihat [prasyarat Tauri](https://tauri.app/start/prerequisites/). Di Ubuntu/Debian:
-
-  ```sh
-  sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev build-essential
-  ```
-
-### Perintah
+Butuh [bun](https://bun.sh) 1.3+, [Rust](https://rustup.rs) 1.92+, dan [library sistem untuk Tauri](https://tauri.app/start/prerequisites/).
 
 ```sh
 bun install          # pasang dependency
 bun run app:dev      # jalankan app desktop (hot reload)
-bun run dev          # pratinjau UI saja di browser (http://localhost:1420), tanpa fitur desktop
 bun run check        # lint + typecheck + test
-bun run format       # rapikan kode (Biome)
 bun run app:build    # buat installer untuk OS saat ini
 ```
 
-`app:dev` dan `app:build` otomatis mengunduh `llama-server` resmi (versi dikunci di `scripts/llama.json`) ke `src-tauri/llama/`. Untuk memakai build llama.cpp sendiri: `bun run fetch-llama --from /path/ke/llama.cpp/build/bin`.
-
-Test end-to-end dengan model asli (lambat, tidak jalan di CI):
-
-```sh
-cd src-tauri
-QOREKSIAN_TEST_MODELS=/folder/berisi/file-gguf-Ringan QOREKSIAN_LLAMA_DIR=../src-tauri/llama \
-  cargo test -- --ignored e2e
-```
-
-Untuk Rust: `cd src-tauri && cargo fmt && cargo clippy --all-targets -- -D warnings`.
-
-### Struktur
-
-```
-src/                React + TypeScript (Vite)
-  components/ui/    komponen shadcn/ui
-  i18n/             terjemahan UI (id, en)
-  features/         halaman: home, grading (periksa jawaban, rubrik), models (model & mesin AI), benchmark
-  lib/              API ke Rust, state, format, tema
-src-tauri/          backend Rust (Tauri 2)
-  src/catalog.rs    daftar model (URL, ukuran, SHA-256)
-  src/models.rs     download (resume), import flashdisk, verifikasi
-  src/engine.rs     menjalankan llama-server
-  src/llm.rs        meneruskan chat (streaming, JSON schema)
-  src/documents.rs  teks dari docx/xlsx/pdf (untuk rubrik)
-  src/rubrics.rs    menyimpan rubrik
-  src/export.rs     ekspor Excel
-  llama/            llama-server (diunduh saat build)
-scripts/            fetch-llama.ts
-docs/PLAN.md        rencana & arsitektur
-docs/wiki/          sumber wiki (panduan guru & pengembang)
-```
-
-### CI
-
-- **CI** (`.github/workflows/ci.yml`): lint, typecheck, test, build frontend; `fmt`, `clippy`, dan `test` untuk Rust.
-- **Build installers** (`.github/workflows/build.yml`): jalankan manual dari tab _Actions_ untuk mendapatkan installer Windows/macOS/Linux sebagai artifact, atau push tag `v*` untuk membuat draft release.
-- **Sync wiki** (`.github/workflows/wiki.yml`): menyalin `docs/wiki/` ke wiki GitHub setiap kali `main` mengubahnya.
+Panduan pengembang (bahasa Inggris) ada di wiki: [Setup](https://github.com/aldirafa/Qoreksian/wiki/Dev-Setup), [Architecture](https://github.com/aldirafa/Qoreksian/wiki/Dev-Architecture), [Grading Engine](https://github.com/aldirafa/Qoreksian/wiki/Dev-Grading-Engine), dan [CI and Releases](https://github.com/aldirafa/Qoreksian/wiki/Dev-CI-and-Releases). Sumber wiki ada di [`docs/wiki/`](docs/wiki) dan disalin ke wiki otomatis setiap kali `main` berubah. Riwayat perubahan ada di [CHANGELOG.md](CHANGELOG.md).
 
 ## Lisensi
 

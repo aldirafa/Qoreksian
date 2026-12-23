@@ -413,7 +413,7 @@ qoreksian/
 - README dirapikan dengan skill `beautify-github-readme`.
 - Catatan rilis (release notes) untuk tiap versi.
 
-**Fase 6 (Desember 2026), bagian 1:** update otomatis lewat GitHub Releases (ditandatangani, dipasang hanya setelah guru klik, tidak saat AI bekerja), catatan rilis dari `CHANGELOG.md`, versi beta pertama `0.2.0-beta.1`. Windows hanya `.exe`. Bagian 2: wiki dipisah bahasa dan README dirapikan.
+**Fase 6 (Desember 2026), bagian 1:** update otomatis lewat GitHub Releases (ditandatangani, dipasang hanya setelah guru klik, tidak saat AI bekerja), catatan rilis dari `CHANGELOG.md`, versi beta pertama `0.2.0-beta.1`. Windows hanya `.exe`. Bagian 2: halaman wiki pengembang ditulis ulang dalam bahasa Inggris dengan nama baru (`Dev-Setup`, `Dev-Architecture`, `Dev-Grading-Engine`, `Dev-CI-and-Releases`), sedangkan panduan guru tetap bahasa Indonesia. README dirapikan: bahasa Indonesia dengan ringkasan bahasa Inggris, gambar pembuka SVG, dan screenshot asli dari data contoh di `assets/readme/`.
 
 **Fase 5 (Desember 2026):** PDF feedback per siswa dan gabungan, empat template rubrik umum, panduan awal (onboarding), catatan penilaian per kriteria, kalibrasi dari nilai yang sudah diperiksa guru, dan statistik ketelitian AI yang disimpan lokal (angka saja, diekspor manual). Uji lapangan dengan guru menunggu sekolah masuk (Januari 2027), sekalian dengan Fase 4.
 
