@@ -73,7 +73,14 @@ export function taskSheets(t: TFunction, task: Task, models: Map<string, string>
       criteria.map((c) => {
         const g = gradeFor(s, c.id);
         const base = [s.name, s.nis || null, c.name];
-        if (!g) return [...base, null, null, criterionMax(c), t("result.notGraded"), null, null];
+        if (!g) {
+          const st = studentStatus(task, s);
+          const why =
+            st === "empty" || st === "tooLong"
+              ? t(`students.statuses.${st}`)
+              : t("result.notGraded");
+          return [...base, null, null, criterionMax(c), why, null, null];
+        }
         const level = g.level != null ? levelsAscending(c)[g.level - 1] : undefined;
         const label = level?.label.trim();
         return [

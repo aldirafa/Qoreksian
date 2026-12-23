@@ -44,6 +44,15 @@ Untuk draf rubrik, Anda bisa menambahkan kunci jawaban atau catatan untuk AI.
 
 Klik **Simpan rubrik** setelah dicek. Rubrik tersimpan muncul di menu **Rubrik tersimpan** (tombol **Pakai** dan **Hapus**) dan di pilihan **Pakai rubrik tersimpan…** pada halaman Periksa jawaban.
 
+### Memakai rubrik di laptop lain
+
+Di menu **Rubrik tersimpan**, tiap rubrik punya dua tombol lagi:
+
+- **Ekspor ke Excel**: menyimpan rubrik sebagai file Excel (sheet **Rubrik** dan **Info**). Salin file itu ke laptop lain, lalu buka **Rubrik tersimpan → Impor file rubrik**. Rubrik dimuat persis sama, **tanpa AI**, jadi mesin AI tidak perlu menyala. File ini juga bisa dipilih lewat **Unggah file** di halaman Periksa jawaban.
+- **Salin teks**: menyalin rubrik sebagai teks rapi untuk ditempel ke WhatsApp atau dokumen. Kalau teks itu ditempel balik ke app, rubrik dibaca AI seperti teks biasa.
+
+File Excel itu boleh diedit di Excel (misalnya memperbaiki deskripsi level), asal urutan kolom dan sheet **Info** tidak diubah. Satu baris adalah satu level; nama kriteria boleh dikosongkan di baris berikutnya untuk kriteria yang sama.
+
 Rubrik disimpan di laptop sebagai file JSON, di folder data app:
 
 | Sistem  | Lokasi                                                   |

@@ -4,7 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { describeGradingError, formatDuration, RunNote } from "@/features/grading/job-status";
+import {
+  describeGradingError,
+  formatDuration,
+  formatEstimate,
+  RunNote,
+} from "@/features/grading/job-status";
 import { rubricProblems } from "@/features/grading/rubric";
 import { ErrorAlert } from "@/features/grading/rubric-section";
 import { secondsPerCriterion } from "@/features/grading/speed";
@@ -117,10 +122,11 @@ export function QueueBar({ task }: { task: Task }) {
         <p className="text-muted-foreground">
           {t("queue.elapsed", { time: formatDuration(t, Math.max(0, now - here.startedAt)) })}
           {estimate.criteria > 0 &&
-            ` · ${t("queue.left", { time: formatDuration(t, estimate.ms) })}`}
+            ` · ${t("queue.left", { time: formatEstimate(t, estimate.ms) })}`}
           {" · "}
           {t("queue.leaveIt")}
         </p>
+        {here.stopping && <p className="text-muted-foreground">{t("queue.stoppingHint")}</p>}
         {!here.awake && <p className="text-amber-700 dark:text-amber-400">{t("queue.maySleep")}</p>}
       </div>
     );
@@ -170,7 +176,7 @@ export function QueueBar({ task }: { task: Task }) {
       {(waiting.length > 0 || todo.length > 0) && estimate.criteria > 0 && (
         <p className="text-muted-foreground">
           {t(estimate.measured ? "queue.estimate" : "queue.estimateRough", {
-            time: formatDuration(t, estimate.ms),
+            time: formatEstimate(t, estimate.ms),
             count: estimate.criteria,
           })}{" "}
           {t("queue.leaveIt")}

@@ -24,7 +24,8 @@
     "copied": "Tersalin",
     "desktopOnly": "Fitur ini hanya tersedia di aplikasi desktop.",
     "optional": "opsional",
-    "stop": "Hentikan"
+    "stop": "Hentikan",
+    "yes": "Ya"
   },
   "home": {
     "status_title": "Status aplikasi",
@@ -323,7 +324,10 @@
       "read": "Dibaca AI dalam {{time}}",
       "draft": "Disusun AI dalam {{time}}",
       "grade": "Selesai dalam {{time}}"
-    }
+    },
+    "hoursMinutes": "{{hours}} jam {{minutes}} menit",
+    "hours": "{{hours}} jam",
+    "minutes": "{{minutes}} menit"
   },
   "result": {
     "title": "Hasil penilaian",
@@ -380,12 +384,19 @@
   },
   "rubrics": {
     "title": "Rubrik tersimpan",
-    "desc": "Rubrik yang pernah Anda simpan. Pakai lagi untuk memeriksa jawaban lain.",
-    "empty": "Belum ada rubrik tersimpan. Simpan rubrik dari halaman Periksa jawaban.",
+    "desc": "Rubrik yang pernah Anda simpan. Pakai lagi untuk memeriksa jawaban lain, atau ekspor ke Excel untuk dipakai di laptop lain.",
+    "empty": "Belum ada rubrik tersimpan. Simpan rubrik dari halaman Periksa jawaban, atau impor file rubrik dari laptop lain.",
     "use": "Pakai",
     "delete": "Hapus",
     "deleteConfirm": "Hapus rubrik “{{name}}”?",
-    "savedAt": "disimpan {{date}}"
+    "savedAt": "disimpan {{date}}",
+    "import": "Impor file rubrik",
+    "importDesc": "Pilih file Excel rubrik yang diekspor dari Qoreksian di laptop lain. Rubrik dimuat persis sama, tanpa AI.",
+    "imported": "Rubrik “{{name}}” ditambahkan.",
+    "notRubricFile": "File ini bukan file rubrik Qoreksian. Rubrik dari file lain (Word, Excel, PDF) bisa dibaca AI lewat halaman Periksa jawaban, tombol Unggah file.",
+    "export": "Ekspor ke Excel",
+    "exported": "Rubrik disimpan di {{path}}. Buka di laptop lain lewat Rubrik tersimpan → Impor file rubrik.",
+    "copy": "Salin teks"
   },
   "tasks": {
     "title": "Tugas satu kelas",
@@ -458,7 +469,7 @@
     "estimate_other": "Perkiraan ±{{time}} untuk {{count}} kriteria, dari kecepatan laptop ini.",
     "estimateRough_one": "Perkiraan kasar ±{{time}} untuk {{count}} kriteria; jadi lebih tepat setelah siswa pertama.",
     "estimateRough_other": "Perkiraan kasar ±{{time}} untuk {{count}} kriteria; jadi lebih tepat setelah siswa pertama.",
-    "leaveIt": "Bisa ditinggal; laptop dijaga supaya tidak tidur.",
+    "leaveIt": "Bisa ditinggal; laptop dijaga supaya tidak tidur. Colokkan ke listrik supaya baterai tidak habis di tengah jalan.",
     "grading": "Menilai {{name}} ({{index}} dari {{total}})",
     "progress": "Kemajuan penilaian kelas",
     "elapsed": "Sudah {{time}}",
@@ -479,7 +490,9 @@
     "maySleep": "Laptop ini tidak bisa dijaga supaya tidak tidur. Atur supaya tidak tidur saat dicolok listrik, atau sesekali sentuh laptopnya.",
     "noStudents": "Tambahkan jawaban siswa dulu: impor dari Excel/CSV atau tempel satu per satu.",
     "finished_one": "Penilaian selesai: {{count}} siswa.",
-    "finished_other": "Penilaian selesai: {{count}} siswa."
+    "finished_other": "Penilaian selesai: {{count}} siswa.",
+    "stoppingHint": "Menunggu AI berhenti; bisa beberapa detik. Kalau app ditutup sekarang, tidak ada yang hilang: hasil yang sudah ada tersimpan dan sisanya bisa dilanjutkan.",
+    "closeConfirm": "Penilaian satu kelas masih berjalan. Tutup app sekarang?\n\nHasil yang sudah ada tetap tersimpan. Saat app dibuka lagi, buka tugasnya dan tekan Lanjutkan."
   },
   "review": {
     "back": "Kembali ke daftar",
@@ -601,5 +614,22 @@
     "deleteNow_one": "Hapus {{count}} tugas",
     "deleteNow_other": "Hapus {{count}} tugas",
     "keep": "Batalkan, jangan hapus sekarang"
+  },
+  "rubricFile": {
+    "rubricSheet": "Rubrik",
+    "infoSheet": "Info",
+    "criterion": "Kriteria",
+    "criterionDesc": "Deskripsi kriteria",
+    "level": "Level",
+    "levelDesc": "Deskripsi level",
+    "minScore": "Skor min",
+    "maxScore": "Skor maks",
+    "item": "Keterangan",
+    "value": "Isi",
+    "name": "Nama rubrik",
+    "question": "Soal",
+    "format": "Format file",
+    "max": "maks {{max}}",
+    "scoreRange": "skor {{range}}"
   }
 }

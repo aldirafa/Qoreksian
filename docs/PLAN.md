@@ -276,6 +276,8 @@ Dengan cek konsistensi, waktunya sekitar 2×. Jadi alurnya dirancang untuk **dit
 
 **Hasil pengukuran** (CPU, model Ringan, 3 siswa × 2 kriteria, putaran kedua supaya cache sama): per siswa 184,7 detik, per kriteria 188,5 detik. Pemrosesan prompt (±2.900 token, ±29 detik) sama untuk keduanya, karena awalan yang dipakai ulang hanya system prompt. Jadi app menilai **per siswa**.
 
+**Tes Windows (Fase 3):** laptop Windows, CPU, model Ringan, gaya Lengkap, tanpa cek konsistensi: 26 siswa × 4 kriteria dalam 97 menit 48 detik (±56 detik per kriteria). Laptop tidak tidur (`powercfg /requests` menampilkan `qoreksian.exe` selama penilaian, dan hilang setelah jeda/selesai). Lima dari enam jawaban yang menurut guru paling bagus masuk lima besar skor AI.
+
 ### 8.4 Rekap dan review
 
 - **Tabel rekap:** satu baris per siswa: nama, NIS, skor tiap kriteria, jumlah skor, nilai akhir, dan status.

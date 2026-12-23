@@ -18,6 +18,7 @@ import { criterionMax } from "@/features/grading/rubric";
 import { ErrorAlert } from "@/features/grading/rubric-section";
 import { api } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
+import { confirmAction } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 import { AddAnswer } from "./add-answer";
 import { suggestionsText, taskSheets } from "./export";
@@ -62,8 +63,8 @@ export function StudentsView({
   const showNis = task.students.some((s) => s.nis);
   const toggle = (p: Panel) => setPanel(panel === p ? null : p);
 
-  function remove(id: string, name: string) {
-    if (!window.confirm(t("students.deleteConfirm", { name }))) return;
+  async function remove(id: string, name: string) {
+    if (!(await confirmAction(t("students.deleteConfirm", { name })))) return;
     update(task.id, (x) => ({
       ...x,
       students: x.students.filter((s) => s.id !== id),
@@ -243,7 +244,7 @@ export function StudentsView({
                           aria-label={t("students.delete", { name: s.name })}
                           onClick={(e) => {
                             e.stopPropagation();
-                            remove(s.id, s.name);
+                            void remove(s.id, s.name);
                           }}
                         >
                           <Trash2 />

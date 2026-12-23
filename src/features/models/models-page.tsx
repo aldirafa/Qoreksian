@@ -23,6 +23,7 @@ import { api, isAppError, type ModelEntry, type TransferEvent } from "@/lib/api"
 import { useAppState } from "@/lib/app-state";
 import { describeError } from "@/lib/errors";
 import { formatBytes, percent } from "@/lib/format";
+import { confirmAction } from "@/lib/tauri";
 
 type Transfer = {
   kind: "download" | "import";
@@ -122,7 +123,7 @@ export function ModelsPage() {
 
   const remove = (m: ModelEntry) =>
     run(async () => {
-      if (!window.confirm(t("models.deleteConfirm", { name: m.spec.displayName }))) return;
+      if (!(await confirmAction(t("models.deleteConfirm", { name: m.spec.displayName })))) return;
       await api.modelDelete(m.spec.id);
       await api.engineStatus().then(setEngine);
     });

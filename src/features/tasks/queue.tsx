@@ -3,11 +3,15 @@
  * task, so it can be paused, or picked up again after the app was closed. One failed
  * criterion does not stop the queue; an engine error pauses it.
  */
+
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import i18next from "i18next";
 import {
   createContext,
   type ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -20,6 +24,7 @@ import { findKeyword } from "@/features/grading/text-match";
 import { aiLock } from "@/lib/ai-lock";
 import { api, isAppError } from "@/lib/api";
 import { useAppState } from "@/lib/app-state";
+import { confirmAction, inDesktop } from "@/lib/tauri";
 import { useTasks } from "./store";
 import { criteriaLeft, gradable, type Student, type StudentResult, type Task } from "./task";
 
@@ -98,6 +103,33 @@ export function QueueProvider({ children }: { children: ReactNode }) {
   const [errors, setErrors] = useState<Record<string, unknown>>({});
   const stopping = useRef<Running["stopping"]>(null);
   const { get, update, updateStudent, flush } = tasks;
+  const runningNow = useRef(false);
+  runningNow.current = running !== null;
+  const flushNow = useRef(flush);
+  flushNow.current = flush;
+
+  // Closing mid-run loses nothing (the queue is saved), but ask, and save the last changes.
+  useEffect(() => {
+    if (!inDesktop()) return;
+    let unlisten: (() => void) | undefined;
+    let gone = false;
+    void getCurrentWindow()
+      .onCloseRequested(async (e) => {
+        if (runningNow.current && !(await confirmAction(i18next.t("queue.closeConfirm")))) {
+          e.preventDefault();
+          return;
+        }
+        await flushNow.current();
+      })
+      .then((u) => {
+        if (gone) u();
+        else unlisten = u;
+      });
+    return () => {
+      gone = true;
+      unlisten?.();
+    };
+  }, []);
 
   const dequeue = useCallback(
     (taskId: string, studentId: string) =>
