@@ -363,6 +363,10 @@ tidak memperbaikinya; sebagian besar selisih berasal dari tafsiran guru yang tid
 rubrik. Langkah yang paling menjanjikan: memberi AI catatan penilaian guru per kriteria, atau
 contoh jawaban yang sudah dinilai guru.
 
+Keduanya dibuat di Fase 5 dan diukur: catatan tidak mengubah hasil (33/52), contoh dari guru
+memperburuk dengan model Ringan (29/52). Pengukuran berikutnya dari statistik ketelitian yang
+diekspor guru di kelas sungguhan (Januari 2027).
+
 ## 10. Alur UI (garis besar)
 
 1. **Onboarding:** pilih bahasa UI → cek RAM → download/import model.
