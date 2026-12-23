@@ -914,5 +914,20 @@
       "badReply": "Jawaban dari layanan AI online tidak bisa dipakai. Coba lagi.",
       "cancelled": "Dibatalkan."
     }
+  },
+  "update": {
+    "check": "Cek update",
+    "checking": "Mengecek…",
+    "none": "Sudah versi terbaru.",
+    "checkFailed": "Tidak bisa mengecek update. Periksa koneksi internet.",
+    "available": "Versi baru tersedia: {{version}}",
+    "install": "Pasang dan mulai ulang",
+    "later": "Nanti",
+    "busy": "Tunggu sampai AI selesai bekerja. Memasang update akan memulai ulang app.",
+    "downloading": "Mengunduh versi {{version}}…",
+    "downloadProgress": "Kemajuan unduhan",
+    "installing": "Memasang versi {{version}}…",
+    "restartNote": "App akan tertutup dan terbuka lagi. Tugas dan nilai tetap tersimpan.",
+    "failed": "Update gagal dipasang. Coba lagi nanti, atau unduh installer dari halaman rilis."
   }
 }

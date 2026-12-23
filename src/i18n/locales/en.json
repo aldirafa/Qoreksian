@@ -914,5 +914,20 @@
       "badReply": "The online AI service's answer could not be used. Try again.",
       "cancelled": "Cancelled."
     }
+  },
+  "update": {
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "none": "You have the latest version.",
+    "checkFailed": "Could not check for updates. Check the internet connection.",
+    "available": "New version available: {{version}}",
+    "install": "Install and restart",
+    "later": "Later",
+    "busy": "Wait until the AI has finished. Installing the update restarts the app.",
+    "downloading": "Downloading version {{version}}…",
+    "downloadProgress": "Download progress",
+    "installing": "Installing version {{version}}…",
+    "restartNote": "The app will close and open again. Tasks and grades are kept.",
+    "failed": "The update could not be installed. Try again later, or download the installer from the releases page."
   }
 }
