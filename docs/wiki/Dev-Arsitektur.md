@@ -13,19 +13,22 @@
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-Frontend **tidak pernah** bicara langsung ke llama-server. Semua lewat command Rust; streaming memakai Tauri Channel.
+Frontend **tidak pernah** bicara langsung ke llama-server atau layanan AI online. Semua lewat command Rust; streaming memakai Tauri Channel.
+
+AI online (opsional) juga lewat Rust: `ai.rs` mengambil API key dari keychain sistem, menambahkannya ke request, lalu mengirimnya ke layanan. Key tidak pernah sampai ke webview.
 
 ## Frontend (`src/`)
 
-| Folder               | Isi                                                                                                                                                                                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `features/home`      | Beranda                                                                                                                                                                                                                                              |
-| `features/models`    | Halaman Model AI dan kartu mesin AI                                                                                                                                                                                                                  |
-| `features/benchmark` | Tes kecepatan                                                                                                                                                                                                                                        |
-| `features/grading`   | Periksa jawaban: `rubric.ts` (tipe dan validasi rubrik), `prompts.ts` (prompt dan JSON schema), `grade.ts` (alur penilaian), `text-match.ts` (cek kutipan dan kata kunci), `session.tsx` (state halaman), `export.ts` (salin dan Excel), komponen UI |
-| `lib`                | `api.ts` (pembungkus command), `preferences.ts` (pengaturan di localStorage), `app-state.tsx`, `errors.ts`, `theme.tsx`                                                                                                                              |
-| `i18n/locales`       | Teks UI `id.json` dan `en.json`                                                                                                                                                                                                                      |
-| `components/ui`      | Komponen shadcn/ui                                                                                                                                                                                                                                   |
+| Folder               | Isi                                                                                                                                                                                                                                                                                |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `features/home`      | Beranda                                                                                                                                                                                                                                                                            |
+| `features/models`    | Halaman Model AI dan kartu mesin AI                                                                                                                                                                                                                                                |
+| `features/benchmark` | Tes kecepatan                                                                                                                                                                                                                                                                      |
+| `features/grading`   | Periksa jawaban: `rubric.ts` (tipe dan validasi rubrik), `prompts.ts` (prompt dan JSON schema), `grade.ts` (alur penilaian), `text-match.ts` (cek kutipan dan kata kunci), `session.tsx` (state halaman), `export.ts` (salin dan Excel), komponen UI                               |
+| `features/ai`        | AI online opsional: `providers.ts` (format request tiap layanan, `strictSchema`, baca balasan, `AiError`), `settings.ts` (mode, layanan, izin; localStorage `qoreksian.onlineAi`), `client.ts` (`chat(use, …)` memilih lokal atau online), `use-ai-ready.ts`, `online-ai-card.tsx` |
+| `lib`                | `api.ts` (pembungkus command), `preferences.ts` (pengaturan di localStorage), `app-state.tsx`, `errors.ts`, `theme.tsx`                                                                                                                                                            |
+| `i18n/locales`       | Teks UI `id.json` dan `en.json`                                                                                                                                                                                                                                                    |
+| `components/ui`      | Komponen shadcn/ui                                                                                                                                                                                                                                                                 |
 
 ## Backend (`src-tauri/src/`)
 
@@ -36,6 +39,7 @@ Frontend **tidak pernah** bicara langsung ke llama-server. Semua lewat command R
 | `hardware.rs`   | Deteksi RAM, CPU, GPU, dan rekomendasi model                    |
 | `engine.rs`     | Menjalankan dan menghentikan llama-server, cek GPU, memori      |
 | `llm.rs`        | Meneruskan chat ke llama-server (streaming, JSON schema, batal) |
+| `ai.rs`         | AI online: key di keychain, kirim request ke layanan, batal     |
 | `documents.rs`  | Mengambil teks dari docx, xlsx/xls/ods, pdf, txt                |
 | `sheets.rs`     | Membaca baris Excel/CSV jawaban siswa                           |
 | `store.rs`      | Menyimpan rubrik, tugas, dan daftar kelas sebagai JSON          |
@@ -45,7 +49,9 @@ Frontend **tidak pernah** bicara langsung ke llama-server. Semua lewat command R
 | `error.rs`      | Jenis error yang dikirim ke frontend                            |
 | `lib.rs`        | Daftar command dan inisialisasi                                 |
 
-Command yang tersedia: `app_info`, `hardware_info`, `models_list`, `models_dir`, `model_download`, `model_import`, `transfer_cancel`, `model_delete`, `engine_start`, `engine_stop`, `engine_status`, `engine_log`, `engine_available`, `llm_chat`, `llm_cancel`, `document_text`, `rubrics_list`, `rubric_save`, `rubric_delete`, `tasks_list`, `task_save`, `task_delete`, `classes_list`, `class_save`, `class_delete`, `sheet_rows`, `keep_awake`, `export_xlsx`, `save_pdf`, `page_save`, `page_load`, `pages_prune`, `picked_file`.
+Command yang tersedia: `app_info`, `hardware_info`, `models_list`, `models_dir`, `model_download`, `model_import`, `transfer_cancel`, `model_delete`, `engine_start`, `engine_stop`, `engine_status`, `engine_log`, `engine_available`, `llm_chat`, `llm_cancel`, `document_text`, `rubrics_list`, `rubric_save`, `rubric_delete`, `tasks_list`, `task_save`, `task_delete`, `classes_list`, `class_save`, `class_delete`, `sheet_rows`, `keep_awake`, `export_xlsx`, `save_pdf`, `page_save`, `page_load`, `pages_prune`, `picked_file`, `ai_key_status`, `ai_key_save`, `ai_key_delete`, `ai_send`, `ai_cancel`.
+
+`ai_send` hanya menerima URL milik layanan yang dipilih (Gemini, OpenRouter, Anthropic), atau untuk OpenAI-compatible: `https://`, atau `http://` ke `localhost`/`127.0.0.1`/`::1`. Header yang boleh ditambahkan frontend dibatasi (`anthropic-version`, `anthropic-beta`, `http-referer`, `x-title`). Keychain memakai crate `keyring` (service `id.qoreksian.app`); di Linux butuh Secret Service (GNOME Keyring/KWallet), dan CI memasang `libdbus-1-dev`.
 
 `save_pdf` dan `page_save` menerima byte mentah (bukan array JSON) dengan path atau id di header, `page_load` dan `picked_file` mengembalikan byte mentah (`tauri::ipc::Response`).
 

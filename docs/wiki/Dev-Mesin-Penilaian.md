@@ -6,7 +6,7 @@ Kode ada di `src/features/grading/`: `prompts.ts`, `grade.ts`, `text-match.ts`, 
 
 - Satu pemanggilan AI **per kriteria**. Model kecil lebih akurat kalau fokus pada satu kriteria.
 - Output dipaksa ke **JSON schema**; llama-server mengubahnya menjadi grammar, jadi hasilnya selalu JSON yang valid.
-- `temperature 0`, `seed 42`. Hasil stabil untuk input yang sama.
+- `temperature 0`, `seed 42`. Hasil stabil untuk input yang sama. Di AI online, `seed` tidak dikirim dan Anthropic tidak menerima `temperature`, jadi hasilnya bisa sedikit berbeda antar-percobaan.
 - **AI memberi usulan, guru memutuskan.** App tidak menghitung nilai akhir.
 
 ## Membaca rubrik
@@ -83,6 +83,20 @@ Bukti ditulis dulu, baru level diputuskan. Skor dibatasi ke rentang min–maks r
 - Satu panggilan per halaman (`transcribePrompt`): salin kata demi kata, **pertahankan salah eja**, satu paragraf satu baris, abaikan coretan dan teks tercetak, `[?]` untuk kata tak terbaca. Tanpa JSON schema; balasan dibersihkan (`cleanTranscript`) dan halaman digabung (`joinPages`).
 - Status siswa: `pages` ada dan `transcript` belum ada → **belum dibaca**; `transcript: "read"` → **cek transkrip**; `transcript: "checked"` → bisa dinilai. Antrian (`queue.tsx`) membaca dulu siswa yang belum dibaca, lalu menilai yang siap.
 - Model cenderung membetulkan salah eja siswa walaupun diminta tidak. Layar cek transkrip mengingatkan guru soal ini. Benchmark: `eval/transcribe.ts` (lihat `eval/README.md`).
+
+## AI online (`src/features/ai/`)
+
+Semua pemanggilan AI lewat `chat(use, request, onDelta)` di `client.ts`; `use` adalah `"read"` (membaca foto) atau `"grade"` (menilai, masukan, membaca dan membuat draf rubrik). Tes kecepatan selalu memakai mesin lokal.
+
+- `usesOnline(settings, use)`: online hanya kalau mode bukan `local`, guru sudah memberi izin untuk layanan itu dengan cakupan yang cukup (`read` hanya mencakup mode baca; `all` mencakup keduanya), dan mode `all` atau `use === "read"`.
+- `setLocalOnly(true)` dipakai antrian untuk **Lanjutkan dengan AI lokal**: satu putaran antrian memakai mesin lokal tanpa mengubah pengaturan.
+- Id model online: `online:<layanan>:<model>`. Dipakai di `run.modelId`, perkiraan waktu (`speedKey`), dan label hasil.
+- `buildRequest` menyusun request per layanan dari `ChatRequest` yang sama:
+  - **Anthropic**: `output_config.format` JSON schema (diketatkan oleh `strictSchema`: `additionalProperties: false`, kata kunci yang tidak didukung dibuang) dan `effort` (`low` untuk membaca, `medium` untuk menilai). Tanpa `temperature`, karena ditolak di versi API yang dipakai. Fallback sisi server untuk penolakan (`fallbacks: "default"`).
+  - **Gemini**: `responseJsonSchema`, `temperature: 0`.
+  - **OpenRouter / OpenAI-compatible**: `response_format` `json_schema` strict, `temperature: 0`, `max_tokens`.
+- `replyText` membaca balasan dan menandai yang terpotong; balasan kosong atau terpotong menjadi `BadAnswerError` seperti di mesin lokal. Galat lain menjadi `AiError` dengan kode (`network`, `auth`, `rateLimit`, `refusal`, …) yang diterjemahkan di `onlineAi.error.*`. `AiError` menjeda antrian.
+- Balasan online tidak di-stream; `onDelta` dipanggil sekali dengan seluruh isi.
 
 ## Uji prompt
 

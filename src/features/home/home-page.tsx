@@ -1,8 +1,10 @@
-import { ClipboardCheck, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { ClipboardCheck, Cloud, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PROVIDERS } from "@/features/ai/providers";
+import { consented, useAiSettings } from "@/features/ai/settings";
 import { EngineStateBadge } from "@/features/models/engine-card";
 import { useAppState } from "@/lib/app-state";
 import { type AppInfo, getAppInfo, inDesktop } from "@/lib/tauri";
@@ -19,6 +21,8 @@ export function HomePage({
   onShowGuide: () => void;
 }) {
   const { t } = useTranslation();
+  const ai = useAiSettings();
+  const online = consented(ai) && ai.mode !== "local" ? ai.mode : null;
   const { models, engine } = useAppState();
   const [info, setInfo] = useState<AppInfo | null>(null);
   const desktop = inDesktop();
@@ -113,8 +117,17 @@ export function HomePage({
       </Card>
 
       <p className="flex items-center gap-2 text-muted-foreground text-sm">
-        <ShieldCheck className="size-4" aria-hidden />
-        {t("home.privacy")}
+        {online ? (
+          <>
+            <Cloud className="size-4" aria-hidden />
+            {t(`onlineAi.homePrivacy.${online}`, { provider: PROVIDERS[ai.provider].label })}
+          </>
+        ) : (
+          <>
+            <ShieldCheck className="size-4" aria-hidden />
+            {t("home.privacy")}
+          </>
+        )}
       </p>
       {desktop && (
         <Button variant="link" className="self-start px-0" onClick={onShowGuide}>

@@ -415,6 +415,8 @@ qoreksian/
 
 **Fase 5 (Desember 2026):** PDF feedback per siswa dan gabungan, empat template rubrik umum, panduan awal (onboarding), catatan penilaian per kriteria, kalibrasi dari nilai yang sudah diperiksa guru, dan statistik ketelitian AI yang disimpan lokal (angka saja, diekspor manual). Uji lapangan dengan guru menunggu sekolah masuk (Januari 2027), sekalian dengan Fase 4.
 
+**Fase 4 (Desember 2026):** impor file per siswa (Word/PDF/teks/foto, banyak halaman), membaca tulisan tangan dengan AI lokal plus layar cek transkrip, dan AI online opsional (Gemini, OpenRouter, Anthropic, OpenAI-compatible) dengan tiga pilihan global: semua lokal (bawaan), online hanya untuk membaca foto, atau online untuk membaca dan menilai. Key di keychain sistem, izin per layanan yang bisa dicabut; kalau layanan online gagal, antrian dijeda dan menawarkan lanjut dengan AI lokal. Uji dengan tulisan tangan siswa asli menunggu Januari 2027.
+
 **Urutan berikutnya** (disepakati Desember 2026): §9 ketelitian penilaian → Fase 5 (output & polish) → Fase 4 (tulisan tangan dan file per siswa, dengan pilihan AI lokal atau AI online yang mencontoh qoreksiin: lokal tetap bawaan, online dipilih sendiri dengan penjelasan risiko dan konfirmasi) → Fase 6.
 
 ## 13. Risiko & hal yang perlu diputuskan

@@ -1,7 +1,12 @@
 # Tanya jawab
 
 **Apakah jawaban siswa dikirim ke internet?**
-Tidak. Model AI berjalan di laptop Anda. Internet hanya dipakai saat download model (sekali). Mesin AI hanya bisa diakses dari laptop itu sendiri dan berjalan dalam mode offline.
+Bawaannya tidak. Model AI berjalan di laptop Anda. Internet hanya dipakai saat download model (sekali). Mesin AI hanya bisa diakses dari laptop itu sendiri dan berjalan dalam mode offline.
+
+Jawaban baru dikirim kalau Anda sendiri menyalakan [AI online](AI-Online), memasang API key, dan menyetujui penjelasan apa saja yang dikirim. Beranda selalu menunjukkan apakah AI online sedang aktif.
+
+**Laptop saya lambat sekali. Ada cara lebih cepat?**
+Pakai model **Ringan**, atau nyalakan [AI online](AI-Online) untuk membaca foto saja atau sekalian menilai. Baca dulu plus-minus dan data yang dikirim di halaman itu.
 
 **Apakah skor dari AI bisa langsung dipakai?**
 Anggap sebagai **usulan**. Baca alasan dan buktinya, terutama untuk jawaban yang meragukan. Model kecil bisa keliru, misalnya salah menghitung jumlah poin yang disebut siswa. Nilai akhir tetap diisi guru.

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useAiReady } from "@/features/ai/use-ai-ready";
 import { EngineStateBadge, GpuCheckNote } from "@/features/models/engine-card";
 import { useAiOwner } from "@/lib/ai-lock";
 import { api } from "@/lib/api";
@@ -24,12 +25,12 @@ function wordCount(text: string) {
 /** Grade one student's answer to one question against one rubric. */
 export function GradingPage({ onGoToModels }: { onGoToModels: () => void }) {
   const { t } = useTranslation();
-  const { engine, refreshEngine } = useAppState();
+  const { refreshEngine } = useAppState();
   const { settings, update, job, result, setResult, run } = useGrading();
   const aiOwner = useAiOwner();
   const queueRunning = aiOwner === "queue";
   const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
-  const ready = engine?.state === "ready";
+  const ready = useAiReady().grade;
   const busy = job !== null;
   const gradingJob = job?.kind === "grade" || job?.kind === "feedback" ? job : null;
   // Question and answer stay editable while the AI reads a rubric.

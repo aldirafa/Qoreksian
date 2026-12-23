@@ -2,7 +2,8 @@
  * Reads photos of handwritten answers with the AI: one page at a time, the words exactly
  * as the student wrote them. The teacher checks the transcript before it is graded.
  */
-import { api, type ChatResult } from "@/lib/api";
+import { chat } from "@/features/ai/client";
+import type { ChatResult } from "@/lib/api";
 
 /**
  * Longest side of a page sent to the AI, in pixels. Handwriting stays readable, and on a
@@ -64,7 +65,7 @@ export async function transcribePage(
   image: string,
   opts: TranscribeOptions,
 ): Promise<{ text: string; result: ChatResult }> {
-  const result = await api.chat({
+  const result = await chat("read", {
     messages: [
       {
         role: "user",

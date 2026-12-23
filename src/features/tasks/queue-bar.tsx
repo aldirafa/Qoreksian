@@ -4,6 +4,10 @@ import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { modelIdFor } from "@/features/ai/client";
+import { AiError } from "@/features/ai/providers";
+import { useAiSettings } from "@/features/ai/settings";
+import { useAiReady } from "@/features/ai/use-ai-ready";
 import {
   describeGradingError,
   formatDuration,
@@ -25,6 +29,7 @@ import { criteriaLeft, gradable, readable, studentStatus, type Task } from "./ta
  */
 export function useEstimate(task: Task, studentIds: string[]) {
   const { engine } = useAppState();
+  useAiSettings();
   const byId = new Map(task.students.map((s) => [s.id, s]));
   let criteria = 0;
   let pages = 0;
@@ -33,9 +38,9 @@ export function useEstimate(task: Task, studentIds: string[]) {
     if (s && readable(s)) pages += s.pages?.length ?? 0;
     else if (s && gradable(task, s)) criteria += criteriaLeft(task, s).length;
   }
-  const modelId = engine?.modelId ?? null;
-  const speed = secondsPerCriterion(modelId, task.style, task.consistency);
-  const pageSpeed = secondsPerPage(modelId);
+  const local = engine?.modelId ?? null;
+  const speed = secondsPerCriterion(modelIdFor("grade", local), task.style, task.consistency);
+  const pageSpeed = secondsPerPage(modelIdFor("read", local));
   return {
     criteria,
     pages,
@@ -47,7 +52,7 @@ export function useEstimate(task: Task, studentIds: string[]) {
 /** Start, follow, pause or stop grading the whole class. */
 export function QueueBar({ task }: { task: Task }) {
   const { t } = useTranslation();
-  const { engine, refreshEngine } = useAppState();
+  const { refreshEngine } = useAppState();
   const { running, errors, start, pause, stop } = useQueue();
   const { get, open, update } = useTasks();
   const aiOwner = useAiOwner();
@@ -71,7 +76,10 @@ export function QueueBar({ task }: { task: Task }) {
     return () => clearInterval(id);
   }, [ticking]);
 
-  const ready = engine?.state === "ready";
+  const ai = useAiReady();
+  const ready =
+    (toRead.length === 0 || ai.read) &&
+    (toGrade.length === 0 && waiting.length === 0 ? true : ai.grade);
   const rubricOk = task.rubric !== null && rubricProblems(task.rubric).length === 0;
   const blocked = !ready
     ? t("grading.needEngine")
@@ -83,9 +91,9 @@ export function QueueBar({ task }: { task: Task }) {
           ? t("queue.otherTask", { name: get(running.taskId)?.name || t("tasks.untitled") })
           : null;
 
-  async function go(ids?: string[]) {
+  async function go(ids?: string[], opts?: { local?: boolean }) {
     try {
-      await start(task.id, ids);
+      await start(task.id, ids, opts);
     } finally {
       await refreshEngine();
     }
@@ -240,6 +248,22 @@ export function QueueBar({ task }: { task: Task }) {
             <AlertDescription>{t("queue.pausedByError")}</AlertDescription>
           </Alert>
           <ErrorAlert error={describeGradingError(t, error)} />
+          {error instanceof AiError && ai.local && (
+            <div className="flex flex-col gap-2">
+              <p className="text-muted-foreground">{t("onlineAi.carryOnLocalDesc")}</p>
+              <Button
+                variant="outline"
+                className="self-start"
+                disabled={running !== null}
+                onClick={() => void go(resumeIds, { local: true })}
+              >
+                {t("onlineAi.carryOnLocal")}
+              </Button>
+            </div>
+          )}
+          {error instanceof AiError && !ai.local && (
+            <p className="text-muted-foreground">{t("onlineAi.carryOnLocalNeedsEngine")}</p>
+          )}
         </>
       )}
     </div>

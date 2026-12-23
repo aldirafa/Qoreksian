@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Qoreksian",
-    "tagline": "Rubric-based essay grading assistant that runs offline on your laptop."
+    "tagline": "Rubric-based essay grading assistant that runs on your laptop, fully offline if you like."
   },
   "nav": {
     "home": "Home",
@@ -743,7 +743,7 @@
       "title": "Welcome to Qoreksian",
       "intro": "Qoreksian helps you check students' essay answers against a rubric: a score per criterion, reasons for you, and suggestions for the student.",
       "privacyTitle": "Student answers stay on this laptop",
-      "privacy": "The AI runs on your own laptop. Students' answers, names and grades are not sent to the internet. The internet is used once, to download the AI model.",
+      "privacy": "By default the AI runs on your own laptop: student answers, names and grades are not sent to the internet, which is used only once, to download the AI model. If you want, you can choose an online AI on the AI Model page later; Qoreksian explains the risks and asks for your permission first.",
       "teacherTitle": "You decide the grades",
       "teacher": "The AI's grades are suggestions. You can change levels, scores and suggestions before sharing them."
     },
@@ -796,7 +796,7 @@
     "donePhotos_one": "{{count}} of them is handwritten: the AI reads it first when you start grading, then you check the transcript.",
     "donePhotos_other": "{{count}} of them are handwritten: the AI reads them first when you start grading, then you check the transcripts.",
     "problems": "Files that could not be read:",
-    "photosNote": "Photos and scanned PDFs are kept with the task on this laptop and are not sent anywhere. HEIC photos from iPhones cannot be read yet: save them as JPG first."
+    "photosNote": "Photos and scanned PDFs are kept with the task on this laptop. Photos are sent to an online AI only if you turn it on on the AI Model page. HEIC photos from iPhones cannot be read yet: save them as JPG first."
   },
   "transcript": {
     "toReadTitle": "Handwritten answer, not read yet",
@@ -819,5 +819,100 @@
     "zoomOut": "Zoom out",
     "showPages": "Show answer photos",
     "hidePages": "Hide photos"
+  },
+  "onlineAi": {
+    "title": "Online AI (optional)",
+    "desc": "By default, everything runs on this laptop without internet. If the laptop is too slow or handwriting is hard to read, you can use an online AI service with your own API key.",
+    "desktopOnly": "This setting is only in the desktop app, because the API key is kept in the computer's keychain.",
+    "busy": "The AI is working. You can change this once it is done or paused.",
+    "modeTitle": "Use online AI for what?",
+    "benefits": "Pros",
+    "risks": "Cons",
+    "sent": "What is sent",
+    "mode": {
+      "local": {
+        "name": "Nothing, all on this laptop",
+        "summary": "Read photos and grade with the local AI. The default.",
+        "benefits": "Student data never leaves the laptop. Free, and works without internet.",
+        "risks": "Slow on an ordinary laptop (about 1 minute per photo page and per criterion). The local AI sometimes misreads hard handwriting.",
+        "sent": "nothing."
+      },
+      "read": {
+        "name": "Reading photos only",
+        "summary": "Photos of handwriting are read by the online AI, then graded by the local AI as usual.",
+        "benefits": "Reading photos is much faster and usually more accurate for hard handwriting. Typed answers are not sent.",
+        "risks": "Needs internet and an API key. Photos leave the laptop. The local AI engine must still run to grade.",
+        "sent": "photos of handwritten answer pages, including anything written on the paper (such as the student's name)."
+      },
+      "all": {
+        "name": "Reading photos and grading",
+        "summary": "Read photos and grade every answer, typed ones included, with the online AI.",
+        "benefits": "Fastest; the local engine need not run, which suits a weak laptop. Large online models are usually more careful.",
+        "risks": "Every student answer leaves the laptop. Paid services charge per use; a free quota can run out midway. Grades remain suggestions you must check.",
+        "sent": "photos of handwriting, answer text, the question, the rubric, and answers you graded as examples (calibration). Student names are sent only when suggestions address students by name."
+      }
+    },
+    "serviceTitle": "Online AI service",
+    "provider": "Service",
+    "model": "Model",
+    "modelPlaceholder": "e.g. gpt-4.1-mini or llava",
+    "baseUrl": "Server address",
+    "hint": {
+      "gemini": "Google AI Studio gives a free daily quota. Sign in with a Google account and create an API key. On the free quota, Google may use what you send to improve its services.",
+      "openrouter": "One key for many models. The \"openrouter/free\" model picks a free model; free models may keep what you send.",
+      "anthropic": "Claude reads handwriting and grades very carefully, but is paid per use.",
+      "custom": "Any server that follows the OpenAI format: OpenAI, Groq, or a server on this computer such as Ollama or LM Studio. To read photos, the model must accept images."
+    },
+    "key": "API key",
+    "keyOptional": "API key (if the server asks for one)",
+    "keyPlaceholder": "Paste the API key here",
+    "keySave": "Save key",
+    "keySaved": "The API key is saved in this computer's keychain.",
+    "keyDelete": "Delete key",
+    "keyPrivacy": "The key is kept in the system keychain (Windows Credential Manager, macOS Keychain, or Secret Service on Linux) and sent only to this service.",
+    "getKey": "Get an API key",
+    "badKey": "The API key is not valid.",
+    "consentTitle": {
+      "read": "Allow answer photos to be sent to {{provider}}?",
+      "all": "Allow student answers to be sent to {{provider}}?"
+    },
+    "consentText": {
+      "read": "Photos of handwritten answer pages, including the student's name if written on the paper, will be sent to {{provider}} to be read. Grading stays on this laptop. That service follows its own privacy policy. You can withdraw this permission at any time.",
+      "all": "Photos of handwriting, answer text, the question, the rubric and answers you graded as examples will be sent to {{provider}} to be read and graded. Student names are sent when suggestions address students by name. That service follows its own privacy policy. Make sure your school allows it. You can withdraw this permission at any time."
+    },
+    "consentAgree": "I agree, use {{provider}}",
+    "consentGiven": {
+      "read": "You allowed answer photos to be sent to {{provider}}.",
+      "all": "You allowed student answers to be sent to {{provider}} to be read and graded."
+    },
+    "consentRevoke": "Withdraw permission",
+    "active": {
+      "read": "On: photos are read by {{provider}} ({{model}}), grading stays on this laptop.",
+      "all": "On: photos are read and answers graded by {{provider}} ({{model}})."
+    },
+    "notActive": "Not on yet. Until the steps above are done, everything stays on this laptop.",
+    "carryOnLocal": "Carry on with the local AI",
+    "carryOnLocalDesc": "Or finish the rest on this laptop. The online AI setting does not change.",
+    "carryOnLocalNeedsEngine": "To carry on on this laptop, start the local AI engine on the AI Model page.",
+    "homePrivacy": {
+      "read": "Student data is kept on this laptop. Photos of handwriting are read by {{provider}} (online AI).",
+      "all": "Student data is kept on this laptop. Answers are read and graded by {{provider}} (online AI)."
+    },
+    "error": {
+      "desktopOnly": "Only available in the desktop app.",
+      "noKey": "No API key is saved for the online AI service. Save one on the AI Model page.",
+      "noConsent": "The online AI is not allowed yet. Open the AI Model page.",
+      "badUrl": "That server address is not allowed. Use https://, or http:// only for a server on this computer.",
+      "keychain": "The computer's keychain cannot be opened. On Linux, make sure GNOME Keyring or KWallet is running.",
+      "network": "Cannot reach the online AI service. Check the internet connection.",
+      "timeout": "The online AI service took too long to answer. Try again.",
+      "auth": "The API key was rejected. Check or replace it on the AI Model page.",
+      "rateLimit": "The online AI usage limit was reached (usually the free quota). Wait a while, then carry on.",
+      "model": "The online AI model was not found or cannot read images. Check the model name.",
+      "refusal": "The online AI service declined to process this answer.",
+      "server": "The online AI service is having problems. Try again later.",
+      "badReply": "The online AI service's answer could not be used. Try again.",
+      "cancelled": "Cancelled."
+    }
   }
 }
