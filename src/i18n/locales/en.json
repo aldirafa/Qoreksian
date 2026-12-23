@@ -30,7 +30,7 @@
   },
   "home": {
     "status_title": "App status",
-    "status_desc": "Test version (Phase 3): grade one answer or a whole class against a rubric.",
+    "status_desc": "Test version: grade one answer or a whole class against a rubric, from typed text, files or photos of handwriting.",
     "version": "Version",
     "platform": "System",
     "runtime": "Mode",
@@ -45,7 +45,7 @@
     "gradeDesc": "Enter the question, rubric and the student's answer. The AI suggests a level, score, reasoning and feedback; you decide.",
     "gradeAction": "Start grading",
     "classTitle": "Grade a whole class",
-    "classDesc": "Import a class's answers from Excel/CSV, let the AI grade them one by one, then review and export the recap.",
+    "classDesc": "Import a class's answers from Excel/CSV, a file per student or photos of handwriting; let the AI grade them one by one, then review and export the recap.",
     "classAction": "Open class tasks"
   },
   "hardware": {
@@ -461,7 +461,8 @@
       "done": "done",
       "checked": "checked by teacher",
       "toRead": "not read",
-      "readCheck": "check transcript"
+      "readCheck": "check transcript",
+      "reading": "reading"
     }
   },
   "queue": {
@@ -508,7 +509,9 @@
     "estimateReadRough_other": "Roughly {{time}} to read {{count}} pages; more accurate after the first page.",
     "estimatePages_one": "This includes reading {{count}} handwritten page.",
     "estimatePages_other": "This includes reading {{count}} handwritten pages.",
-    "readNote": "Handwritten answers are read first, then you check the transcript. Once you confirm it, the answer can be graded."
+    "readNote": "Handwritten answers are read first, then you check the transcript. Once you confirm it, the answer can be graded.",
+    "checkTranscripts_one": "1 handwriting transcript is waiting for your check before grading.",
+    "checkTranscripts_other": "{{count}} handwriting transcripts are waiting for your check before grading."
   },
   "review": {
     "back": "Back to the list",

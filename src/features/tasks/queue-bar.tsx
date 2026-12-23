@@ -17,7 +17,7 @@ import { useAiOwner } from "@/lib/ai-lock";
 import { useAppState } from "@/lib/app-state";
 import { useQueue } from "./queue";
 import { useTasks } from "./store";
-import { criteriaLeft, gradable, readable, type Task } from "./task";
+import { criteriaLeft, gradable, readable, studentStatus, type Task } from "./task";
 
 /**
  * Criteria still to grade and handwritten pages still to read for these students, and
@@ -55,9 +55,12 @@ export function QueueBar({ task }: { task: Task }) {
   const waiting = task.queue ?? [];
   const toRead = task.students.filter((s) => readable(s)).map((s) => s.id);
   const toGrade = task.students.filter((s) => gradable(task, s)).map((s) => s.id);
+  const toCheck = task.students.filter((s) => studentStatus(task, s) === "readCheck").length;
   // Reading first: the teacher can check transcripts while the rest is graded.
   const todo = [...toRead, ...toGrade];
-  const estimate = useEstimate(task, here || waiting.length ? waiting : todo);
+  // Resuming also picks up answers added while paused (e.g. imported photos).
+  const resumeIds = [...waiting, ...todo.filter((id) => !waiting.includes(id))];
+  const estimate = useEstimate(task, here ? waiting : waiting.length ? resumeIds : todo);
   const error = errors[task.id];
 
   const [now, setNow] = useState(Date.now());
@@ -169,9 +172,9 @@ export function QueueBar({ task }: { task: Task }) {
       )}
       {waiting.length > 0 ? (
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-medium">{t("queue.paused", { count: waiting.length })}</span>
+          <span className="font-medium">{t("queue.paused", { count: resumeIds.length })}</span>
           <div className="ml-auto flex gap-2">
-            <Button disabled={!!blocked} onClick={() => void go()}>
+            <Button disabled={!!blocked} onClick={() => void go(resumeIds)}>
               <Play />
               {t("queue.resume")}
             </Button>
@@ -193,7 +196,9 @@ export function QueueBar({ task }: { task: Task }) {
                   : t("queue.startBoth", { count: toGrade.length, read: toRead.length })}
             </Button>
           ) : (
-            <span className="text-muted-foreground">{t("queue.allDone")}</span>
+            <span className="text-muted-foreground">
+              {toCheck > 0 ? t("queue.checkTranscripts", { count: toCheck }) : t("queue.allDone")}
+            </span>
           )}
         </div>
       )}

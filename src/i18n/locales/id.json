@@ -30,7 +30,7 @@
   },
   "home": {
     "status_title": "Status aplikasi",
-    "status_desc": "Versi uji coba (Fase 3): periksa satu jawaban atau satu kelas dengan rubrik.",
+    "status_desc": "Versi uji coba: periksa satu jawaban atau satu kelas dengan rubrik, dari ketikan, file, atau foto tulisan tangan.",
     "version": "Versi",
     "platform": "Sistem",
     "runtime": "Mode",
@@ -45,7 +45,7 @@
     "gradeDesc": "Masukkan soal, rubrik, dan jawaban siswa. AI memberi usulan level, skor, alasan, dan saran; Anda yang memutuskan.",
     "gradeAction": "Mulai periksa",
     "classTitle": "Nilai satu kelas",
-    "classDesc": "Impor jawaban satu kelas dari Excel/CSV, biarkan AI menilai satu per satu, lalu cek dan ekspor rekapnya.",
+    "classDesc": "Impor jawaban satu kelas dari Excel/CSV, file per siswa, atau foto tulisan tangan; biarkan AI menilai satu per satu, lalu cek dan ekspor rekapnya.",
     "classAction": "Buka tugas kelas"
   },
   "hardware": {
@@ -461,7 +461,8 @@
       "done": "selesai",
       "checked": "sudah dicek guru",
       "toRead": "belum dibaca",
-      "readCheck": "cek transkrip"
+      "readCheck": "cek transkrip",
+      "reading": "sedang dibaca"
     }
   },
   "queue": {
@@ -508,7 +509,9 @@
     "estimateReadRough_other": "Perkiraan kasar ±{{time}} untuk membaca {{count}} halaman; jadi lebih tepat setelah halaman pertama.",
     "estimatePages_one": "Sudah termasuk membaca {{count}} halaman tulisan tangan.",
     "estimatePages_other": "Sudah termasuk membaca {{count}} halaman tulisan tangan.",
-    "readNote": "Jawaban tulisan tangan dibaca dulu, lalu Anda cek transkripnya. Setelah Anda tandai benar, jawaban itu bisa dinilai."
+    "readNote": "Jawaban tulisan tangan dibaca dulu, lalu Anda cek transkripnya. Setelah Anda tandai benar, jawaban itu bisa dinilai.",
+    "checkTranscripts_one": "Tinggal 1 transkrip tulisan tangan yang perlu Anda cek sebelum dinilai.",
+    "checkTranscripts_other": "Tinggal {{count}} transkrip tulisan tangan yang perlu Anda cek sebelum dinilai."
   },
   "review": {
     "back": "Kembali ke daftar",

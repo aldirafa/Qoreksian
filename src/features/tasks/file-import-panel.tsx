@@ -105,6 +105,8 @@ export function FileImportPanel({ task, onDone }: { task: Task; onDone: () => vo
           transcript: undefined,
           result: null,
           checked: false,
+          // A final score from the formula belonged to the old answer.
+          finalScore: s.finalScoreManual ? s.finalScore : "",
         });
         update(task.id, (x) => {
           const existing = g.studentId && x.students.find((s) => s.id === g.studentId);
