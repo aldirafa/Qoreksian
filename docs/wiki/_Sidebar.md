@@ -11,9 +11,9 @@
 - [AI online (opsional)](AI-Online)
 - [Tanya jawab](Tanya-Jawab)
 
-**Untuk pengembang**
+**For developers** (English)
 
-- [Menyiapkan lingkungan](Dev-Menyiapkan-Lingkungan)
-- [Arsitektur](Dev-Arsitektur)
-- [Mesin penilaian](Dev-Mesin-Penilaian)
-- [CI dan rilis](Dev-CI-dan-Rilis)
+- [Development setup](Dev-Setup)
+- [Architecture](Dev-Architecture)
+- [Grading engine](Dev-Grading-Engine)
+- [CI and releases](Dev-CI-and-Releases)
