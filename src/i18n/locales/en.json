@@ -25,7 +25,8 @@
     "desktopOnly": "This feature is only available in the desktop app.",
     "optional": "optional",
     "stop": "Stop",
-    "yes": "Yes"
+    "yes": "Yes",
+    "no": "No"
   },
   "home": {
     "status_title": "App status",
@@ -642,5 +643,47 @@
     "count_one": "{{count}} answer can be used as an example now.",
     "count_other": "{{count}} answers can be used as examples now.",
     "risk": "Grading takes a little longer because the AI reads the examples too."
+  },
+  "stats": {
+    "title": "AI accuracy statistics",
+    "desc": "How often you leave the AI's grade as it is, counted over the grades you changed or marked as checked.",
+    "empty": "No grades checked yet.",
+    "summary": "Of {{reviewed}} grades you checked in {{tasks}} tasks: {{same}} left as they were, {{near}} at most one level apart.",
+    "privacy": "Kept on this laptop only, as numbers only: no student names, answers or comments. To help improve Qoreksian, export this file and send it to the developers.",
+    "export": "Export statistics (Excel)",
+    "exported": "Statistics saved to {{path}}.",
+    "clear": "Delete statistics",
+    "clearConfirm": "Delete all AI accuracy statistics on this laptop? Tasks are not deleted.",
+    "sheetTasks": "Per task",
+    "sheetCriteria": "Per criterion",
+    "sheetInfo": "Info",
+    "info": {
+      "app": "Qoreksian version",
+      "exported": "Exported",
+      "privacy": "Contents"
+    },
+    "col": {
+      "task": "Task",
+      "date": "Date",
+      "model": "Model",
+      "style": "Style",
+      "consistency": "Consistency check",
+      "calibrate": "Learn from teacher grades",
+      "notes": "Has grading notes",
+      "students": "Students graded",
+      "criteria": "Criteria",
+      "reviewed": "Grades checked",
+      "samePct": "% kept",
+      "nearPct": "% ≤1 level apart",
+      "criterion": "Criterion",
+      "levels": "Levels",
+      "maxScore": "Max score",
+      "graded": "Graded by AI",
+      "same": "Kept",
+      "near": "≤1 level apart",
+      "aiHigher": "AI higher",
+      "aiLower": "AI lower",
+      "meanDiff": "Mean score difference"
+    }
   }
 }

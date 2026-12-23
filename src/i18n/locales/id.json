@@ -25,7 +25,8 @@
     "desktopOnly": "Fitur ini hanya tersedia di aplikasi desktop.",
     "optional": "opsional",
     "stop": "Hentikan",
-    "yes": "Ya"
+    "yes": "Ya",
+    "no": "Tidak"
   },
   "home": {
     "status_title": "Status aplikasi",
@@ -642,5 +643,47 @@
     "count_one": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
     "count_other": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
     "risk": "Penilaian sedikit lebih lama karena AI membaca contohnya juga."
+  },
+  "stats": {
+    "title": "Statistik ketelitian AI",
+    "desc": "Seberapa sering Anda membiarkan nilai AI apa adanya, dihitung dari nilai yang Anda ubah atau tandai sudah dicek.",
+    "empty": "Belum ada nilai yang Anda periksa.",
+    "summary": "Dari {{reviewed}} nilai yang Anda periksa di {{tasks}} tugas: {{same}} dibiarkan apa adanya, {{near}} berbeda paling banyak satu level.",
+    "privacy": "Disimpan hanya di laptop ini dan hanya berisi angka: tanpa nama, jawaban, atau komentar siswa. Kalau ingin membantu memperbaiki Qoreksian, ekspor file ini dan kirim ke pengembang.",
+    "export": "Ekspor statistik (Excel)",
+    "exported": "Statistik disimpan ke {{path}}.",
+    "clear": "Hapus statistik",
+    "clearConfirm": "Hapus semua statistik ketelitian AI di laptop ini? Tugas tidak ikut terhapus.",
+    "sheetTasks": "Per tugas",
+    "sheetCriteria": "Per kriteria",
+    "sheetInfo": "Info",
+    "info": {
+      "app": "Versi Qoreksian",
+      "exported": "Diekspor",
+      "privacy": "Isi"
+    },
+    "col": {
+      "task": "Tugas",
+      "date": "Tanggal",
+      "model": "Model",
+      "style": "Gaya",
+      "consistency": "Cek konsistensi",
+      "calibrate": "Belajar dari nilai guru",
+      "notes": "Ada catatan penilaian",
+      "students": "Siswa dinilai",
+      "criteria": "Kriteria",
+      "reviewed": "Nilai diperiksa",
+      "samePct": "% dibiarkan",
+      "nearPct": "% selisih ≤1 level",
+      "criterion": "Kriteria",
+      "levels": "Jumlah level",
+      "maxScore": "Skor maks",
+      "graded": "Dinilai AI",
+      "same": "Dibiarkan",
+      "near": "Selisih ≤1 level",
+      "aiHigher": "AI lebih tinggi",
+      "aiLower": "AI lebih rendah",
+      "meanDiff": "Rata-rata selisih skor"
+    }
   }
 }

@@ -15,6 +15,7 @@ import {
 } from "react";
 import { api } from "@/lib/api";
 import { inDesktop } from "@/lib/tauri";
+import { recordStats } from "./stats";
 import { type ClassList, newTask, type Student, type Task } from "./task";
 
 type Tasks = {
@@ -71,6 +72,7 @@ export function TasksProvider({ children }: { children: ReactNode }) {
     await Promise.all(
       ids.map((id) => {
         const t = ref.current.find((x) => x.id === id);
+        if (t) recordStats(t);
         return t ? api.taskSave(t) : Promise.resolve();
       }),
     );

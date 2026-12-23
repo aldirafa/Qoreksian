@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CriterionGrade } from "@/features/grading/grade";
 import type { Rubric } from "@/features/grading/rubric";
 import { friendlyName } from "./queue";
+import { taskStats } from "./stats";
 import {
   calibrationCount,
   calibrationExamples,
@@ -171,5 +172,37 @@ describe("class tasks", () => {
     expect(friendlyName("BUDI  SANTOSO")).toBe("Budi Santoso");
     expect(friendlyName("Siti Nur'aini")).toBe("Siti Nur'aini");
     expect(friendlyName("ANDI O'NEIL-PUTRA")).toBe("Andi O'Neil-Putra");
+  });
+});
+
+describe("accuracy statistics", () => {
+  it("counts only grades the teacher changed or checked, as numbers", () => {
+    const g = (score: number, ai: number) =>
+      grade("isi", score, { level: score, ai: { level: ai, score: ai } });
+    const s = (gr: CriterionGrade, checked: boolean) =>
+      newStudent({
+        name: "Rahasia",
+        answer: "jawaban rahasia",
+        checked,
+        result: { criteria: [gr], keywords: [] },
+      });
+    const task = newTask({
+      rubric: { ...rubric, criteria: [{ ...rubric.criteria[0], notes: "x" } as never] },
+      students: [s(g(3, 3), true), s(g(2, 4), false), s(g(3, 2), false), s(g(4, 4), false)],
+    });
+    const st = taskStats(task, 0);
+    expect(st?.criteria[0]).toMatchObject({
+      graded: 4,
+      reviewed: 3,
+      same: 1,
+      near: 2,
+      aiHigher: 1,
+      aiLower: 1,
+      scoreDiff: 3,
+    });
+    expect(st?.notes).toBe(true);
+    expect(JSON.stringify(st)).not.toContain("Rahasia");
+    expect(JSON.stringify(st)).not.toContain("jawaban");
+    expect(taskStats(newTask({ rubric }))).toBeNull();
   });
 });
