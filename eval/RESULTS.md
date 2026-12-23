@@ -5,13 +5,15 @@
 13 siswa × 4 kriteria = 52 skor, dibandingkan dengan skor guru. Gaya Lengkap, tanpa cek
 konsistensi, CPU 4 core. Hasil mentah ada di [`results/`](results/).
 
-| Putaran                              | Model   | Sama persis | Selisih ≤1 | Rata-rata selisih jumlah skor per siswa | Selisih ≥2 |
-| ------------------------------------ | ------- | ----------- | ---------- | --------------------------------------- | ---------- |
-| Laptop guru (Windows), prompt `main` | Ringan  | 33/52       | 51/52      | 0,62                                    | 1          |
-| Prompt `main`                        | Ringan  | 34/52       | 48/52      | 0,85                                    | 4          |
-| Aturan memilih level v1              | Ringan  | 28/52       | 50/52      | 0,77                                    | 2          |
-| Aturan memilih level v2              | Ringan  | 33/52       | 48/52      | 1,15                                    | 4          |
-| Prompt `main`                        | Standar | 33/52       | 48/52      | 1,54                                    | 4          |
+| Putaran                                | Model   | Sama persis | Selisih ≤1 | Rata-rata selisih jumlah skor per siswa | Selisih ≥2 |
+| -------------------------------------- | ------- | ----------- | ---------- | --------------------------------------- | ---------- |
+| Laptop guru (Windows), prompt `main`   | Ringan  | 33/52       | 51/52      | 0,62                                    | 1          |
+| Prompt `main`                          | Ringan  | 34/52       | 48/52      | 0,85                                    | 4          |
+| Aturan memilih level v1                | Ringan  | 28/52       | 50/52      | 0,77                                    | 2          |
+| Aturan memilih level v2                | Ringan  | 33/52       | 48/52      | 1,15                                    | 4          |
+| Prompt `main`                          | Standar | 33/52       | 48/52      | 1,54                                    | 4          |
+| Catatan penilaian (`--notes`)          | Ringan  | 33/52       | 49/52      | 0,69                                    | 3          |
+| Catatan + 2 contoh guru (`--examples`) | Ringan  | 29/52       | 48/52      | 1,23                                    | 4          |
 
 Kecenderungan per kriteria (AI − guru; positif berarti AI lebih murah hati):
 
@@ -22,6 +24,8 @@ Kecenderungan per kriteria (AI − guru; positif berarti AI lebih murah hati):
 | v1, Ringan          | −0,54  | −0,08     | −0,31 | +0,46      |
 | v2, Ringan          | +0,08  | 0,00      | 0,00  | +0,46      |
 | `main`, Standar     | +0,23  | 0,00      | +0,62 | +0,54      |
+| Catatan, Ringan     | −0,46  | −0,08     | −0,08 | +0,38      |
+| Catatan + contoh    | −0,38  | −0,23     | −0,31 | +0,31      |
 
 ### Kesimpulan
 
@@ -44,7 +48,22 @@ Kecenderungan per kriteria (AI − guru; positif berarti AI lebih murah hati):
 - Jawaban di tengah-tengah masih jarang di data ini (guru memilih yang paling bagus dan
   paling kurang). Dataset kedua dengan sebaran nilai yang lebih rata akan membantu.
 
-### Temuan sampingan
+### Kalibrasi (Fase 5)
+
+Dua putaran terakhir menguji fitur kalibrasi di app: catatan penilaian per kriteria
+([`notes.json`](data/simpati-antipati/notes.json)) dan contoh jawaban yang sudah dinilai guru
+(paling banyak 2 per kriteria, diambil dari 12 siswa lain; siswa yang sedang dinilai tidak
+pernah jadi contoh untuk dirinya sendiri).
+
+- **Catatan penilaian tidak mengubah hasil** (33/52, dalam rentang baseline). Kesimpulan Kritis
+  sedikit turun (+0,38), tapi Analisis Faktor jadi lebih pelit (−0,46).
+- **Contoh dari guru justru memperburuk** (29/52, selisih jumlah skor 1,23). Model Ringan
+  tampaknya terpengaruh panjang dan isi contoh, bukan cara guru menilainya: Mekanisme dan
+  Bukti jadi lebih pelit.
+- Catatan di `notes.json` ditulis dari tafsiran guru di data yang sama, jadi kalaupun angkanya
+  naik, itu belum bukti untuk soal lain. Di sini pun tidak naik.
+- Dengan 13 siswa, selisih 4 skor masih bisa kebetulan. Statistik ketelitian di app
+  (angka saja, diekspor manual oleh guru) dipakai untuk mengukur ini di kelas sungguhan.
 
 - llama-server menyimpan cache prompt di RAM sampai 8 GiB secara bawaan. Model 12B sampai
   dihentikan sistem karena RAM habis. App sekarang menjalankan llama-server dengan

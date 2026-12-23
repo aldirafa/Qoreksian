@@ -175,6 +175,20 @@ function CriterionEditor({
           </Button>
         </div>
       )}
+
+      <div className="flex flex-col gap-1 pl-6">
+        <label htmlFor={`notes-${c.id}`} className="font-medium text-sm">
+          {t("calibration.notes")}
+        </label>
+        <Textarea
+          id={`notes-${c.id}`}
+          rows={2}
+          placeholder={t("calibration.notesPlaceholder")}
+          value={c.notes ?? ""}
+          onChange={(e) => onChange({ notes: e.target.value })}
+        />
+        <p className="text-muted-foreground text-xs">{t("calibration.notesHint")}</p>
+      </div>
     </div>
   );
 }

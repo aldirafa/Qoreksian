@@ -15,7 +15,8 @@ import {
 } from "react";
 import { api } from "@/lib/api";
 import { inDesktop } from "@/lib/tauri";
-import { type ClassList, newTask, type Student, type Task } from "./task";
+import { recordStats } from "./stats";
+import { type ClassList, newTask, type Student, type Task, withDefaults } from "./task";
 
 type Tasks = {
   /** Null until loaded. Most recently changed first. */
@@ -56,9 +57,12 @@ export function TasksProvider({ children }: { children: ReactNode }) {
       setTasks([]);
       return;
     }
-    void api.tasksList<Task>().then((list) => {
+    void api.tasksList<Task>().then((saved) => {
+      const list = saved.map(withDefaults);
       ref.current = list.sort(byChange);
       setTasks(ref.current);
+      // Tasks graded before statistics existed, or changed on another app version.
+      for (const t of list) recordStats(t);
     });
     void api.classesList<ClassList>().then(setClasses);
   }, []);
@@ -71,6 +75,7 @@ export function TasksProvider({ children }: { children: ReactNode }) {
     await Promise.all(
       ids.map((id) => {
         const t = ref.current.find((x) => x.id === id);
+        if (t) recordStats(t);
         return t ? api.taskSave(t) : Promise.resolve();
       }),
     );

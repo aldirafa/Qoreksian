@@ -3,6 +3,7 @@
  * answer and result. Saved on this laptop so grading can go on after the app is closed.
  */
 import type { CriterionGrade, GradeOutcome, KeywordHit } from "@/features/grading/grade";
+import type { GradeExample } from "@/features/grading/prompts";
 import { criterionMax, newId, type Rubric } from "@/features/grading/rubric";
 import type { GradeRun } from "@/features/grading/session";
 import { type AddressChoice, type FeedbackStyle, preferences } from "@/lib/preferences";
@@ -50,6 +51,12 @@ export type Task = {
   customAddress: string;
   keywords: string[];
   consistency: boolean;
+  /**
+   * Show the AI answers the teacher already graded or checked in this task, so it
+   * follows the teacher's reading of the rubric. Off unless the teacher turns it on:
+   * it did not help in the benchmark (eval/RESULTS.md), so it is a trial for now.
+   */
+  calibrate?: boolean;
   students: Student[];
   /** Students still to be graded, in order. Null when no grading is waiting. */
   queue: string[] | null;
@@ -103,6 +110,18 @@ export function newStudent(init: Partial<Student> = {}): Student {
     teacherNote: "",
     checked: false,
     ...init,
+  };
+}
+
+/**
+ * A task as saved by any app version: fields added later get their defaults, so older
+ * tasks (e.g. students without a final score) work everywhere.
+ */
+export function withDefaults(saved: Task): Task {
+  return {
+    ...newTask(),
+    ...saved,
+    students: (saved.students ?? []).map((s) => ({ ...newStudent(), ...s })),
   };
 }
 
@@ -160,6 +179,59 @@ export function fullyGraded(task: Task, s: Student) {
 export function sameName(a: string, b: string) {
   const norm = (s: string) => s.trim().replace(/\s+/g, " ").toLocaleLowerCase("id");
   return norm(a) !== "" && norm(a) === norm(b);
+}
+
+// --------------------------------------------------------------- calibration
+
+/** The teacher changed the AI's level or score. */
+export function teacherChanged(g: CriterionGrade) {
+  return g.level !== g.ai.level || g.score !== g.ai.score;
+}
+
+/** How many example answers the AI sees per criterion: more makes grading slower. */
+export const MAX_EXAMPLES = 2;
+
+/**
+ * Answers to show the AI as examples for one criterion: grades the teacher changed come
+ * first (they say most about the teacher's reading), then grades the teacher checked.
+ * Different levels are preferred, so two examples are not two of the same.
+ */
+export function calibrationExamples(
+  task: Task,
+  criterionId: string,
+  exceptStudentId: string,
+  max = MAX_EXAMPLES,
+): GradeExample[] {
+  if (task.calibrate !== true) return [];
+  const pool = task.students.flatMap((s) => {
+    if (s.id === exceptStudentId || !s.answer.trim()) return [];
+    const g = gradeFor(s, criterionId);
+    if (!g) return [];
+    const changed = teacherChanged(g);
+    return changed || s.checked ? [{ s, g, changed }] : [];
+  });
+  // Stable order: changed first, then by position in the class list.
+  pool.sort((a, b) => Number(b.changed) - Number(a.changed));
+  const picked: typeof pool = [];
+  for (const p of pool) {
+    if (picked.length >= max) break;
+    if (!picked.some((x) => x.g.level === p.g.level && x.g.score === p.g.score)) picked.push(p);
+  }
+  for (const p of pool) {
+    if (picked.length >= max) break;
+    if (!picked.includes(p)) picked.push(p);
+  }
+  return picked.map(({ s, g }) => ({ answer: s.answer, level: g.level, score: g.score }));
+}
+
+/** How many answers the AI can learn from in this task: changed or checked by the teacher. */
+export function calibrationCount(task: Task) {
+  return task.students.filter((s) =>
+    (task.rubric?.criteria ?? []).some((c) => {
+      const g = gradeFor(s, c.id);
+      return g && (s.checked || teacherChanged(g));
+    }),
+  ).length;
 }
 
 // --------------------------------------------------------------- final score

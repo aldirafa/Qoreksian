@@ -363,6 +363,10 @@ tidak memperbaikinya; sebagian besar selisih berasal dari tafsiran guru yang tid
 rubrik. Langkah yang paling menjanjikan: memberi AI catatan penilaian guru per kriteria, atau
 contoh jawaban yang sudah dinilai guru.
 
+Keduanya dibuat di Fase 5 dan diukur: catatan tidak mengubah hasil (33/52), contoh dari guru
+memperburuk dengan model Ringan (29/52). Pengukuran berikutnya dari statistik ketelitian yang
+diekspor guru di kelas sungguhan (Januari 2027).
+
 ## 10. Alur UI (garis besar)
 
 1. **Onboarding:** pilih bahasa UI → cek RAM → download/import model.
@@ -408,6 +412,8 @@ qoreksian/
 - Wiki dipisah bahasanya: panduan guru dalam Bahasa Indonesia, panduan pengembang (halaman `Dev-*`) dalam Bahasa Inggris.
 - README dirapikan dengan skill `beautify-github-readme`.
 - Catatan rilis (release notes) untuk tiap versi.
+
+**Fase 5 (Desember 2026):** PDF feedback per siswa dan gabungan, empat template rubrik umum, panduan awal (onboarding), catatan penilaian per kriteria, kalibrasi dari nilai yang sudah diperiksa guru, dan statistik ketelitian AI yang disimpan lokal (angka saja, diekspor manual). Uji lapangan dengan guru menunggu sekolah masuk (Januari 2027), sekalian dengan Fase 4.
 
 **Urutan berikutnya** (disepakati Desember 2026): §9 ketelitian penilaian → Fase 5 (output & polish) → Fase 4 (tulisan tangan dan file per siswa, dengan pilihan AI lokal atau AI online yang mencontoh qoreksiin: lokal tetap bawaan, online dipilih sendiri dengan penjelasan risiko dan konfirmasi) → Fase 6.
 

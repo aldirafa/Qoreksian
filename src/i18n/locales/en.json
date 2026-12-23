@@ -25,7 +25,8 @@
     "desktopOnly": "This feature is only available in the desktop app.",
     "optional": "optional",
     "stop": "Stop",
-    "yes": "Yes"
+    "yes": "Yes",
+    "no": "No"
   },
   "home": {
     "status_title": "App status",
@@ -630,6 +631,129 @@
     "question": "Question",
     "format": "File format",
     "max": "max {{max}}",
-    "scoreRange": "score {{range}}"
+    "scoreRange": "score {{range}}",
+    "notes": "Grading notes"
+  },
+  "calibration": {
+    "notes": "Grading notes (optional)",
+    "notesPlaceholder": "E.g.: a made-up or hypothetical example counts as weak evidence (level 2); a conclusion not explained in the body cannot get the top level.",
+    "notesHint": "Write how you read this criterion where its levels do not say. The AI follows it when grading.",
+    "option": "Learn from the grades I checked",
+    "optionDesc": "When grading the next students, the AI is shown up to 2 other answers you changed or marked as checked, as a yardstick of how you grade. The earlier you check a few answers, the sooner the AI follows.",
+    "count_one": "{{count}} answer can be used as an example now.",
+    "count_other": "{{count}} answers can be used as examples now.",
+    "risk": "Grading takes a little longer because the AI reads the examples too.",
+    "trial": "Trial",
+    "trialDesc": "Still a trial and off by default: in our tests the examples did not yet bring the AI grades closer to the teacher’s. If you try it, the AI accuracy statistics show how it goes."
+  },
+  "stats": {
+    "title": "AI accuracy statistics",
+    "desc": "How often you leave the AI's grade as it is, counted over the grades you changed or marked as checked.",
+    "empty": "No grades checked yet.",
+    "summary": "Of {{reviewed}} grades you checked in {{tasks}} tasks: {{same}} left as they were, {{near}} at most one level apart.",
+    "privacy": "Kept on this laptop only, as numbers only: no student names, answers or comments. To help improve Qoreksian, export this file and send it to the developers.",
+    "export": "Export statistics (Excel)",
+    "exported": "Statistics saved to {{path}}.",
+    "clear": "Delete statistics",
+    "clearConfirm": "Delete all AI accuracy statistics on this laptop? Tasks are not deleted.",
+    "sheetTasks": "Per task",
+    "sheetCriteria": "Per criterion",
+    "sheetInfo": "Info",
+    "info": {
+      "app": "Qoreksian version",
+      "exported": "Exported",
+      "privacy": "Privacy"
+    },
+    "col": {
+      "task": "Task",
+      "date": "Date",
+      "model": "Model",
+      "style": "Style",
+      "consistency": "Consistency check",
+      "calibrate": "Learn from teacher grades",
+      "notes": "Has grading notes",
+      "students": "Students graded",
+      "criteria": "Criteria",
+      "reviewed": "Grades checked",
+      "samePct": "% kept",
+      "nearPct": "% ≤1 level apart",
+      "criterion": "Criterion",
+      "levels": "Levels",
+      "maxScore": "Max score",
+      "graded": "Graded by AI",
+      "same": "Kept",
+      "near": "≤1 level apart",
+      "aiHigher": "AI higher",
+      "aiLower": "AI lower",
+      "meanDiff": "Mean score difference"
+    }
+  },
+  "pdf": {
+    "perStudent": "Feedback PDF per student",
+    "combined": "Combined feedback PDF (to print)",
+    "hint": "Scores, the level reached, suggestions, the teacher's note and the answer with the evidence highlighted. The AI's reasons for the teacher are left out. Only students with every criterion graded.",
+    "pickFolder": "Choose a folder for the students' PDFs",
+    "making": "Making PDF {{done}} of {{total}}…",
+    "makingAll": "Making the PDF for {{total}} students…",
+    "fileSuffix": "feedback",
+    "uncheckedConfirm_one": "{{count}} student is not marked as checked. Their scores in the PDF are the AI's suggestion, not checked by you. Make the PDFs anyway?",
+    "uncheckedConfirm_other": "{{count}} students are not marked as checked. Their scores in the PDF are the AI's suggestion, not checked by you. Make the PDFs anyway?",
+    "question": "Question",
+    "total": "Total",
+    "feedback": "Feedback per criterion",
+    "levelReached": "What you reached",
+    "answer": "Your answer",
+    "markedHint": "Highlighted parts are the evidence used for grading.",
+    "levelOf": "Level {{n}} of {{total}}"
+  },
+  "templates": {
+    "title": "Rubric templates",
+    "desc": "General rubrics by kind of question, for any subject. Adapt one to your question before grading with it.",
+    "pick": "Start from a template…",
+    "use": "Use",
+    "copy": "Copy to my rubrics",
+    "copied": "\"{{name}}\" was copied to your saved rubrics. Change it to fit your question."
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}",
+    "skip": "Skip",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "reopen": "Open the getting-started guide again",
+    "welcome": {
+      "title": "Welcome to Qoreksian",
+      "intro": "Qoreksian helps you check students' essay answers against a rubric: a score per criterion, reasons for you, and suggestions for the student.",
+      "privacyTitle": "Student answers stay on this laptop",
+      "privacy": "The AI runs on your own laptop. Students' answers, names and grades are not sent to the internet. The internet is used once, to download the AI model.",
+      "teacherTitle": "You decide the grades",
+      "teacher": "The AI's grades are suggestions. You can change levels, scores and suggestions before sharing them."
+    },
+    "model": {
+      "title": "Get the AI ready",
+      "intro": "Qoreksian needs one AI model installed on this laptop (once; a few GB).",
+      "laptop": "This laptop has {{ram}} of RAM. Recommended: the {{tier}} model.",
+      "ready": "Installed: {{names}}. The AI is ready.",
+      "missing": "No model is installed yet. Download the recommended one on the AI Model page, or import the model file from a USB drive.",
+      "go": "Open the AI Model page"
+    },
+    "tips": {
+      "title": "A few tips",
+      "powerTitle": "Plug in the charger when grading a class",
+      "power": "Grading a class can take over an hour. The laptop is kept awake, and the queue can be paused and resumed at any time, even after closing the app.",
+      "checkTitle": "Check the first few answers",
+      "check": "Change grades you disagree with, or mark them as checked. AI grades are recommendations; you decide the final grade.",
+      "notesTitle": "Write grading notes in the rubric",
+      "notes": "If a rule is not written in the rubric (e.g. \"a made-up example is weak evidence\"), add it to that criterion's grading notes. The AI follows it."
+    },
+    "start": {
+      "title": "Where would you like to start?",
+      "one": "Grade one answer",
+      "oneDesc": "Try it first with one answer and one rubric.",
+      "class": "Grade a class",
+      "classDesc": "Import answers from Excel or Google Forms and grade them all.",
+      "templates": "See rubric templates",
+      "templatesDesc": "No rubric yet? Start from a template for your kind of question."
+    }
   }
 }

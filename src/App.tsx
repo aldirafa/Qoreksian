@@ -17,9 +17,11 @@ import { GradingPage } from "@/features/grading/grading-page";
 import { RubricsPage } from "@/features/grading/rubrics-page";
 import { HomePage } from "@/features/home/home-page";
 import { ModelsPage } from "@/features/models/models-page";
+import { Onboarding } from "@/features/onboarding/onboarding";
 import { CleanupNotice } from "@/features/tasks/cleanup-notice";
 import { useQueue } from "@/features/tasks/queue";
 import { TasksPage } from "@/features/tasks/tasks-page";
+import { preferences } from "@/lib/preferences";
 import { inDesktop } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 
@@ -39,9 +41,18 @@ export default function App() {
   const [page, setPage] = useState<Page>("home");
   const desktop = inDesktop();
   const { running } = useQueue();
+  const [guide, setGuide] = useState(() => desktop && !preferences.onboarded());
 
   return (
     <div className="flex h-dvh flex-col">
+      {guide && (
+        <Onboarding
+          onClose={(go) => {
+            setGuide(false);
+            if (go) setPage(go);
+          }}
+        />
+      )}
       <header className="flex items-center justify-between gap-4 border-b px-6 py-3">
         <div className="flex items-center gap-2">
           <GraduationCap className="size-6" aria-hidden />
@@ -91,6 +102,7 @@ export default function App() {
                 onGoToModels={() => setPage("models")}
                 onGoToGrading={() => setPage("grading")}
                 onGoToTasks={() => setPage("tasks")}
+                onShowGuide={() => setGuide(true)}
               />
             ) : page === "grading" ? (
               <GradingPage onGoToModels={() => setPage("models")} />

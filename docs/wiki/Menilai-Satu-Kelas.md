@@ -32,6 +32,18 @@ Kalau Google Form berisi beberapa soal esai, satu tugas menilai satu soal (satu 
 
 **Mulai dari daftar kelas**: kalau sudah pernah menyimpan daftar kelas, siswa langsung masuk daftar. Jawaban lalu diisi lewat impor (dicocokkan dengan NIS, lalu nama) atau ditempel.
 
+### Belajar dari nilai yang sudah Anda periksa
+
+Di langkah Pengaturan ada pilihan **Belajar dari nilai yang sudah saya periksa** (uji coba, bawaan: mati). Saat menilai siswa berikutnya, AI diberi sampai **2 jawaban siswa lain** yang nilainya sudah Anda ubah atau tandai sudah dicek, beserta nilai Anda, sebagai patokan. Jawaban yang nilainya Anda ubah didahulukan, dan dipilih yang levelnya berbeda.
+
+Cara memakainya:
+
+1. Nilai beberapa siswa dulu (misalnya 3–5), lalu **Jeda**.
+2. Periksa hasilnya; ubah yang kurang tepat atau **Tandai sudah dicek**.
+3. **Lanjutkan**. Siswa berikutnya dinilai dengan contoh dari Anda.
+
+Penilaian jadi sedikit lebih lama karena AI membaca contohnya juga. Pilihan ini masih uji coba: di uji kami dengan model Ringan, contoh belum membuat nilai AI lebih dekat dengan nilai guru. Kalau Anda mencobanya, lihat hasilnya di **Statistik ketelitian AI**.
+
 ## 3. Nilai semua
 
 Klik **Nilai N siswa yang belum dinilai**. Sebelum mulai, app menampilkan **perkiraan waktu** dari kecepatan laptop ini. Perkiraan pertama masih kasar dan jadi lebih tepat setelah siswa pertama selesai.
@@ -89,8 +101,20 @@ Nilai akhir tetap keputusan Anda. Tombol **Isi nilai akhir** mengisinya dengan r
   - **Detail**: satu baris per siswa per kriteria: level, skor, alasan, saran, bukti.
   - **Info**: soal, rubrik, model, gaya feedback, dan rumus nilai akhir.
 - **Salin semua saran**: saran untuk tiap siswa sebagai teks, siap dibagikan.
+- **PDF feedback per siswa**: pilih folder, lalu app membuat satu PDF per siswa (nama file: no. absen dan nama), siap dikirim lewat WhatsApp atau Google Classroom.
+- **PDF feedback gabungan**: satu PDF berisi semua siswa, satu siswa per halaman, untuk dicetak.
+
+Isi PDF: nilai per kriteria dan jumlah, nilai akhir (kalau sudah diisi), deskripsi level yang dicapai, saran, catatan guru, dan jawaban siswa dengan bukti yang disorot. **Alasan AI tidak ikut**, karena ditulis untuk guru. Hanya siswa yang semua kriterianya sudah dinilai. Kalau ada siswa yang belum Anda tandai sudah dicek, app bertanya dulu.
 
 Mengisi template impor e-Rapor secara langsung sedang disiapkan.
+
+## Statistik ketelitian AI
+
+Di bawah daftar tugas ada kartu **Statistik ketelitian AI**: dari nilai yang Anda periksa (diubah atau ditandai sudah dicek), berapa yang Anda biarkan apa adanya dan berapa yang selisihnya paling banyak satu level.
+
+- Disimpan **hanya di laptop ini** dan **hanya angka**: tanpa nama, jawaban, atau komentar siswa. Tetap ada setelah tugasnya dihapus.
+- **Ekspor statistik (Excel)** membuat file berisi angka per tugas dan per kriteria. Kalau ingin membantu memperbaiki Qoreksian, kirim file ini ke pengembang. Tidak ada yang dikirim otomatis.
+- **Hapus statistik** menghapus semua angka itu (tugas tidak ikut terhapus).
 
 ## Daftar kelas
 

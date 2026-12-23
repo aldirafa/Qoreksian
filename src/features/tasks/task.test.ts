@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { CriterionGrade } from "@/features/grading/grade";
 import type { Rubric } from "@/features/grading/rubric";
 import { friendlyName } from "./queue";
+import { taskStats } from "./stats";
 import {
+  calibrationCount,
+  calibrationExamples,
   criteriaLeft,
   formulaChanges,
   formulaScore,
@@ -12,6 +15,7 @@ import {
   scoreTotal,
   studentStatus,
   tasksToClean,
+  withDefaults,
 } from "./task";
 
 const level = (s: number) => ({
@@ -47,6 +51,43 @@ function grade(
     ...extra,
   };
 }
+
+describe("calibration examples", () => {
+  const ans = (name: string, g: CriterionGrade, checked = false) =>
+    newStudent({
+      name,
+      answer: `jawaban ${name}`,
+      checked,
+      result: { criteria: [g], keywords: [] },
+    });
+  const changed = (score: number) =>
+    grade("isi", score, { level: score, ai: { level: score + 1, score: score + 1 } });
+  const asIs = (score: number) =>
+    grade("isi", score, { level: score, ai: { level: score, score } });
+
+  it("prefers grades the teacher changed, then checked ones, at different levels", () => {
+    const task = newTask({
+      rubric,
+      calibrate: true,
+      students: [
+        ans("a", asIs(3)), // not checked: never an example
+        ans("b", asIs(2), true),
+        ans("c", changed(1)),
+        ans("d", changed(1)),
+        ans("e", asIs(4), true),
+      ],
+    });
+    const self = task.students[4]?.id ?? "";
+    expect(calibrationExamples({ ...task, calibrate: undefined }, "isi", self)).toEqual([]);
+    expect(calibrationExamples(task, "isi", self).map((e) => e.answer)).toEqual([
+      "jawaban c",
+      "jawaban b",
+    ]);
+    expect(calibrationExamples(task, "bahasa", self)).toEqual([]);
+    expect(calibrationExamples({ ...task, calibrate: false }, "isi", self)).toEqual([]);
+    expect(calibrationCount(task)).toBe(4);
+  });
+});
 
 describe("class tasks", () => {
   const task = newTask({ rubric });
@@ -134,5 +175,52 @@ describe("class tasks", () => {
     expect(friendlyName("BUDI  SANTOSO")).toBe("Budi Santoso");
     expect(friendlyName("Siti Nur'aini")).toBe("Siti Nur'aini");
     expect(friendlyName("ANDI O'NEIL-PUTRA")).toBe("Andi O'Neil-Putra");
+  });
+});
+
+describe("accuracy statistics", () => {
+  it("counts only grades the teacher changed or checked, as numbers", () => {
+    const g = (score: number, ai: number) =>
+      grade("isi", score, { level: score, ai: { level: ai, score: ai } });
+    const s = (gr: CriterionGrade, checked: boolean) =>
+      newStudent({
+        name: "Rahasia",
+        answer: "jawaban rahasia",
+        checked,
+        result: { criteria: [gr], keywords: [] },
+      });
+    const task = newTask({
+      rubric: { ...rubric, criteria: [{ ...rubric.criteria[0], notes: "x" } as never] },
+      students: [s(g(3, 3), true), s(g(2, 4), false), s(g(3, 2), false), s(g(4, 4), false)],
+    });
+    const st = taskStats(task, 0);
+    expect(st?.criteria[0]).toMatchObject({
+      graded: 4,
+      reviewed: 3,
+      same: 1,
+      near: 2,
+      aiHigher: 1,
+      aiLower: 1,
+      scoreDiff: 3,
+    });
+    expect(st?.notes).toBe(true);
+    expect(JSON.stringify(st)).not.toContain("Rahasia");
+    expect(JSON.stringify(st)).not.toContain("jawaban");
+    expect(taskStats(newTask({ rubric }))).toBeNull();
+  });
+});
+
+describe("older saved tasks", () => {
+  it("get the fields added later", () => {
+    const old = { ...newTask({ name: "Lama" }), students: [{ id: "s", name: "A", answer: "x" }] };
+    const t = withDefaults(old as never);
+    expect(t.name).toBe("Lama");
+    expect(t.students[0]).toMatchObject({
+      id: "s",
+      finalScore: "",
+      teacherNote: "",
+      number: "",
+      checked: false,
+    });
   });
 });

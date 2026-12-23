@@ -19,6 +19,11 @@ export type RubricCriterion = {
   /** Used when the criterion has no levels: the AI suggests a score from 0 to this. */
   maxScore: number;
   levels: RubricLevel[];
+  /**
+   * How the teacher reads this criterion, for the AI to follow: what the levels leave
+   * unsaid ("a made-up example counts as weak evidence, level 2").
+   */
+  notes?: string;
 };
 
 export type Rubric = {

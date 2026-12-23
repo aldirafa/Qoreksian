@@ -25,7 +25,8 @@
     "desktopOnly": "Fitur ini hanya tersedia di aplikasi desktop.",
     "optional": "opsional",
     "stop": "Hentikan",
-    "yes": "Ya"
+    "yes": "Ya",
+    "no": "Tidak"
   },
   "home": {
     "status_title": "Status aplikasi",
@@ -630,6 +631,129 @@
     "question": "Soal",
     "format": "Format file",
     "max": "maks {{max}}",
-    "scoreRange": "skor {{range}}"
+    "scoreRange": "skor {{range}}",
+    "notes": "Catatan penilaian"
+  },
+  "calibration": {
+    "notes": "Catatan penilaian (opsional)",
+    "notesPlaceholder": "Contoh: contoh rekaan/hipotetis dihitung bukti lemah (level 2); kesimpulan yang tidak dijelaskan di isi tidak dapat level tertinggi.",
+    "notesHint": "Tulis cara Anda membaca kriteria ini yang tidak tertulis di level-levelnya. AI akan mengikutinya saat menilai.",
+    "option": "Belajar dari nilai yang sudah saya periksa",
+    "optionDesc": "Saat menilai siswa berikutnya, AI diberi sampai 2 jawaban siswa lain yang sudah Anda ubah atau tandai sudah dicek, sebagai patokan cara Anda menilai. Makin awal Anda memeriksa beberapa jawaban, makin cepat AI mengikuti.",
+    "count_one": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
+    "count_other": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
+    "risk": "Penilaian sedikit lebih lama karena AI membaca contohnya juga.",
+    "trial": "Uji coba",
+    "trialDesc": "Masih uji coba dan mati sebagai bawaan: di uji kami, contoh belum membuat nilai AI lebih dekat dengan guru. Kalau Anda mencoba, statistik ketelitian AI menunjukkan hasilnya."
+  },
+  "stats": {
+    "title": "Statistik ketelitian AI",
+    "desc": "Seberapa sering Anda membiarkan nilai AI apa adanya, dihitung dari nilai yang Anda ubah atau tandai sudah dicek.",
+    "empty": "Belum ada nilai yang Anda periksa.",
+    "summary": "Dari {{reviewed}} nilai yang Anda periksa di {{tasks}} tugas: {{same}} dibiarkan apa adanya, {{near}} berbeda paling banyak satu level.",
+    "privacy": "Disimpan hanya di laptop ini dan hanya berisi angka: tanpa nama, jawaban, atau komentar siswa. Kalau ingin membantu memperbaiki Qoreksian, ekspor file ini dan kirim ke pengembang.",
+    "export": "Ekspor statistik (Excel)",
+    "exported": "Statistik disimpan ke {{path}}.",
+    "clear": "Hapus statistik",
+    "clearConfirm": "Hapus semua statistik ketelitian AI di laptop ini? Tugas tidak ikut terhapus.",
+    "sheetTasks": "Per tugas",
+    "sheetCriteria": "Per kriteria",
+    "sheetInfo": "Info",
+    "info": {
+      "app": "Versi Qoreksian",
+      "exported": "Diekspor",
+      "privacy": "Privasi"
+    },
+    "col": {
+      "task": "Tugas",
+      "date": "Tanggal",
+      "model": "Model",
+      "style": "Gaya",
+      "consistency": "Cek konsistensi",
+      "calibrate": "Belajar dari nilai guru",
+      "notes": "Ada catatan penilaian",
+      "students": "Siswa dinilai",
+      "criteria": "Kriteria",
+      "reviewed": "Nilai diperiksa",
+      "samePct": "% dibiarkan",
+      "nearPct": "% selisih ≤1 level",
+      "criterion": "Kriteria",
+      "levels": "Jumlah level",
+      "maxScore": "Skor maks",
+      "graded": "Dinilai AI",
+      "same": "Dibiarkan",
+      "near": "Selisih ≤1 level",
+      "aiHigher": "AI lebih tinggi",
+      "aiLower": "AI lebih rendah",
+      "meanDiff": "Rata-rata selisih skor"
+    }
+  },
+  "pdf": {
+    "perStudent": "PDF feedback per siswa",
+    "combined": "PDF feedback gabungan (untuk dicetak)",
+    "hint": "Berisi nilai, level yang dicapai, saran, catatan guru, dan jawaban dengan bukti yang disorot. Alasan AI untuk guru tidak ikut. Hanya siswa yang semua kriterianya sudah dinilai.",
+    "pickFolder": "Pilih folder untuk PDF siswa",
+    "making": "Membuat PDF {{done}} dari {{total}}…",
+    "makingAll": "Membuat PDF untuk {{total}} siswa…",
+    "fileSuffix": "feedback",
+    "uncheckedConfirm_one": "{{count}} siswa belum Anda tandai sudah dicek. Nilai di PDF adalah rekomendasi AI yang belum Anda periksa. Tetap buat PDF?",
+    "uncheckedConfirm_other": "{{count}} siswa belum Anda tandai sudah dicek. Nilai di PDF adalah rekomendasi AI yang belum Anda periksa. Tetap buat PDF?",
+    "question": "Soal",
+    "total": "Jumlah",
+    "feedback": "Masukan per kriteria",
+    "levelReached": "Yang sudah kamu capai",
+    "answer": "Jawabanmu",
+    "markedHint": "Bagian yang disorot adalah bukti yang dipakai untuk menilai.",
+    "levelOf": "Level {{n}} dari {{total}}"
+  },
+  "templates": {
+    "title": "Template rubrik",
+    "desc": "Rubrik umum per jenis soal, tidak terikat mata pelajaran. Sesuaikan dulu dengan soal Anda sebelum dipakai menilai.",
+    "pick": "Mulai dari template…",
+    "use": "Pakai",
+    "copy": "Salin ke rubrik saya",
+    "copied": "\"{{name}}\" disalin ke rubrik tersimpan. Silakan ubah sesuai soal Anda."
+  },
+  "onboarding": {
+    "step": "Langkah {{n}} dari {{total}}",
+    "skip": "Lewati",
+    "close": "Tutup",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "reopen": "Buka lagi panduan awal",
+    "welcome": {
+      "title": "Selamat datang di Qoreksian",
+      "intro": "Qoreksian membantu Anda memeriksa jawaban esai siswa berdasarkan rubrik: memberi skor per kriteria, alasan untuk Anda, dan saran untuk siswa.",
+      "privacyTitle": "Jawaban siswa tetap di laptop ini",
+      "privacy": "AI berjalan di laptop Anda sendiri. Jawaban, nama, dan nilai siswa tidak dikirim ke internet. Internet hanya dipakai sekali, untuk mengunduh model AI.",
+      "teacherTitle": "Anda yang memutuskan nilai",
+      "teacher": "Nilai dari AI adalah rekomendasi. Anda bisa mengubah level, skor, dan saran sebelum nilai dibagikan."
+    },
+    "model": {
+      "title": "Siapkan AI",
+      "intro": "Qoreksian butuh satu model AI yang dipasang di laptop ini (sekali saja, ukurannya beberapa GB).",
+      "laptop": "Laptop ini punya RAM {{ram}}. Yang disarankan: model {{tier}}.",
+      "ready": "Model terpasang: {{names}}. AI siap dipakai.",
+      "missing": "Belum ada model yang terpasang. Unduh model yang disarankan di halaman Model AI; bisa juga mengimpor file model dari flashdisk.",
+      "go": "Buka halaman Model AI"
+    },
+    "tips": {
+      "title": "Beberapa tips",
+      "powerTitle": "Colokkan charger saat menilai satu kelas",
+      "power": "Menilai satu kelas bisa makan waktu lebih dari satu jam. Laptop dijaga supaya tidak tidur, dan antrian bisa dijeda lalu dilanjutkan kapan saja, juga setelah app ditutup.",
+      "checkTitle": "Periksa beberapa jawaban pertama",
+      "check": "Ubah nilai yang menurut Anda kurang tepat, atau tandai sudah dicek. Nilai AI tetap rekomendasi; Anda yang memutuskan nilai akhirnya.",
+      "notesTitle": "Tulis catatan penilaian di rubrik",
+      "notes": "Kalau ada aturan yang tidak tertulis di rubrik (misalnya \"contoh rekaan dihitung bukti lemah\"), tulis di catatan penilaian kriteria itu. AI akan mengikutinya."
+    },
+    "start": {
+      "title": "Mau mulai dari mana?",
+      "one": "Nilai satu jawaban",
+      "oneDesc": "Coba dulu dengan satu jawaban dan satu rubrik.",
+      "class": "Nilai satu kelas",
+      "classDesc": "Impor jawaban dari Excel atau Google Form, lalu nilai sekaligus.",
+      "templates": "Lihat template rubrik",
+      "templatesDesc": "Belum punya rubrik? Mulai dari template per jenis soal."
+    }
   }
 }

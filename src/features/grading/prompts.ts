@@ -114,7 +114,26 @@ export function gradeSystem(ctx: GradingContext): string {
   ].join(" ");
 }
 
-export function gradePrompt(ctx: GradingContext, c: RubricCriterion, answer: string): string {
+/** Another student's answer the teacher graded or checked, shown to the AI as a yardstick. */
+export type GradeExample = { answer: string; level: number | null; score: number };
+
+/** Longest part of an example answer shown: two examples must leave room for the answer. */
+export const EXAMPLE_CHARS = 700;
+
+export function excerpt(text: string, max = EXAMPLE_CHARS): string {
+  const t = text.trim().replace(/\s+/g, " ");
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return `${space > max * 0.6 ? cut.slice(0, space) : cut}…`;
+}
+
+export function gradePrompt(
+  ctx: GradingContext,
+  c: RubricCriterion,
+  answer: string,
+  examples: GradeExample[] = [],
+): string {
   const lines = [];
   if (ctx.question.trim()) lines.push(`Soal: ${ctx.question.trim()}`, "");
   lines.push(`Kriteria: ${c.name}`);
@@ -127,10 +146,26 @@ export function gradePrompt(ctx: GradingContext, c: RubricCriterion, answer: str
         `- Level ${i + 1}${label} (skor ${formatRange(l.minScore, l.maxScore)}): ${l.description.trim()}`,
       );
     });
-    lines.push("", "Pilih satu level, lalu beri skor di dalam rentang skor level itu.");
-  } else {
-    lines.push("", `Beri skor dari 0 sampai ${c.maxScore}.`);
   }
+  const notes = c.notes?.trim();
+  if (notes)
+    lines.push("", `Catatan guru tentang cara menilai kriteria ini (ikuti catatan ini): ${notes}`);
+  if (examples.length) {
+    const levels = levelsAscending(c);
+    lines.push(
+      "",
+      "Contoh jawaban siswa lain yang sudah dinilai guru untuk kriteria ini. Pakai sebagai patokan cara guru menilai; jangan menilai contoh ini dan jangan mengutipnya sebagai bukti.",
+    );
+    for (const e of examples) {
+      const l = e.level != null ? levels[e.level - 1] : undefined;
+      const label = l?.label.trim() ? ` "${l.label.trim()}"` : "";
+      const grade = l ? `Level ${e.level}${label}, skor ${e.score}` : `skor ${e.score}`;
+      lines.push("<contoh>", excerpt(e.answer), "</contoh>", `Nilai guru: ${grade}`);
+    }
+  }
+  if (c.levels.length)
+    lines.push("", "Pilih satu level, lalu beri skor di dalam rentang skor level itu.");
+  else lines.push("", `Beri skor dari 0 sampai ${c.maxScore}.`);
   lines.push("", "<jawaban>", answer.trim(), "</jawaban>");
   return lines.join("\n");
 }

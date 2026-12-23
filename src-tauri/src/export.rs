@@ -72,8 +72,34 @@ pub fn write_xlsx(path: &Path, sheets: &[Sheet]) -> Result<()> {
     Ok(())
 }
 
+/// Writes a PDF the app made (feedback for students). Only to a `.pdf` file, and only
+/// bytes that are a PDF, so this cannot be used to write anything else on the laptop.
+pub fn write_pdf(path: &Path, bytes: &[u8]) -> Result<()> {
+    let is_pdf = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"));
+    if !is_pdf || !bytes.starts_with(b"%PDF-") {
+        return Err(AppError::InvalidFile("not a PDF".into()));
+    }
+    std::fs::write(path, bytes)?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn writes_only_pdfs() {
+        let dir = std::env::temp_dir().join(format!("qoreksian-pdf-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let ok = dir.join("Budi.PDF");
+        super::write_pdf(&ok, b"%PDF-1.7 x").unwrap();
+        assert_eq!(std::fs::read(&ok).unwrap(), b"%PDF-1.7 x");
+        assert!(super::write_pdf(&dir.join("x.txt"), b"%PDF-1.7").is_err());
+        assert!(super::write_pdf(&dir.join("x.pdf"), b"#!/bin/sh").is_err());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     use super::*;
     use serde_json::json;
 

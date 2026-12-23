@@ -9,6 +9,7 @@ import { preferences, type TaskCleanup } from "@/lib/preferences";
 import { confirmAction } from "@/lib/tauri";
 import { ClassLists } from "./class-lists";
 import { useQueue } from "./queue";
+import { StatsCard } from "./stats-card";
 import { useTasks } from "./store";
 import { studentStatus, type Task } from "./task";
 import { TaskPage } from "./task-page";
@@ -81,6 +82,7 @@ export function TasksPage({ onGoToModels }: { onGoToModels: () => void }) {
       )}
 
       <ClassLists />
+      <StatsCard />
       <CleanupSetting />
     </div>
   );
