@@ -29,20 +29,25 @@ Frontend **tidak pernah** bicara langsung ke llama-server. Semua lewat command R
 
 ## Backend (`src-tauri/src/`)
 
-| File           | Isi                                                             |
-| -------------- | --------------------------------------------------------------- |
-| `catalog.rs`   | Daftar model: URL Hugging Face, revisi, ukuran, SHA-256         |
-| `models.rs`    | Download (bisa dilanjutkan), import dari flashdisk, verifikasi  |
-| `hardware.rs`  | Deteksi RAM, CPU, GPU, dan rekomendasi model                    |
-| `engine.rs`    | Menjalankan dan menghentikan llama-server, cek GPU, memori      |
-| `llm.rs`       | Meneruskan chat ke llama-server (streaming, JSON schema, batal) |
-| `documents.rs` | Mengambil teks dari docx, xlsx/xls/ods, pdf, txt                |
-| `rubrics.rs`   | Menyimpan rubrik sebagai JSON                                   |
-| `export.rs`    | Menulis file Excel                                              |
-| `error.rs`     | Jenis error yang dikirim ke frontend                            |
-| `lib.rs`       | Daftar command dan inisialisasi                                 |
+| File            | Isi                                                             |
+| --------------- | --------------------------------------------------------------- |
+| `catalog.rs`    | Daftar model: URL Hugging Face, revisi, ukuran, SHA-256         |
+| `models.rs`     | Download (bisa dilanjutkan), import dari flashdisk, verifikasi  |
+| `hardware.rs`   | Deteksi RAM, CPU, GPU, dan rekomendasi model                    |
+| `engine.rs`     | Menjalankan dan menghentikan llama-server, cek GPU, memori      |
+| `llm.rs`        | Meneruskan chat ke llama-server (streaming, JSON schema, batal) |
+| `documents.rs`  | Mengambil teks dari docx, xlsx/xls/ods, pdf, txt                |
+| `sheets.rs`     | Membaca baris Excel/CSV jawaban siswa                           |
+| `store.rs`      | Menyimpan rubrik, tugas, dan daftar kelas sebagai JSON          |
+| `pages.rs`      | Menyimpan foto/halaman scan jawaban per tugas (JPEG)            |
+| `export.rs`     | Menulis file Excel dan PDF                                      |
+| `keep_awake.rs` | Menjaga laptop tidak tidur selama antrian berjalan              |
+| `error.rs`      | Jenis error yang dikirim ke frontend                            |
+| `lib.rs`        | Daftar command dan inisialisasi                                 |
 
-Command yang tersedia: `app_info`, `hardware_info`, `models_list`, `models_dir`, `model_download`, `model_import`, `transfer_cancel`, `model_delete`, `engine_start`, `engine_stop`, `engine_status`, `engine_log`, `engine_available`, `llm_chat`, `llm_cancel`, `document_text`, `rubrics_list`, `rubric_save`, `rubric_delete`, `export_xlsx`.
+Command yang tersedia: `app_info`, `hardware_info`, `models_list`, `models_dir`, `model_download`, `model_import`, `transfer_cancel`, `model_delete`, `engine_start`, `engine_stop`, `engine_status`, `engine_log`, `engine_available`, `llm_chat`, `llm_cancel`, `document_text`, `rubrics_list`, `rubric_save`, `rubric_delete`, `tasks_list`, `task_save`, `task_delete`, `classes_list`, `class_save`, `class_delete`, `sheet_rows`, `keep_awake`, `export_xlsx`, `save_pdf`, `page_save`, `page_load`, `pages_prune`, `picked_file`.
+
+`save_pdf` dan `page_save` menerima byte mentah (bukan array JSON) dengan path atau id di header, `page_load` dan `picked_file` mengembalikan byte mentah (`tauri::ipc::Response`).
 
 ## Mesin AI (llama-server)
 

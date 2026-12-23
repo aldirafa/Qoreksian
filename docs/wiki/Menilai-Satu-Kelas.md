@@ -18,7 +18,7 @@ Setelah ada siswa yang dinilai, **rubrik dikunci** supaya semua siswa dinilai de
 
 ## 2. Masukkan jawaban siswa
 
-Di tab **Siswa & nilai** ada tiga cara, yang bisa dicampur:
+Di tab **Siswa & nilai** ada empat cara, yang bisa dicampur:
 
 **Impor dari Excel/CSV.** Misalnya hasil unduhan Google Form (`.xlsx` atau `.csv`), satu baris satu siswa.
 
@@ -27,6 +27,8 @@ Di tab **Siswa & nilai** ada tiga cara, yang bisa dicampur:
 3. App menandai jawaban kosong, nama yang muncul dua kali, dan jawaban yang terlalu panjang sebelum Anda menekan **Tambahkan**.
 
 Kalau Google Form berisi beberapa soal esai, satu tugas menilai satu soal (satu kolom). Untuk soal berikutnya, buat tugas baru dari file yang sama; app mengingat kolom yang Anda pilih terakhir.
+
+**Impor file per siswa**: satu atau beberapa file per siswa, diketik (Word, PDF, teks) atau tulisan tangan (foto, PDF hasil scan). Tulisan tangan dibaca AI dulu, lalu Anda cek transkripnya. Lihat [File per siswa dan tulisan tangan](File-dan-Tulisan-Tangan).
 
 **Tempel jawaban** satu per satu: isi nama, tempel jawaban, lalu **Tambah dan lanjut**. Cocok untuk siswa susulan.
 

@@ -4,15 +4,17 @@
 
 Prinsipnya: **AI memberi usulan, guru yang memutuskan.** Setiap usulan skor disertai alasan dan kutipan bukti dari jawaban siswa, dan semuanya bisa diubah guru.
 
-> **Status:** uji coba (Fase 3). App bisa memeriksa **satu jawaban** atau **satu kelas** sekaligus dengan satu rubrik. Pengisian template e-Rapor menyusul.
+> **Status:** uji coba. App bisa memeriksa **satu jawaban** atau **satu kelas** sekaligus dengan satu rubrik, dari jawaban yang diketik, file per siswa, atau foto tulisan tangan. Pengisian template e-Rapor menyusul.
 
 ## Untuk guru
 
 1. [Memasang Qoreksian](Memasang-Qoreksian)
 2. [Memasang model AI](Memasang-Model-AI) (download atau dari flashdisk)
 3. [Memeriksa jawaban](Memeriksa-Jawaban)
-4. [Rubrik](Rubrik): upload, tulis sendiri, atau minta draf AI
-5. [Tanya jawab](Tanya-Jawab)
+4. [Menilai satu kelas](Menilai-Satu-Kelas)
+5. [File per siswa dan tulisan tangan](File-dan-Tulisan-Tangan)
+6. [Rubrik](Rubrik): upload, tulis sendiri, template, atau minta draf AI
+7. [Tanya jawab](Tanya-Jawab)
 
 ## Untuk pengembang
 

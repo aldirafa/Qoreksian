@@ -90,3 +90,24 @@ v2 mengganti kalimat pertama dengan "pilih level yang deskripsinya paling sesuai
 contoh rekaan sebagai "bukti yang lemah: kurang tepat atau kurang mendukung", meminta AI
 memeriksa apakah setiap hal di kesimpulan sudah dibahas sebelumnya, dan menghapus kalimat
 tentang klaim yang tidak didukung.
+
+## Desember 2026: membaca tulisan tangan (`tulisan-tangan-sintetis`)
+
+5 jawaban, 6 halaman, ditulis dengan font tulisan tangan (lihat [`README.md`](README.md)).
+Gambar 1280 px, CPU 4 core. Hasil mentah: `results/transkripsi-*.json`.
+
+| Model   | Salah kata (WER) | Salah huruf (CER) | Salah eja siswa yang tetap disalin | Waktu per halaman |
+| ------- | ---------------- | ----------------- | ---------------------------------- | ----------------- |
+| Ringan  | 3,5%             | 0,6%              | 0/16                               | 78 s              |
+| Standar | 7,4%             | 2,7%              | 1/16                               | 65 s              |
+
+- **Isi jawaban terbaca hampir sempurna**; sebagian besar "salah kata" justru salah eja siswa
+  yang dibetulkan model.
+- **Kedua model membetulkan salah eja siswa** walaupun prompt memintanya disalin apa adanya.
+  Ini penting kalau ejaan ikut dinilai, jadi layar cek transkrip mengingatkan guru untuk
+  mencocokkan ejaan dengan foto.
+- Standar lebih sering mengubah tanda baca dan angka (`4.0` → `40`), jadi lebih banyak salah
+  huruf walaupun lebih cepat membaca gambar.
+- Gambar 1280 px dibaca sama baiknya dengan 1754 px, dan dua kali lebih cepat dengan Ringan.
+- Font jauh lebih rapi daripada tulisan siswa. Angka ini batas atas sampai ada foto asli
+  (Januari 2027).

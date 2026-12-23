@@ -36,7 +36,7 @@ SAMPLES = [
     ("24004", "IndieFlower-Regular.ttf", 120, 1),
     ("24009", "ShadowsIntoLight.ttf", 110, 1),
     ("24013", "NanumPenScript-Regular.ttf", 160, 1),
-    ("24001", "ShadowsIntoLight.ttf", 400, 2),
+    ("24027", "ShadowsIntoLight.ttf", 400, 2),
 ]
 
 

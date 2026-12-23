@@ -52,6 +52,46 @@ daftar skor yang selisihnya 2 atau lebih.
 
 Di CPU 4 core, satu putaran 13 siswa × 4 kriteria gaya Lengkap memakan sekitar satu jam.
 
+## Membaca tulisan tangan
+
+`eval/transcribe.ts` membaca foto jawaban dengan prompt app (`src/features/tasks/transcribe.ts`)
+dan membandingkannya dengan teks yang sebenarnya ditulis.
+
+Data di `eval/data/<nama>/`: foto (`.jpg`) dan `truth.json`, satu entri per jawaban:
+`{ nis, pages: [nama file foto, urut halaman], text }`.
+
+### `tulisan-tangan-sintetis`
+
+Sementara foto asli belum ada: 5 jawaban dari `simpati-antipati` (6 halaman), ditulis dengan
+font tulisan tangan dari Google Fonts (OFL) di kertas bergaris, lalu dimiringkan, diberi
+bayangan, dan dikaburkan seperti foto HP. Ada 5 salah eja yang sengaja dimasukkan
+(`sehinga`, `masarakat`, dst.); transkrip yang baik tetap menyalinnya. Dibuat ulang dengan:
+
+```sh
+python3 eval/handwriting/make_samples.py <folder font> eval/data/tulisan-tangan-sintetis
+```
+
+Tulisan dari font jauh lebih rapi daripada tulisan siswa sungguhan, jadi hasilnya batas atas.
+
+### Menjalankan
+
+llama-server harus dijalankan dengan file `--mmproj` model (pembaca gambar), dan di CPU juga
+`--no-mmproj-offload`:
+
+```sh
+src-tauri/llama/llama-server --model <file .gguf> --mmproj <file mmproj .gguf> \
+  --host 127.0.0.1 --port 8090 --ctx-size 8192 --parallel 1 --reasoning off --no-webui \
+  --cache-ram 0 --offline --device none --no-mmproj-offload
+bun eval/transcribe.ts --data eval/data/tulisan-tangan-sintetis --url http://127.0.0.1:8090 \
+  --label Ringan --out hasil.json > laporan.md
+```
+
+- `--side 1280` mengganti ukuran gambar yang dikirim (bawaan sama dengan app).
+- `--report hasil.json` menulis ulang laporan tanpa membaca lagi.
+
+Laporan berisi salah kata (WER) dan salah huruf (CER) per jawaban, berapa salah eja siswa yang
+tetap disalin, jumlah `[?]`, dan waktu per halaman.
+
 ## Hasil
 
 Lihat [`RESULTS.md`](RESULTS.md).
