@@ -89,7 +89,7 @@ export function taskStats(task: Task, now = Date.now()): TaskStats | null {
     modelId,
     style: task.style,
     consistency: task.consistency,
-    calibrate: task.calibrate !== false,
+    calibrate: task.calibrate === true,
     notes: rubric.criteria.some((c) => c.notes?.trim()),
     students: graded.length,
     criteria,

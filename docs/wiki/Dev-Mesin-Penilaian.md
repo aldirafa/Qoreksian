@@ -36,7 +36,7 @@ Level 2 "Cukup" (skor 2): ...
 Sesudah level, bila ada:
 
 - **Catatan penilaian** guru untuk kriteria itu (`RubricCriterion.notes`): "Catatan guru tentang cara menilai kriteria ini (ikuti catatan ini): …".
-- **Contoh** (kalibrasi, `calibrationExamples` di `src/features/tasks/task.ts`): sampai 2 jawaban lain di tugas yang sama yang nilainya diubah guru atau ditandai sudah dicek. Tiap contoh dipotong ±700 karakter (`excerpt`) dan dibungkus `<contoh>…</contoh>` dengan "Nilai guru: Level n "label", skor x". Yang diubah guru didahulukan, lalu level yang berbeda.
+- **Contoh** (kalibrasi, uji coba dan mati sebagai bawaan: `Task.calibrate` harus `true`; `calibrationExamples` di `src/features/tasks/task.ts`): sampai 2 jawaban lain di tugas yang sama yang nilainya diubah guru atau ditandai sudah dicek. Tiap contoh dipotong ±700 karakter (`excerpt`) dan dibungkus `<contoh>…</contoh>` dengan "Nilai guru: Level n "label", skor x". Yang diubah guru didahulukan, lalu level yang berbeda.
 
 Tanpa catatan dan contoh, prompt sama persis dengan sebelumnya.
 

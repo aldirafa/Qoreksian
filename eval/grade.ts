@@ -81,6 +81,7 @@ if (args.notes) {
  */
 const teacherTask = newTask({
   rubric: task.rubric,
+  calibrate: true,
   students: answers.flatMap((a) => {
     if (!a.teacher) return [];
     const grades = criteria.flatMap((c) => {

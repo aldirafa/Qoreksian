@@ -101,11 +101,16 @@ function CalibrationOption({ task, disabled }: { task: Task; disabled: boolean }
         type="checkbox"
         className="mt-1 accent-primary"
         disabled={disabled}
-        checked={task.calibrate !== false}
+        checked={task.calibrate === true}
         onChange={(e) => update(task.id, (x) => ({ ...x, calibrate: e.target.checked }))}
       />
       <span className="flex flex-col gap-1">
-        <span className="font-medium">{t("calibration.option")}</span>
+        <span className="flex flex-wrap items-center gap-2 font-medium">
+          {t("calibration.option")}
+          <span className="rounded-full border px-2 py-0.5 font-normal text-muted-foreground text-xs">
+            {t("calibration.trial")}
+          </span>
+        </span>
         <span className="text-muted-foreground">{t("calibration.optionDesc")}</span>
         <span className="text-muted-foreground">{t("calibration.count", { count: n })}</span>
         <span>
@@ -114,6 +119,7 @@ function CalibrationOption({ task, disabled }: { task: Task; disabled: boolean }
           </span>{" "}
           {t("calibration.risk")}
         </span>
+        <span className="text-muted-foreground">{t("calibration.trialDesc")}</span>
       </span>
     </label>
   );

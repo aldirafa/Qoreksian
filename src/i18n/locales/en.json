@@ -642,7 +642,9 @@
     "optionDesc": "When grading the next students, the AI is shown up to 2 other answers you changed or marked as checked, as a yardstick of how you grade. The earlier you check a few answers, the sooner the AI follows.",
     "count_one": "{{count}} answer can be used as an example now.",
     "count_other": "{{count}} answers can be used as examples now.",
-    "risk": "Grading takes a little longer because the AI reads the examples too."
+    "risk": "Grading takes a little longer because the AI reads the examples too.",
+    "trial": "Trial",
+    "trialDesc": "Still a trial and off by default: in our tests the examples did not yet bring the AI grades closer to the teacher’s. If you try it, the AI accuracy statistics show how it goes."
   },
   "stats": {
     "title": "AI accuracy statistics",
@@ -740,7 +742,7 @@
       "powerTitle": "Plug in the charger when grading a class",
       "power": "Grading a class can take over an hour. The laptop is kept awake, and the queue can be paused and resumed at any time, even after closing the app.",
       "checkTitle": "Check the first few answers",
-      "check": "Change grades you disagree with, or mark them as checked. The AI uses those answers as examples of how you grade for the next students.",
+      "check": "Change grades you disagree with, or mark them as checked. AI grades are recommendations; you decide the final grade.",
       "notesTitle": "Write grading notes in the rubric",
       "notes": "If a rule is not written in the rubric (e.g. \"a made-up example is weak evidence\"), add it to that criterion's grading notes. The AI follows it."
     },

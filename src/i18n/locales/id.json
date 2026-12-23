@@ -642,7 +642,9 @@
     "optionDesc": "Saat menilai siswa berikutnya, AI diberi sampai 2 jawaban siswa lain yang sudah Anda ubah atau tandai sudah dicek, sebagai patokan cara Anda menilai. Makin awal Anda memeriksa beberapa jawaban, makin cepat AI mengikuti.",
     "count_one": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
     "count_other": "Saat ini ada {{count}} jawaban yang bisa jadi contoh.",
-    "risk": "Penilaian sedikit lebih lama karena AI membaca contohnya juga."
+    "risk": "Penilaian sedikit lebih lama karena AI membaca contohnya juga.",
+    "trial": "Uji coba",
+    "trialDesc": "Masih uji coba dan mati sebagai bawaan: di uji kami, contoh belum membuat nilai AI lebih dekat dengan guru. Kalau Anda mencoba, statistik ketelitian AI menunjukkan hasilnya."
   },
   "stats": {
     "title": "Statistik ketelitian AI",
@@ -740,7 +742,7 @@
       "powerTitle": "Colokkan charger saat menilai satu kelas",
       "power": "Menilai satu kelas bisa makan waktu lebih dari satu jam. Laptop dijaga supaya tidak tidur, dan antrian bisa dijeda lalu dilanjutkan kapan saja, juga setelah app ditutup.",
       "checkTitle": "Periksa beberapa jawaban pertama",
-      "check": "Ubah nilai yang menurut Anda kurang tepat, atau tandai sudah dicek. AI memakai jawaban-jawaban itu sebagai contoh cara Anda menilai untuk siswa berikutnya.",
+      "check": "Ubah nilai yang menurut Anda kurang tepat, atau tandai sudah dicek. Nilai AI tetap rekomendasi; Anda yang memutuskan nilai akhirnya.",
       "notesTitle": "Tulis catatan penilaian di rubrik",
       "notes": "Kalau ada aturan yang tidak tertulis di rubrik (misalnya \"contoh rekaan dihitung bukti lemah\"), tulis di catatan penilaian kriteria itu. AI akan mengikutinya."
     },

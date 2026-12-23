@@ -68,6 +68,7 @@ describe("calibration examples", () => {
   it("prefers grades the teacher changed, then checked ones, at different levels", () => {
     const task = newTask({
       rubric,
+      calibrate: true,
       students: [
         ans("a", asIs(3)), // not checked: never an example
         ans("b", asIs(2), true),
@@ -77,6 +78,7 @@ describe("calibration examples", () => {
       ],
     });
     const self = task.students[4]?.id ?? "";
+    expect(calibrationExamples({ ...task, calibrate: undefined }, "isi", self)).toEqual([]);
     expect(calibrationExamples(task, "isi", self).map((e) => e.answer)).toEqual([
       "jawaban c",
       "jawaban b",

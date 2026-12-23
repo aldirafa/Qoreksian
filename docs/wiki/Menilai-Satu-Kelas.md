@@ -34,7 +34,7 @@ Kalau Google Form berisi beberapa soal esai, satu tugas menilai satu soal (satu 
 
 ### Belajar dari nilai yang sudah Anda periksa
 
-Di langkah Pengaturan ada pilihan **Belajar dari nilai yang sudah saya periksa** (bawaan: nyala). Saat menilai siswa berikutnya, AI diberi sampai **2 jawaban siswa lain** yang nilainya sudah Anda ubah atau tandai sudah dicek, beserta nilai Anda, sebagai patokan. Jawaban yang nilainya Anda ubah didahulukan, dan dipilih yang levelnya berbeda.
+Di langkah Pengaturan ada pilihan **Belajar dari nilai yang sudah saya periksa** (uji coba, bawaan: mati). Saat menilai siswa berikutnya, AI diberi sampai **2 jawaban siswa lain** yang nilainya sudah Anda ubah atau tandai sudah dicek, beserta nilai Anda, sebagai patokan. Jawaban yang nilainya Anda ubah didahulukan, dan dipilih yang levelnya berbeda.
 
 Cara memakainya:
 
@@ -42,7 +42,7 @@ Cara memakainya:
 2. Periksa hasilnya; ubah yang kurang tepat atau **Tandai sudah dicek**.
 3. **Lanjutkan**. Siswa berikutnya dinilai dengan contoh dari Anda.
 
-Penilaian jadi sedikit lebih lama karena AI membaca contohnya juga. Matikan pilihan ini kalau tidak diperlukan.
+Penilaian jadi sedikit lebih lama karena AI membaca contohnya juga. Pilihan ini masih uji coba: di uji kami dengan model Ringan, contoh belum membuat nilai AI lebih dekat dengan nilai guru. Kalau Anda mencobanya, lihat hasilnya di **Statistik ketelitian AI**.
 
 ## 3. Nilai semua
 

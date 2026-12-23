@@ -53,7 +53,8 @@ export type Task = {
   consistency: boolean;
   /**
    * Show the AI answers the teacher already graded or checked in this task, so it
-   * follows the teacher's reading of the rubric. Missing (older tasks) means on.
+   * follows the teacher's reading of the rubric. Off unless the teacher turns it on:
+   * it did not help in the benchmark (eval/RESULTS.md), so it is a trial for now.
    */
   calibrate?: boolean;
   students: Student[];
@@ -201,7 +202,7 @@ export function calibrationExamples(
   exceptStudentId: string,
   max = MAX_EXAMPLES,
 ): GradeExample[] {
-  if (task.calibrate === false) return [];
+  if (task.calibrate !== true) return [];
   const pool = task.students.flatMap((s) => {
     if (s.id === exceptStudentId || !s.answer.trim()) return [];
     const g = gradeFor(s, criterionId);
