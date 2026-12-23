@@ -41,6 +41,7 @@ bun eval/grade.ts --data eval/data/simpati-antipati --url http://127.0.0.1:8090 
 
 - Tanpa `--all`, hanya jawaban yang punya skor guru yang dinilai.
 - `--style ringkas|lengkap` mengganti gaya dari `task.json`.
+- `--resume` melanjutkan putaran yang terhenti (dengan `--out` yang sama).
 - `--report hasil.json` menulis ulang laporan dari hasil yang tersimpan, tanpa menilai lagi.
 
 Laporan berisi, per kriteria: berapa skor yang sama persis dengan guru, yang selisihnya paling

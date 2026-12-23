@@ -2,7 +2,7 @@
  * Benchmark: grades a dataset with the app's own prompts and compares with the teacher.
  *
  *   bun eval/grade.ts --data eval/data/simpati-antipati --url http://127.0.0.1:8080 \
- *     [--all] [--style ringkas|lengkap] [--label name] [--out results.json]
+ *     [--all] [--style ringkas|lengkap] [--label name] [--out results.json] [--resume]
  *   bun eval/grade.ts --report results.json [--data ...]
  *
  * Needs a llama-server started like the app starts it (see eval/README.md). By default
@@ -55,6 +55,7 @@ const { values: args } = parseArgs({
     label: { type: "string", default: "run" },
     out: { type: "string" },
     report: { type: "string" },
+    resume: { type: "boolean", default: false },
   },
 });
 
@@ -122,7 +123,18 @@ async function grade(url: string): Promise<Results> {
     startedAt: new Date().toISOString(),
     graded: [],
   };
-  const todo = answers.filter((a) => a.answer.trim() && (args.all || a.teacher));
+  // --resume: keep what an interrupted run with the same --out already graded.
+  if (args.resume && args.out) {
+    try {
+      const before = JSON.parse(readFileSync(args.out, "utf8")) as Results;
+      results.graded = before.graded;
+      results.startedAt = before.startedAt;
+    } catch {}
+  }
+  const done = new Set(results.graded.map((g) => g.nis));
+  const todo = answers.filter(
+    (a) => a.answer.trim() && (args.all || a.teacher) && !done.has(a.nis),
+  );
   for (const [i, a] of todo.entries()) {
     const ctx: GradingContext = {
       question: task.question,
