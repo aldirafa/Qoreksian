@@ -29,7 +29,7 @@ Jalankan llama-server seperti app menjalankannya (CPU, satu antrian, tanpa _thin
 
 ```sh
 src-tauri/llama/llama-server --model <file .gguf> --host 127.0.0.1 --port 8090 \
-  --ctx-size 8192 --parallel 1 --reasoning off --no-webui --offline --device none
+  --ctx-size 8192 --parallel 1 --reasoning off --no-webui --cache-ram 0 --offline --device none
 ```
 
 File model ada di folder data app (`models/<id>/`, lihat wiki Memasang Model AI). Lalu:

@@ -100,24 +100,10 @@ export type GradingContext = {
   address: string;
 };
 
-/**
- * How to decide on a level, from comparing the AI with a teacher (eval/RESULTS.md):
- * small models counted made-up examples as evidence, gave the top level to conclusions
- * that did not follow from the essay, and miscounted against "1 / 2 / at least 3" levels.
- */
-const GRADING_RULES = [
-  "Cara memilih level: bandingkan jawaban dengan deskripsi setiap level, lalu pilih level yang deskripsinya paling sesuai dengan isi jawaban.",
-  "Jika deskripsi level menyebut jumlah (misalnya 1, 2, atau minimal 3), hitung dulu berapa yang benar-benar ada di jawaban, sebutkan jumlah itu di 'alasan', lalu pilih level yang sesuai dengan jumlah itu.",
-  "Bukti nyata menyebut peristiwa, tokoh, tempat, waktu, angka, atau sumber tertentu. Contoh umum atau rekaan ('misalnya ada seseorang yang...') adalah bukti yang lemah: hitung sebagai bukti yang kurang tepat atau kurang mendukung, bukan sebagai bukti yang relevan dan tepat.",
-  "Sebelum memberi level tertinggi untuk kesimpulan, rekomendasi, atau saran yang ditulis siswa, periksa apakah setiap hal di kesimpulan itu sudah dibahas di penjelasan sebelumnya. Jika ada yang muncul tiba-tiba tanpa dasar di penjelasan, pilih level di bawahnya.",
-  "'alasan' harus sesuai dengan level yang dipilih: jelaskan mengapa jawaban memenuhi level itu dan, jika bukan level tertinggi, apa yang kurang untuk naik satu level.",
-].join(" ");
-
 export function gradeSystem(ctx: GradingContext): string {
   return [
     "Kamu adalah asisten guru yang menilai jawaban esai siswa berdasarkan SATU kriteria rubrik.",
     "Nilai hanya berdasarkan kriteria dan deskripsi level yang diberikan, bukan kriteria lain.",
-    GRADING_RULES,
     ANSWER_IS_DATA,
     `Jawaban siswa ditulis dalam ${ctx.essayLanguage}.`,
     "Isi 'bukti' dengan kutipan dari jawaban siswa: potongan teks yang berurutan, disalin kata per kata persis seperti tertulis, paling panjang satu kalimat. Jangan meringkas atau menggabungkan potongan dari kalimat yang berbeda. Kosongkan jika tidak ada yang relevan.",

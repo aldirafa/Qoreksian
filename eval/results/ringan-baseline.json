@@ -1,0 +1,307 @@
+{
+  "label": "sebelum",
+  "model": "/root/.local/share/id.qoreksian.app/models/qwen3.5-4b-q4km/Qwen3.5-4B-Q4_K_M.gguf",
+  "style": "lengkap",
+  "startedAt": "2026-12-23T05:25:43.852Z",
+  "graded": [
+    {
+      "nis": "24001",
+      "scores": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa telah berhasil mengidentifikasi dan menjelaskan tiga faktor pemicu perubahan yang spesifik, yaitu kemajuan teknologi informasi, rendahnya literasi digital, dan lemahnya akuntabilitas. Setiap faktor tersebut didukung oleh contoh kasus yang relevan dan detail mengenai penggalangan dana yang diselewengkan. Dengan menyajikan minimal tiga faktor beserta contoh kasus yang jelas, jawaban ini memenuhi syarat tertinggi untuk mencapai Level 4 sesuai kriteria rubrik yang diberikan.",
+        "mekanisme-pergeseran-opini": "Siswa telah menguraikan mekanisme pergeseran opini dengan alur yang sangat logis dan terstruktur melalui tiga tahap yang jelas: simpati, disonansi, hingga antipati. Hubungan sebab-akibat antar tahap ini dijelaskan dengan baik, dimulai dari framing narasi oleh media, munculnya bukti bertentangan, hingga runtuhnya kepercayaan sosial yang memicu kemarahan publik. Penjelasan ini mencakup faktor pendorong seperti literasi digital dan dampak jangka panjang, menunjukkan pemahaman yang mendalam tentang dinamika perubahan opini. Oleh karena itu, jawaban ini memenuhi kriteria Level 4 karena alurnya lengkap, logis, dan koheren tanpa kesenjangan.",
+        "penggunaan-bukti-empiris": "Siswa Aisyah Putri Ramadhani tidak menggunakan bukti empiris dalam jawaban esainya karena seluruh argumen dibangun sepenuhnya pada opini pribadi dan teori umum tanpa data faktual. Teks hanya menjelaskan konsep seperti 'framing', 'social trust', dan 'cancel culture' secara abstrak tanpa menyertakan contoh kasus nyata, statistik, atau sumber data yang dapat diverifikasi. Hal ini memenuhi deskripsi Level 1 yang menyatakan penggunaan bukti empiris tidak dilakukan atau hanya mengandalkan opini pribadi tanpa data pendukung.",
+        "kesimpulan-kritis": "Siswa berhasil menyimpulkan fenomena perubahan dari simpati menjadi antipati dengan pandangan kritis yang mendalam, tidak hanya mendeskripsikan prosesnya tetapi juga mengidentifikasi faktor pendorong yang kompleks seperti rendahnya literasi digital dan lemahnya akuntabilitas. Jawaban ini memberikan implikasi jangka panjang yang luas mengenai penurunan kepercayaan sosial dan kerugian bagi korban, serta menawarkan solusi konkret berupa penguatan literasi digital dan transparansi. Kesimpulannya menunjukkan pemahaman yang utuh tentang interaksi antara media, norma masyarakat, dan harapan moral publik, sehingga memenuhi kriteria level tertinggi."
+      },
+      "errors": [],
+      "ms": 202957
+    },
+    {
+      "nis": "24003",
+      "scores": {
+        "analisis-faktor-perubahan": 2,
+        "mekanisme-pergeseran-opini": 2,
+        "penggunaan-bukti-empiris": 3,
+        "kesimpulan-kritis": 3
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 2,
+        "mekanisme-pergeseran-opini": 2,
+        "penggunaan-bukti-empiris": 3,
+        "kesimpulan-kritis": 3
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa berhasil mengidentifikasi satu faktor utama perubahan dari simpati menjadi antipati, yaitu adanya informasi palsu yang mengecewakan. Contoh kasus mengenai pengemis yang ternyata kaya juga diberikan dengan cukup jelas untuk mendukung argumen tersebut. Namun, jawaban belum memenuhi kriteria Level 3 karena hanya menyebutkan satu faktor pemicu utama tanpa menguraikan faktor pendukung lain seperti peran media sosial atau perubahan pola pikir masyarakat secara terpisah. Untuk mencapai level yang lebih tinggi, siswa perlu mengembangkan analisisnya dengan menambahkan minimal dua faktor pemicu tambahan yang berbeda.",
+        "mekanisme-pergeseran-opini": "Siswa telah mengidentifikasi pemicu pergeseran opini (informasi mengecewakan) dan memberikan contoh kasus yang relevan, namun alur penjelasannya masih terasa terputus-putus. Hubungan sebab-akibat antara viralnya pengemis, penemuan fakta baru, hingga munculnya antipati masyarakat belum dijelaskan secara runtut dan mendalam. Meskipun ada unsur media sosial, penjelasan mengenai mekanisme psikologis atau sosial yang mendorong masyarakat dari simpati menjadi antipati masih bersifat dangkal dan kurang logis secara utuh.",
+        "penggunaan-bukti-empiris": "Siswa telah menyajikan dua contoh kasus (pengemis viral dan reaksi masyarakat) yang dapat dikategorikan sebagai bukti empiris. Namun, kedua bukti ini hanya berupa deskripsi peristiwa tanpa disertai data statistik, angka, atau sumber referensi yang spesifik untuk memperkuat argumen. Selain itu, penyajian bukti ini lebih bersifat naratif opini daripada analisis data yang mendukung perubahan dari simpati menjadi antipati secara kuantitatif. Berdasarkan kriteria rubrik, penggunaan dua bukti empiris yang relevan namun belum didukung oleh data pendukung yang kuat menempatkan jawaban ini pada level 3.",
+        "kesimpulan-kritis": "Siswa berhasil mengidentifikasi penyebab utama perubahan sikap publik, yaitu adanya informasi mengecewakan yang disebarkan melalui media sosial. Namun, kesimpulan yang dihasilkan masih bersifat umum dan hanya menjelaskan mekanisme perubahan tanpa menguraikan dampak jangka panjang terhadap struktur sosial atau implikasi etis yang lebih luas. Jawaban ini belum menyentuh aspek solusi atau kritik mendalam mengenai bagaimana masyarakat dapat membangun kembali kepercayaan setelah mengalami kekecewaan. Oleh karena itu, jawaban ini lebih tepat dikategorikan pada level 3 karena memiliki pandangan yang cukup baik namun masih terbatas kedalaman analisisnya."
+      },
+      "errors": [],
+      "ms": 189274
+    },
+    {
+      "nis": "24004",
+      "scores": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 2,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 2
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 2,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 2
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa telah mengidentifikasi tiga faktor pemicu perubahan yang berbeda, yaitu globalisasi, revolusi industri 4.0, serta bertambahnya jumlah penduduk dan inflasi. Ketiga faktor tersebut disebutkan secara eksplisit dalam jawaban, yang memenuhi syarat minimal tiga faktor sesuai kriteria Level 4. Namun, contoh kasus yang relevan dan detail untuk masing-masing faktor belum sepenuhnya dikembangkan sehingga belum sepenuhnya mencapai standar tertinggi. Berdasarkan jumlah faktor yang disebutkan, jawaban ini paling tepat dikategorikan pada Level 4.",
+        "mekanisme-pergeseran-opini": "Siswa menjelaskan mekanisme pergeseran opini dengan mengaitkan faktor ekonomi seperti globalisasi dan inflasi, namun alurnya terputus-putus karena adanya perbandingan historis yang tidak relevan (zaman kerajaan vs revolusi industri 4.0). Hubungan sebab-akibat antara fenomena tersebut dan perubahan opini publik menjadi kurang logis karena premis bahwa masyarakat zaman kerajaan ramah dan zaman modern egois tidak didukung oleh data atau argumen yang kuat. Kesimpulannya terlalu menyederhanakan masalah menjadi hanya faktor ekonomi tanpa menjelaskan proses transisi simpati menjadi antipati secara bertahap. Oleh karena itu, jawaban ini masuk ke Level 2 karena alur yang terputus-putus dan penjelasan yang kurang mendalam.",
+        "penggunaan-bukti-empiris": "Siswa, jawaban Anda belum menyajikan bukti empiris apa pun; seluruh argumen Anda dibangun hanya pada opini pribadi dan generalisasi tanpa data pendukung.",
+        "kesimpulan-kritis": "Siswa memberikan kesimpulan yang mengidentifikasi penyebab antipati sebagai faktor ekonomi dan perubahan sosial, namun pandangan ini bersifat umum dan dangkal. Kesimpulan hanya mengulang premis soal tanpa menguraikan mekanisme bagaimana simpati berubah menjadi antipati secara mendalam. Implikasi jangka panjang yang disebutkan juga terbatas pada kondisi ekonomi saat ini tanpa menyentuh dampak sistemik atau solusi yang konstruktif. Oleh karena itu, jawaban ini sesuai dengan deskripsi Level 2 yang menyajikan pandangan umum tanpa analisis mendalam."
+      },
+      "errors": [],
+      "ms": 160293
+    },
+    {
+      "nis": "24006",
+      "scores": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa hanya mendefinisikan arti simpati dan antipati serta menyimpulkan bahwa perubahan tersebut disebabkan oleh kesalahan orang tersebut tanpa menyebutkan faktor spesifik apa pun. Tidak ada contoh kasus yang diberikan, sehingga tidak memenuhi syarat untuk menyebutkan satu faktor pemicu atau lebih. Karena jawaban hanya berupa pernyataan umum tanpa bukti konkret mengenai faktor penyebabnya, maka jawaban ini masuk dalam kategori terendah.",
+        "mekanisme-pergeseran-opini": "Siswa belum menjelaskan mekanisme pergeseran opini secara logis, melainkan hanya menyatakan definisi sederhana dari simpati dan antipati serta menyimpulkan perubahan tersebut terjadi karena adanya kesalahan. Alur penjelasan terputus-putus karena tidak ada uraian bagaimana opini publik berubah dari satu fase ke fase lain, hanya sekadar pernyataan bahwa orang yang viral di TikTok menjadi contoh tanpa penjelasan prosesnya. Hal ini sesuai dengan deskripsi Level 1 di mana mekanisme pergeseran tidak dijelaskan atau penjelasannya tidak logis.",
+        "penggunaan-bukti-empiris": "Siswa Fajar Ramadhan belum menyajikan bukti empiris apa pun dalam jawaban esainya. Teks yang ditulis hanya berisi definisi umum dan opini pribadi tanpa menyertakan data, statistik, atau contoh kasus spesifik yang terverifikasi untuk mendukung analisis perubahan dari simpati menjadi antipati. Karena tidak ada satu pun bukti empiris yang digunakan, jawaban ini memenuhi kriteria terendah sesuai rubrik.",
+        "kesimpulan-kritis": "Siswa Fajar Ramadhan memberikan kesimpulan yang sangat dangkat dengan hanya mendefinisikan istilah simpati dan antipati secara harfiah tanpa menghubungkannya secara logis dengan fenomena sosial yang kompleks."
+      },
+      "errors": [],
+      "ms": 135370
+    },
+    {
+      "nis": "24008",
+      "scores": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 2,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 2
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 2,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 2
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa belum menyebutkan faktor pemicu perubahan yang spesifik, melainkan hanya memberikan generalisasi bahwa orang mudah berubah pikiran dan ikut-ikutan. Teks jawaban tidak memberikan contoh kasus nyata atau bukti konkret untuk mendukung pernyataan tersebut, sehingga memenuhi kriteria Level 1. Karena tidak ada elemen analisis faktual yang teridentifikasi, tidak ada kutipan yang relevan untuk dimasukkan dalam bukti.",
+        "mekanisme-pergeseran-opini": "Siswa menjelaskan fenomena pergeseran opini dengan menyatakan bahwa orang mudah berubah pikiran dan mengikuti tren viral, namun alur penjelasannya terasa dangkal dan kurang terstruktur. Meskipun siswa menyebutkan peran media sosial sebagai penyebab, hubungan sebab-akibat antara mekanisme spesifik (seperti framing berita atau polarisasi) dengan perubahan sikap publik tidak dijelaskan secara logis dan mendalam. Penjelasan ini lebih bersifat umum tanpa menguraikan proses transformasi opini yang kompleks, sehingga masuk dalam kategori alur yang terputus-putus atau kurang mendalam.",
+        "penggunaan-bukti-empiris": "Siswa belum menyajikan bukti empiris apa pun dalam jawaban tersebut, melainkan hanya mengandalkan opini pribadi dan generalisasi umum tentang perilaku masyarakat di era media sosial. Pernyataan seperti 'orang gampang berubah pikiran' atau 'media sosial' merupakan klaim subjektif yang tidak didukung oleh data, statistik, atau contoh kasus spesifik yang dapat diverifikasi. Karena tidak ada satu pun bukti empiris yang digunakan untuk mendukung argumen mengenai pergeseran dari simpati menjadi antipati, jawaban ini memenuhi kriteria terendah.",
+        "kesimpulan-kritis": "Siswa menjelaskan fenomena perubahan sikap publik dengan alasan umum bahwa orang mudah berubah pikiran dan mengikuti tren viral, namun belum memberikan analisis mendalam mengenai mekanisme psikologis atau sosiologis di balik fenomena tersebut. Kesimpulan yang dihasilkan hanya mengulang pertanyaan dengan menyatakan adanya perubahan dari simpati menjadi antipati tanpa menguraikan implikasi jangka panjang bagi demokrasi atau kesehatan mental masyarakat. Tingkat kedalaman analisis ini sesuai dengan deskripsi Level 2, yaitu menyimpulkan dengan pandangan umum tanpa analisis mendalam atau implikasi jangka panjang yang luas."
+      },
+      "errors": [],
+      "ms": 136524
+    },
+    {
+      "nis": "24009",
+      "scores": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa telah berhasil mengidentifikasi dan menganalisis tiga faktor pemicu perubahan yang jelas, yaitu nilai sosial (empati/gotong royong), dinamika media sosial (algoritma dan echo chamber), serta literasi digital. Setiap faktor didukung oleh contoh kasus yang relevan mengenai pedagang viral yang mengalami perubahan opini publik dari simpati menjadi antipati. Penjelasan ini memenuhi syarat Level 4 karena mencakup minimal tiga faktor dengan contoh kasus yang detail dan koheren. Namun, argumen bisa diperkuat lagi dengan menyebutkan nama spesifik dari kasus tersebut atau data statistik untuk membuat analisisnya lebih meyakinkan.",
+        "mekanisme-pergeseran-opini": "Siswa berhasil menguraikan mekanisme pergeseran opini dengan alur logis yang lengkap, dimulai dari munculnya simpati akibat empati hingga beralih menjadi antipati karena terungkapnya kebohongan. Hubungan sebab-akibat antara ekspektasi publik, kenyataan yang berbeda, dan percepatan oleh algoritma media sosial dijelaskan secara runtut dan koheren. Meskipun penjelasan sudah sangat baik, siswa masih dapat mengembangkan argumen dengan menambahkan contoh spesifik dari kasus lain atau mendalami lebih lanjut bagaimana mekanisme echo chamber bekerja secara detail untuk memperkuat analisisnya.",
+        "penggunaan-bukti-empiris": "Siswa tidak menyajikan data statistik, angka, atau fakta terverifikasi yang dapat dibuktikan secara empiris untuk mendukung argumen tentang perubahan simpati menjadi antipati. Seluruh penjelasan dalam jawaban tersebut bersifat interpretatif, berupa opini pribadi, dan analisis umum mengenai fenomena sosial tanpa disertai sumber data atau contoh kasus spesifik yang dilengkapi dengan angka atau fakta objektif. Karena tidak ada satu pun bukti empiris yang digunakan, jawaban ini memenuhi kriteria terendah sesuai rubrik.",
+        "kesimpulan-kritis": "Siswa berhasil menyimpulkan fenomena tersebut dengan pandangan kritis yang mendalam, karena tidak hanya mengidentifikasi penyebab (teknologi, nilai sosial, literasi digital) tetapi juga menawarkan solusi konkret berupa kebiasaan verifikasi. Kesimpulan ini memberikan implikasi jangka panjang yang luas mengenai degradasi solidaritas sosial akibat manipulasi informasi. Tingkat analisis siswa melampaui sekadar pengulangan pertanyaan atau pandangan umum, menunjukkan pemahaman yang komprehensif terhadap dinamika antipati publik."
+      },
+      "errors": [],
+      "ms": 182212
+    },
+    {
+      "nis": "24010",
+      "scores": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa belum menyebutkan faktor pemicu perubahan yang spesifik, melainkan hanya memberikan pernyataan umum bahwa simpati berubah karena ada masalah. Selain itu, siswa hanya memberikan contoh personal tanpa detail atau konteks yang relevan dengan fenomena publik. Karena tidak ada bukti konkret mengenai faktor-faktor penyebabnya, jawaban ini tidak memenuhi syarat untuk level terendah sekalipun.",
+        "mekanisme-pergeseran-opini": "Siswa menjelaskan bahwa simpati berubah menjadi antipati hanya karena adanya masalah, namun penjelasan ini terlalu umum dan tidak merinci mekanisme spesifik bagaimana masalah tersebut memicu perubahan emosi. Pernyataan kedua juga bersifat deterministik yang tidak logis karena mengabaikan faktor lain seperti media atau provokasi yang bisa mengubah opini. Alur sebab-akibat yang dibutuhkan untuk menjawab soal analisis ini tidak terurai dengan jelas, sehingga hanya menyentuh permukaan masalah tanpa kedalaman analisis. Berdasarkan deskripsi level, jawaban ini masuk ke kategori Level 1 karena penjelasannya tidak logis dan tidak menggambarkan mekanisme pergeseran opini secara memadai.",
+        "penggunaan-bukti-empiris": "Siswa tidak menggunakan bukti empiris sama sekali dalam menjawab pertanyaan tersebut. Jawaban hanya berisi opini pribadi tanpa data, fakta, atau contoh nyata yang dapat dipertanggungjawabkan. Pernyataan 'Contoh teman saya' tidak memenuhi syarat sebagai bukti empiris karena bersifat subjektif dan tidak dapat diverifikasi secara objektif. Oleh karena itu, jawaban ini masuk ke dalam kategori terendah sesuai kriteria yang ditetapkan.",
+        "kesimpulan-kritis": "Siswa memberikan kesimpulan yang sangat dangkal dengan hanya menyatakan bahwa simpati berubah menjadi antipati karena adanya masalah, tanpa menjelaskan jenis masalah apa atau bagaimana prosesnya. Pernyataan bahwa 'orang sudah tidak suka maka tidak akan simpati lagi' merupakan pengulangan logika sederhana tanpa analisis mendalam mengenai dinamika sosial atau psikologis di balik fenomena tersebut. Selain itu, penggunaan contoh pribadi yang sangat singkat ('teman saya') tidak memberikan bukti empiris yang kuat untuk mendukung argumen tersebut. Kesimpulannya hanya mengulang premis awal tanpa memberikan nilai tambah, implikasi jangka panjang, atau solusi yang kritis."
+      },
+      "errors": [],
+      "ms": 140565
+    },
+    {
+      "nis": "24013",
+      "scores": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 3
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 3
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa berhasil mengidentifikasi tiga faktor pemicu perubahan dari simpati menjadi antipati, yaitu peran media dan viralitas internet, terbantahnya fakta oleh kasus nyata, serta pelanggaran nilai norma sosial. Setiap faktor didukung oleh contoh kasus yang relevan seperti kasus lembaga donasi yang menyalahgunakan dana, yang memenuhi syarat untuk level tertinggi. Meskipun ada bagian yang bersifat opini pribadi, struktur analisisnya sudah cukup komprehensif dan detail sesuai kriteria level 4.",
+        "mekanisme-pergeseran-opini": "Siswa berhasil menguraikan mekanisme pergeseran opini dengan alur yang logis dan lengkap, dimulai dari pembentukan simpati akibat persepsi awal, hingga pemicu antipati akibat fakta baru yang membantah persepsi tersebut. Hubungan sebab-akibat antara pemberitaan media, fakta yang terungkap, dan reaksi publik dijelaskan secara berurutan tanpa terputus-putus. Meskipun siswa menyebutkan faktor eksternal dan internal serta dampaknya, penjelasan utamanya sudah memenuhi syarat alur logis lengkap sesuai deskripsi Level 4. Namun, kedalaman analisis mengenai bagaimana mekanisme spesifik di media sosial memperkuat atau melemahkan argumen tersebut masih bisa diperdalam.",
+        "penggunaan-bukti-empiris": "Siswa, jawaban Anda belum memenuhi kriteria penggunaan bukti empiris karena seluruh argumen dibangun sepenuhnya pada opini pribadi dan generalisasi tanpa data faktual. Kalimat-kalimat seperti 'menurut saya' atau 'dampak positifnya' menunjukkan bahwa analisis ini bersifat spekulatif dan tidak didukung oleh sumber data yang dapat diverifikasi. Sesuai dengan deskripsi Level 1, jawaban ini dikategorikan sebagai tidak menggunakan bukti empiris atau hanya mengandalkan opini pribadi tanpa data pendukung. Oleh karena itu, nilai yang diberikan adalah 1.",
+        "kesimpulan-kritis": "Siswa berhasil mengidentifikasi dampak jangka panjang dari fenomena tersebut, yaitu meningkatnya tuntutan transparansi di satu sisi dan munculnya penghakiman massa serta penurunan empati di sisi lain. Namun, kesimpulan ini masih bersifat umum dan belum sepenuhnya kritis karena tidak memberikan solusi konkret atau analisis mendalam mengenai bagaimana masyarakat dapat mengatasi masalah tersebut secara sistematis. Teks siswa lebih banyak berhenti pada pernyataan normatif ('masyarakat perlu lebih kritis') tanpa elaborasi yang kuat mengenai implikasi jangka panjang yang luas. Oleh karena itu, jawaban ini paling tepat dikategorikan pada Level 3 karena memiliki pandangan yang cukup baik namun implikasinya masih terbatas."
+      },
+      "errors": [],
+      "ms": 174375
+    },
+    {
+      "nis": "24014",
+      "scores": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa Naufal Akbar belum memenuhi deskripsi level terendah karena jawabannya tidak menyebutkan faktor pemicu perubahan secara spesifik, melainkan hanya menyimpulkan bahwa orangnya jahat tanpa bukti konkret atau contoh kasus. Pernyataan 'orangnya jahat' bersifat umum dan tidak terverifikasi, sehingga tidak memenuhi syarat Level 1 yang mengharuskan adanya faktor pemicu atau penyalahan tanpa bukti. Selain itu, jawaban ini juga tidak memberikan contoh kasus yang relevan untuk mendukung klaim tersebut. Oleh karena itu, jawaban ini dinilai di bawah standar minimal yang diharapkan.",
+        "mekanisme-pergeseran-opini": "Siswa Naufal Akbar belum menjelaskan mekanisme pergeseran opini sama sekali, melainkan langsung menyatakan ketidakmampuan menjawab soal. Pernyataan yang diberikan hanya berupa asumsi sederhana tanpa uraian proses atau faktor-faktor yang menyebabkan perubahan dari simpati menjadi antipati. Karena tidak ada penjelasan logis atau alur sebab-akibat yang menghubungkan fenomena tersebut, jawaban ini memenuhi kriteria Level 1. Siswa perlu belajar menguraikan proses perubahan opini secara sistematis sebelum menjawab pertanyaan analisis.",
+        "penggunaan-bukti-empiris": "Siswa Naufal Akbar belum menggunakan bukti empiris sama sekali dalam menjawab pertanyaan tersebut. Jawaban yang diberikan hanya berupa opini pribadi tentang sifat orang jahat tanpa didukung oleh data, statistik, atau fakta yang dapat diverifikasi. Hal ini sesuai dengan deskripsi Level 1 yang menyatakan bahwa jawaban tidak menggunakan bukti empiris atau hanya mengandalkan opini pribadi tanpa data pendukung. Karena tidak ada satu pun kutipan fakta atau data yang relevan untuk dianalisis, maka level terendah ini yang paling tepat.",
+        "kesimpulan-kritis": "Siswa Naufal Akbar tidak menyajikan kesimpulan kritis karena langsung menyatakan ketidakmampuan menjawab soal. Pernyataan 'jawabannya saya tidak tahu bu' menunjukkan bahwa siswa gagal melakukan analisis terhadap fenomena perubahan simpati menjadi antipati publik. Tanpa upaya mencari data atau memberikan argumen, jawaban ini hanya mengulang ketidakpastian tanpa nilai tambah atau pandangan kritis. Oleh karena itu, jawaban ini masuk ke Level 1 karena tidak memenuhi syarat paling dasar yaitu adanya kesimpulan."
+      },
+      "errors": [],
+      "ms": 131251
+    },
+    {
+      "nis": "24017",
+      "scores": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa Qonita Azzahra belum mencapai level terendah karena jawaban tidak menyebutkan faktor pemicu spesifik apa pun yang mengubah simpati menjadi antipati. Teks hanya menjelaskan konsep umum seperti 'penyalahgunaan dana' atau 'kebohongan' tanpa memberikan contoh kasus nyata atau bukti konkret yang diminta pada Level 1. Selain itu, jawaban lebih berfokus pada penjelasan mekanisme perubahan sosial daripada mengidentifikasi faktor-faktor penyebabnya secara eksplisit. Oleh karena itu, jawaban ini masuk dalam kategori terendah sesuai kriteria yang diberikan.",
+        "mekanisme-pergeseran-opini": "Siswa telah menjelaskan mekanisme pergeseran opini dengan alur logis yang lengkap, dimulai dari kondisi awal kepercayaan yang rapuh akibat anonimitas, kemudian menjelaskan pemicu delegitimasi akibat penyimpangan, dan akhirnya memperkuat antipati melalui efek bola salju. Hubungan sebab-akibat antara ketidakpercayaan, penyimpangan, dan reaksi massal tersusun rapi tanpa kesenjangan logika yang mencolok. Penjelasan ini memenuhi kriteria Level 4 karena mampu menguraikan proses perubahan sikap publik secara sistematis dan koheren.",
+        "penggunaan-bukti-empiris": "Siswa Qonita Azzahra belum menggunakan bukti empiris dalam jawaban esainya. Seluruh argumen yang dibangun hanya mengandalkan konsep-konsep sosiologis umum seperti 'solidaritas organik', 'delegitimasi', dan 'efek bola salju' tanpa disertai data, statistik, atau contoh kasus nyata yang terverifikasi. Karena tidak ada satu pun data atau fakta spesifik yang dikutip untuk mendukung pernyataan tentang fenomena simpati menjadi antipati, jawaban ini masuk dalam kategori opini pribadi tanpa data pendukung sesuai deskripsi Level 1.",
+        "kesimpulan-kritis": "Siswa telah mencapai Level 4 karena menyimpulkan dengan pandangan kritis yang mendalam mengenai dinamika simpati dan antipati publik. Siswa tidak hanya mengidentifikasi penyebab seperti anonimitas dan efek bola salju, tetapi juga memberikan implikasi jangka panjang berupa risiko penghakiman massa dan kekerasan siber. Selain itu, siswa menawarkan solusi yang solutif dan konkret berupa perlunya literasi digital, etika bermedia, serta lembaga pengawas yang kredibel. Kesimpulannya menunjukkan pemahaman analitis yang kuat terhadap kompleksitas fenomena sosial tersebut."
+      },
+      "errors": [],
+      "ms": 180725
+    },
+    {
+      "nis": "24021",
+      "scores": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 4,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa berhasil mengidentifikasi tiga faktor pemicu perubahan yang jelas, yaitu framing media, persepsi moral, dan disrupsi informasi. Setiap faktor tersebut didukung dengan penjelasan mekanisme yang cukup detail, seperti peran algoritma dalam menciptakan narasi dikotomis dan kecepatan penyebaran hoaks. Hal ini memenuhi kriteria Level 4 yang mensyaratkan minimal tiga faktor dengan contoh kasus atau penjelasan yang relevan dan mendalam. Analisis siswa juga tidak hanya berhenti pada penamaan faktor, tetapi menjelaskan bagaimana masing-masing faktor berkontribusi pada pergeseran opini publik.",
+        "mekanisme-pergeseran-opini": "Siswa berhasil menguraikan mekanisme pergeseran opini dengan alur logis yang lengkap, mulai dari framing media, persepsi moral, disrupsi informasi, hingga partisipasi pengguna. Hubungan sebab-akibat antar elemen tersebut dijelaskan secara runtut tanpa terputus-putus atau memiliki kesenjangan logika yang signifikan. Penjelasan ini menunjukkan pemahaman mendalam tentang dinamika sosial dan bagaimana berbagai faktor saling berinteraksi mengubah opini publik dari simpati menjadi antipati.",
+        "penggunaan-bukti-empiris": "Siswa Utami Rahmawati belum menggunakan bukti empiris berupa data, statistik, atau kutipan langsung dari sumber terpercaya untuk mendukung argumen mengenai fenomena perubahan simpati menjadi antipati. Seluruh isi jawaban terdiri dari penjelasan teoritis, mekanisme sosiologi, dan opini pribadi tanpa adanya angka, studi kasus spesifik dengan data pendukung, atau referensi literatur yang dapat diverifikasi. Hal ini memenuhi kriteria Level 1 karena hanya mengandalkan opini tanpa data empiris yang relevan.",
+        "kesimpulan-kritis": "Siswa berhasil mencapai Level 4 karena tidak hanya mengidentifikasi mekanisme perubahan opini, tetapi juga memberikan analisis mendalam mengenai implikasi jangka panjang berupa 'cancel culture' dan 'perundungan siber'. Kesimpulan yang ditawarkan bersifat kritis dan solutif dengan menyarankan pengembangan literasi digital serta tabayyun sebagai langkah konkret untuk mencegah kekerasan kolektif. Argumen ini melampaui pandangan umum atau sekadar mengulang pertanyaan, menunjukkan pemahaman yang komprehensif terhadap dinamika sosial dan teknologi."
+      },
+      "errors": [],
+      "ms": 149311
+    },
+    {
+      "nis": "24026",
+      "scores": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 1,
+        "mekanisme-pergeseran-opini": 1,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 1
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa belum menyebutkan faktor pemicu perubahan yang spesifik, melainkan hanya memberikan definisi umum mengenai simpati dan antipati serta menyatakan bahwa penyebabnya adalah 'pengaruh lingkungan' tanpa bukti konkret. Pernyataan ini masuk dalam kategori Level 1 karena hanya menyalahkan faktor umum tanpa memberikan contoh kasus atau detail yang mendukung argumen tersebut. Jawaban siswa juga terlihat kurang fokus pada analisis mendalam sesuai permintaan soal.",
+        "mekanisme-pergeseran-opini": "Siswa belum menjelaskan mekanisme pergeseran opini dari simpati menjadi antipati, melainkan hanya memberikan definisi sederhana dan menyatakan bahwa penyebabnya adalah 'pengaruh lingkungan' tanpa elaborasi. Penjelasan yang diberikan tidak logis karena tidak merinci bagaimana atau melalui proses apa simpati berubah menjadi antipati, sehingga memenuhi kriteria Level 1. Jawaban ini tidak memiliki alur sebab-akibat yang jelas maupun mendalam.",
+        "penggunaan-bukti-empiris": "Siswa tidak menyajikan satu pun bukti empiris dalam jawaban tersebut, melainkan hanya memberikan pernyataan umum dan opini pribadi mengenai perubahan simpati menjadi antipati. Pernyataan seperti 'perubahan itu karena pengaruh lingkungan' bersifat subjektif dan tidak didukung oleh data, statistik, atau fakta spesifik yang dapat diverifikasi. Berdasarkan kriteria rubrik, jawaban yang hanya mengandalkan opini tanpa data pendukung masuk ke dalam kategori terendah. Oleh karena itu, jawaban ini dinilai pada Level 1 dengan skor 1.",
+        "kesimpulan-kritis": "Siswa, jawaban Anda belum memenuhi kriteria Level 1 hingga Level 4 karena tidak menyajikan kesimpulan tertulis yang menjawab pertanyaan tentang perubahan dari simpati menjadi antipati. Teks yang Anda tulis lebih merupakan komentar pribadi mengenai kejelasan soal dan definisi sederhana tentang simpati serta antipati tanpa analisis mendalam mengenai faktor-faktor penyebab atau implikasi jangka panjangnya. Karena tidak ada kesimpulan yang dikembangkan secara kritis atau memberikan wawasan baru, maka jawaban ini tidak dapat dikategorikan pada level manapun dalam rubrik yang diberikan."
+      },
+      "errors": [],
+      "ms": 127478
+    },
+    {
+      "nis": "24027",
+      "scores": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 3,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "levels": {
+        "analisis-faktor-perubahan": 4,
+        "mekanisme-pergeseran-opini": 3,
+        "penggunaan-bukti-empiris": 1,
+        "kesimpulan-kritis": 4
+      },
+      "reasons": {
+        "analisis-faktor-perubahan": "Siswa telah berhasil mengidentifikasi minimal tiga faktor pemicu perubahan, yaitu penyimpangan perilaku (faktor internal), pemberitaan dan algoritma (faktor eksternal), serta rendahnya literasi digital. Siswa juga memberikan contoh kasus yang relevan dan detail, seperti penyelewengan dana filantropi dan pengemis online, yang mendukung penjelasan faktor-faktor tersebut. Dengan menyajikan tiga dimensi analisis (penyebab, proses, dampak) beserta contoh konkret untuk setiap faktor, jawaban ini memenuhi syarat untuk level tertinggi. Oleh karena itu, jawaban ini layak mendapatkan skor 4.",
+        "mekanisme-pergeseran-opini": "Siswa berhasil menguraikan mekanisme pergeseran opini dengan alur yang cukup jelas, dimulai dari pembentukan simpati melalui framing, hingga pematahannya oleh keterbukaan informasi yang memicu kekecewaan kolektif. Namun, penjelasan ini masih memiliki sedikit kesenjangan logika karena tidak secara eksplisit menghubungkan bagaimana algoritma digital dan pemberitaan spesifik yang disebutkan pada dimensi penyebab secara langsung mempercepat proses viralisasi tersebut pada dimensi proses. Alur sebab-akibat sudah terstruktur namun belum sepenuhnya mendalam dalam menjelaskan interaksi kompleks antara faktor eksternal dan internal dalam mempercepat pergeseran opini.",
+        "penggunaan-bukti-empiris": "Siswa Anindya Paramitha tidak menggunakan bukti empiris dalam jawaban esainya; seluruh argumen dibangun sepenuhnya pada opini pribadi dan generalisasi tanpa data pendukung. Meskipun siswa menyebutkan contoh kasus seperti penyelewengan dana filantropi atau pengemis online, pernyataan tersebut disajikan sebagai ilustrasi umum tanpa menyertakan data statistik, angka spesifik, atau sumber referensi yang dapat diverifikasi. Hal ini memenuhi kriteria Level 1 karena jawaban hanya mengandalkan asumsi dan teori tanpa bukti empiris yang nyata untuk mendukung analisis perubahan dari simpati menjadi antipati.",
+        "kesimpulan-kritis": "Siswa berhasil mencapai Level 4 karena menyimpulkan fenomena tersebut dengan pandangan kritis yang mendalam, tidak hanya berhenti pada deskripsi permukaan. Siswa memberikan implikasi jangka panjang yang luas dengan mengidentifikasi risiko berulang akibat ketidakseimbangan antara perubahan sikap dan struktur kelembagaan. Selain itu, siswa menawarkan solusi yang konkret dan solutif berupa penguatan regulasi, edukasi, serta pembentukan budaya empati rasional. Bukti ini menunjukkan bahwa kesimpulan siswa melampaui pandangan umum atau sekadar mengulang pertanyaan."
+      },
+      "errors": [],
+      "ms": 183112
+    }
+  ]
+}
