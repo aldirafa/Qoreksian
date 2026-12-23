@@ -84,7 +84,9 @@ function connectServer(url: string) {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
-    });
+      // Bun gives up after 5 minutes by default; a big model on CPU can take longer.
+      timeout: false,
+    } as RequestInit);
     if (!res.ok) throw new Error(`llama-server ${res.status}: ${await res.text()}`);
     const v = (await res.json()) as {
       choices: { message: { content: string }; finish_reason: string | null }[];

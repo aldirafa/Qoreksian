@@ -356,6 +356,13 @@ Langkah 1–7 sudah dikerjakan. Langkah 8 menunggu format asli; langkah 9 menung
 - Kumpulan **esai contoh berlabel** (dinilai guru sungguhan) dalam beberapa bahasa → skrip benchmark untuk membandingkan model/prompt: selisih rata-rata dengan nilai guru, konsistensi antar-run, kecepatan per perangkat.
 - Butuh bantuan kamu / guru yang kamu kenal untuk mengumpulkan contoh ini (anonim).
 
+**Status (Desember 2026):** skrip benchmark dan dataset pertama ada di [`eval/`](../eval/README.md).
+Hasil pertama ([`eval/RESULTS.md`](../eval/RESULTS.md)): AI sama persis dengan guru di sekitar 63%
+skor dan selisih paling banyak 1 di 92–98%. Aturan umum di prompt dan model yang lebih besar
+tidak memperbaikinya; sebagian besar selisih berasal dari tafsiran guru yang tidak tertulis di
+rubrik. Langkah yang paling menjanjikan: memberi AI catatan penilaian guru per kriteria, atau
+contoh jawaban yang sudah dinilai guru.
+
 ## 10. Alur UI (garis besar)
 
 1. **Onboarding:** pilih bahasa UI → cek RAM → download/import model.
